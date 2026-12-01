@@ -1,6 +1,5 @@
 #include "orchestrate/services/alerts_service.h"
 
-#include "analysis/signal_outcomes.h"
 #include "orchestrate/services/svc1_util.h"
 #include "util/error.h"
 #include "util/jsformat.h"
@@ -541,10 +540,6 @@ Task<OJson> AlertsService::poll() {
     }
 
     if (!fired.isEmpty()) {
-        // 每条发出去的都记一笔,之后按 1 / 5 / 20 天的走势打分(信号成绩单,signalOutcomes.ts)
-        QList<OJson> signalRows;
-        for (const OJson& e : fired) signalRows.append(analysis::signal_outcomes::signalFromWatchEvent(e));
-        store().signalLog().log(signalRows);
         emitEvent(u"alerts"_s, js::object({{u"events"_s, js::array(fired)}}));
     }
     co_return js::object({{u"fired"_s, js::array(fired)}, {u"checked"_s, checked}});

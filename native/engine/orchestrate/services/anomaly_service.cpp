@@ -1,6 +1,5 @@
 #include "orchestrate/services/anomaly_service.h"
 
-#include "analysis/signal_outcomes.h"
 #include "orchestrate/services/svc1_util.h"
 #include "util/error.h"
 #include "util/jsformat.h"
@@ -401,12 +400,9 @@ Task<> AnomalyService::tickBody(double nowMs, std::shared_ptr<OJson> out) {
     for (auto it = dayOpens_.begin(); it != dayOpens_.end();) it = live.contains(it->first) ? std::next(it) : dayOpens_.erase(it);
     loop_.delayed = delayed;
     loop_.last_error = svc1::slice(errors.join(u";"_s), 300);
-    // 只推给界面,不走 notifier;信号成绩单照记
+    // 只推给界面,不走 notifier
     const OJson& events = *out->get(u"events"_s);
     if (!events.items.isEmpty()) {
-        QList<OJson> sigs;
-        for (const OJson& e : events.items) sigs.append(analysis::signal_outcomes::signalFromAnomaly(e));
-        store().signalLog().log(sigs);
         emitEvent(u"anomaly"_s, js::object({{u"events"_s, events}}));
     }
 }
