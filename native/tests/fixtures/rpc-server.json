@@ -43,7 +43,6 @@
     "options.playbook",
     "options.playbook_set",
     "options.spot",
-    "options.terrain",
     "options.wall",
     "pending.list",
     "pending.poll",
@@ -85,7 +84,6 @@
   "lanes": {
     "macro.extras": "read",
     "options.entry_assist": "read",
-    "options.terrain": "local",
     "alerts.create": "trade",
     "alerts.delete": "trade",
     "alerts.list": "local",

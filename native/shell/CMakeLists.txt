@@ -2,7 +2,6 @@
 # 只用 Qt Core:测试不装 Qt Quick 也能编、能跑(IBKR_BUILD_UI=OFF 时照样在)。
 
 qt_add_library(ibkr_shell STATIC
-    terrain_controller.h terrain_controller.cpp
     engine_command.h engine_command.cpp
     engine_client.h engine_client.cpp
     engine_supervisor.h engine_supervisor.cpp

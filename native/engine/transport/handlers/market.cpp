@@ -4,7 +4,6 @@
 #include "analysis/fly_entry_assist.h"
 #include "analysis/macro.h"
 #include "domain/config.h"
-#include "domain/terrain_log.h"
 #include <QFileInfo>
 #include "domain/models.h"
 #include "domain/positions.h"
@@ -65,17 +64,6 @@ MethodTable MarketHandlers::methods() {
         {u"options.iv_recorder_set"_s,
          syncImpl([this](const OJson& p) { return ports_.ivRecorder().setEnabled(js::truthy(js::prop(&p, u"enabled"_s))); })},
         {u"options.spot"_s, [this](OJson p) { return optionsSpot(std::move(p)); }},
-        {u"options.terrain"_s, syncImpl([this](const OJson& p) {
-            domain::TerrainLog log(QFileInfo(settings().db_path).absolutePath() + u"/terrain"_s);
-            const auto date = p.get(u"date"_s);
-            int rejected = 0;
-            QList<OJson> records;
-            if (date && !date->s.isEmpty()) {
-                try { records = log.read(date->s, &rejected); }
-                catch (...) { throw util::RpcError(-32602, u"无法读取地形日期:请使用 YYYY-MM-DD 并检查文件权限"_s); }
-            }
-            return js::object({{u"dates"_s, js::strings(log.dates())}, {u"records"_s, js::array(records)}, {u"rejected_records"_s, js::N(rejected)}});
-        })},
         {u"options.playbook"_s, syncImpl([this](const OJson&) { return ports_.playbook().snapshot(); })},
         {u"options.playbook_set"_s,
          syncImpl([this](const OJson& p) { return ports_.playbook().setEnabled(js::truthy(js::prop(&p, u"enabled"_s))); })},

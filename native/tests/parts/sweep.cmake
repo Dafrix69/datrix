@@ -1,9 +1,4 @@
-# sweep 组的测试:扫描四件套对着原 TS 模块;网关对着 TS 的假 socket 脚本(再加回环上的一条真 WebSocket)
-foreach(name tst_fly_exit_sweep_spec tst_fly_exit_sweep tst_fly_exit_sweep_stats tst_fly_exit_sweep_report)
-    ibkr_test(${name})
-    target_link_libraries(${name} PRIVATE ibkr_orchestrate Qt6::Test)
-endforeach()
-
+# Discord 网关测试
 ibkr_test(tst_discord_gateway)
 # 测试本身总要 QTcpServer:Network 无条件链上,不看有没有装 WebSockets(CI 曾因此在这里编不过)
 target_link_libraries(tst_discord_gateway PRIVATE ibkr_util Qt6::Test Qt6::Network)

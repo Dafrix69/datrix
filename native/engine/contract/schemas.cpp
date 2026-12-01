@@ -341,7 +341,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"options.iv_recorder"_s, none},
             {u"options.iv_recorder_set"_s, ivRecorderSet()},
             {u"options.spot"_s, optionsSpot()},
-            {u"options.terrain"_s, obj({{u"date"_s, optional(str())}})},
             {u"options.playbook"_s, none},
             {u"options.playbook_set"_s, playbookSet()},
 
