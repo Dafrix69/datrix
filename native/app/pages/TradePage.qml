@@ -343,8 +343,6 @@ ScrollPage {
             // .ticket-card .card-meta:0.5px 分隔线、上 8(量的 React 版:没有另外的外边距);没有票据时同追踪卡片,离卡片身 2
             Rectangle { visible: !!card.c.ticket && !!(card.c.meta && card.c.meta.length); width: parent.width; height: 0.5; color: Theme.separator }
             Meta { items: card.c.meta || []; width: parent.width; topPadding: card.c.ticket ? 7.5 : 2 }
-            // 历史里相似的交易:只读展示,不拦单
-            Loader { width: parent.width; active: !!card.c.similar; visible: active; sourceComponent: SimilarTrades { s: card.c.similar || ({}) } }
         }
     }
 }

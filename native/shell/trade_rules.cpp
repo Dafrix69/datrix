@@ -68,33 +68,6 @@ std::optional<QString> say(const QHash<QString, QString>& map, const QJsonValue&
     return it != map.cend() && !it->isEmpty() ? *it : key;
 }
 
-QString resultLabel(const QJsonValue& r) {
-    static const QHash<QString, QString> m{{u"win"_s, u"赚"_s}, {u"loss"_s, u"亏"_s}, {u"flat"_s, u"持平"_s}, {u"open"_s, u"未了结"_s}, {u"unknown"_s, u"结果不明"_s}};
-    const auto it = m.constFind(jsString(r));
-    return it != m.cend() ? *it : u"undefined"_s;
-}
-
-/// lib/tradeFacts.ts 的 tradeText
-QString tradeText(const QJsonObject& t) {
-    const QJsonValue rp = t.value("return_pct"_L1);
-    // 原版只认 === null:没给(undefined)照样写出「 undefined%」
-    const QString pct = rp.isNull() ? QString() : u" %1%2%"_s.arg(jsNumber(rp) > 0 ? u"+"_s : QString(), tpl(rp));
-    const QJsonValue pp = t.value("pnl_points"_L1);
-    const QString pts = present(pp) ? u" %1%2 点/份"_s.arg(jsNumber(pp) > 0 ? u"+"_s : QString(), tpl(pp)) : QString();
-    const QJsonValue note = t.value("note"_L1);
-    return u"%1 %2%3:%4%5%6%7"_s.arg(t.value("opened_at"_L1).toString().left(10), tpl(t.value("label"_L1)),
-                                    jsTruthy(t.value("paper"_L1)) ? u"(模拟)"_s : QString(), resultLabel(t.value("result"_L1)), pct, pts,
-                                    jsTruthy(note) ? u"(%1)"_s.arg(tpl(note)) : QString());
-}
-
-QString tally(const QJsonObject& x) {
-    QStringList parts{u"赚 %1"_s.arg(tpl(x.value("win"_L1))), u"亏 %1"_s.arg(tpl(x.value("loss"_L1)))};
-    if (jsTruthy(x.value("flat"_L1))) parts << u"持平 %1"_s.arg(tpl(x.value("flat"_L1)));
-    if (jsTruthy(x.value("open"_L1))) parts << u"未了结 %1"_s.arg(tpl(x.value("open"_L1)));
-    if (jsTruthy(x.value("unknown"_L1))) parts << u"结果不明 %1"_s.arg(tpl(x.value("unknown"_L1)));
-    return parts.join(u" · "_s);
-}
-
 QString priceText(const QJsonObject& t) {
     const QString type = t.value("order_type"_L1).toString();
     if (type == u"MKT") return u"市价"_s;
@@ -143,8 +116,6 @@ double intrinsic(const QJsonArray& legs, double s) {
 }
 
 }  // namespace
-
-QString tradeFactText(const QJsonObject& fact) { return tradeText(fact); }
 
 // ---- 发单账户 ---------------------------------------------------------------------------------------------------
 
@@ -384,75 +355,11 @@ QJsonObject ticketModel(const QJsonObject& t) {
     return m;
 }
 
-QJsonObject similarQuery(const QJsonObject& t) {
-    const auto orNull = [&](const char* key) {
-        const QJsonValue v = t.value(QLatin1StringView(key));
-        return v.isUndefined() ? QJsonValue() : v;
-    };
-    QJsonArray legs;
-    for (const QJsonValue& lv : arrayOr(t.value("legs"_L1))) {
-        const QJsonObject l = lv.toObject();
-        QJsonObject leg;
-        // 未给的键走 IPC 时就没了(JSON 里不出现):照样不带
-        for (const char* k : {"action", "ratio", "strike", "right"})
-            if (!l.value(QLatin1StringView(k)).isUndefined()) leg.insert(QLatin1StringView(k), l.value(QLatin1StringView(k)));
-        legs.append(leg);
-    }
-    QJsonObject q;
-    for (const char* k : {"sec_type", "symbol", "action"})
-        if (!t.value(QLatin1StringView(k)).isUndefined()) q.insert(QLatin1StringView(k), t.value(QLatin1StringView(k)));
-    q.insert(u"limit_price"_s, orNull("limit_price"));
-    q.insert(u"expiry"_s, orNull("expiry"));
-    q.insert(u"right"_s, orNull("right"));
-    q.insert(u"combo_strategy"_s, orNull("combo_strategy"));
-    q.insert(u"legs"_s, legs);
-    return q;
-}
-
 QString similarKey(const QJsonObject& t) {
     // 同原版的 key:票据里决定"是不是同一张单"的那几样
     const QJsonArray k{t.value("sec_type"_L1), t.value("symbol"_L1), t.value("action"_L1), t.value("limit_price"_L1), t.value("expiry"_L1),
                        t.value("combo_strategy"_L1), t.value("legs"_L1)};
     return QString::fromUtf8(QJsonDocument(k).toJson(QJsonDocument::Compact));
-}
-
-QJsonObject similarModel(const QJsonObject& state) {
-    const QJsonValue err = state.value("err"_L1);
-    if (jsTruthy(err)) return {{u"kind"_s, u"error"_s}, {u"hint"_s, u"历史相似交易取不到:"_s + tpl(err)}};
-    if (!jsTruthy(state.value("res"_L1))) return {{u"kind"_s, u"loading"_s}, {u"hint"_s, u"正在找历史相似交易…"_s}};
-    const QJsonObject res = state.value("res"_L1).toObject();
-    QStringList basisParts;
-    for (const QJsonValue& b : arrayOr(res.value("basis"_L1))) basisParts << (b.isNull() || b.isUndefined() ? QString() : jsString(b));
-    const QString basis = basisParts.join(u" · "_s);
-    const QJsonArray matches = arrayOr(res.value("matches"_L1));
-    if (!jsTruthy(res.value("count"_L1)) && matches.isEmpty())
-        return {{u"kind"_s, u"none"_s}, {u"hint"_s, u"历史里没有相似的交易(按 %1 比)。"_s.arg(basis)}};
-    QJsonObject m{{u"kind"_s, u"list"_s},
-                  {u"head"_s, QJsonObject{{u"strong"_s, u"历史相似 %1 笔"_s.arg(tpl(res.value("count"_L1)))}, {u"tally"_s, u":"_s + tally(res)},
-                                          {u"basis"_s, u"(按 %1 比)"_s.arg(basis)}}}};
-    const QJsonArray exits = arrayOr(res.value("exits"_L1));
-    if (exits.size() > 1) {
-        QStringList lines;
-        for (const QJsonValue& e : exits) lines << u"%1:%2"_s.arg(tpl(e.toObject().value("exit"_L1)), tally(e.toObject()));
-        m.insert(u"exits"_s, lines.join(u";"_s));
-    }
-    QJsonArray items;
-    for (qsizetype i = 0; i < std::min<qsizetype>(matches.size(), 5); ++i) {
-        const QJsonObject mt = matches[i].toObject();
-        QStringList reasons;
-        for (const QJsonValue& r : arrayOr(mt.value("reasons"_L1))) reasons << (r.isNull() || r.isUndefined() ? QString() : jsString(r));
-        items.append(QJsonObject{{u"text"_s, tradeText(mt.value("fact"_L1).toObject())},
-                                 {u"aside"_s, jsTruthy(mt.value("primary"_L1)) ? QJsonValue() : QJsonValue(u"(同板块,不算进胜负)"_s)},
-                                 {u"tip"_s, reasons.join(u"、"_s)}});
-    }
-    m.insert(u"items"_s, items);
-    QJsonArray lessons;
-    for (const QJsonValue& l : arrayOr(res.value("lessons"_L1))) {
-        const QString text = l.toObject().value("text"_L1).toString();
-        lessons.append(text.size() > 90 ? text.left(90) + u'…' : text);
-    }
-    m.insert(u"lessons"_s, lessons);
-    return m;
 }
 
 QJsonArray resultCards(const QJsonObject& payload) {
@@ -478,7 +385,6 @@ QJsonArray resultCards(const QJsonObject& payload) {
             if (isTicket(item.value("ticket"_L1))) {
                 const QJsonObject t = item.value("ticket"_L1).toObject();
                 card.insert(u"ticket"_s, ticketModel(t));
-                card.insert(u"ticketRaw"_s, t);
                 card.insert(u"similarKey"_s, similarKey(t));
             }
             cards.append(card);
@@ -627,14 +533,7 @@ QJsonObject tradePageModel(const PageInput& in) {
     } else if (jsTruthy(c.value("failure"_L1))) {
         result = {{u"kind"_s, u"failure"_s}, {u"title"_s, u"调用失败"_s}, {u"text"_s, tpl(c.value("failure"_L1))}};
     } else if (payload.isObject()) {
-        QJsonArray cards = resultCards(payload.toObject());
-        for (qsizetype i = 0; i < cards.size(); ++i) {
-            QJsonObject card = cards[i].toObject();
-            if (card.contains(u"similarKey"_s))
-                card.insert(u"similar"_s, similarModel(in.similar.value(card.value(u"similarKey"_s).toString()).toObject()));
-            cards[i] = card;
-        }
-        result = {{u"kind"_s, u"cards"_s}, {u"cards"_s, cards}};
+        result = {{u"kind"_s, u"cards"_s}, {u"cards"_s, resultCards(payload.toObject())}};
     } else {
         result = {{u"kind"_s, u"empty"_s}, {u"text"_s, u"还没有解析结果"_s}};
     }
@@ -690,29 +589,6 @@ void ticketTexts(const QJsonObject& t, QStringList& out) {
     out << t.value("footnote"_L1).toString();
 }
 
-namespace {
-
-void similarTexts(const QJsonObject& s, QStringList& out) {
-    if (s.value("kind"_L1) != QJsonValue(u"list"_s)) {
-        out << s.value("hint"_L1).toString();
-        return;
-    }
-    const QJsonObject head = s.value("head"_L1).toObject();
-    out << head.value("strong"_L1).toString() << head.value("tally"_L1).toString() << head.value("basis"_L1).toString();
-    if (s.value("exits"_L1).isString()) out << s.value("exits"_L1).toString();
-    for (const QJsonValue& i : s.value("items"_L1).toArray()) {
-        out << i.toObject().value("text"_L1).toString();
-        if (i.toObject().value("aside"_L1).isString()) out << i.toObject().value("aside"_L1).toString();
-    }
-    const QJsonArray lessons = s.value("lessons"_L1).toArray();
-    if (!lessons.isEmpty()) {
-        out << u"相关复盘:"_s;
-        for (const QJsonValue& l : lessons) out << l.toString();
-    }
-}
-
-}  // namespace
-
 QStringList pageTexts(const QJsonObject& m, const QString& composerText) {
     QStringList out{m.value("title"_L1).toString(), m.value("limits"_L1).toString()};
     if (m.value("readiness"_L1).isObject()) {
@@ -762,7 +638,6 @@ QStringList pageTexts(const QJsonObject& m, const QString& composerText) {
             if (card.value("reason"_L1).isString()) out << card.value("reason"_L1).toString();
             for (const QJsonValue& i : card.value("items"_L1).toArray()) out << i.toString();
             for (const QJsonValue& x : card.value("meta"_L1).toArray()) out << x.toString();
-            if (card.value("similar"_L1).isObject()) similarTexts(card.value("similar"_L1).toObject(), out);
         }
     }
     return out;
