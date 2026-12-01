@@ -7,6 +7,9 @@ function(ibkr_test name)
         IBKR_FIXTURES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures"
         IBKR_CONTRACT_DIR="${IBKR_REPO_DIR}/native/spec/contract")
     set_target_properties(${name} PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+    if(MSVC)
+        target_compile_options(${name} PRIVATE /wd4716)
+    endif()
     add_test(NAME ${name} COMMAND ${name})
 endfunction()
 

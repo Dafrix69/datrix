@@ -9,7 +9,9 @@
 
 #include <QTest>
 
+#ifndef Q_OS_WIN
 #include <unistd.h>
+#endif
 
 using namespace sw;
 using orch::PlaybookService;
@@ -121,7 +123,11 @@ private slots:
         QFETCH(int, index);
         const OJson& sc = fixture_.get(u"scenarios"_s)->items[index];
         // 目录改成只读之后 root 照样写得进去:这个场景的期望是非 root 跑出来的
+#ifdef Q_OS_WIN
+        if (str(sc, u"name"_s) == u"log_write_fails_eacces") QSKIP("Windows 目录只读属性不阻止新建文件");
+#else
         if (str(sc, u"name"_s) == u"log_write_fails_eacces" && ::geteuid() == 0) QSKIP("root 不受目录权限限制");
+#endif
         const OJson script = jsfix::dec(*sc.get(u"script"_s));
         const OJson base = *fixture_.get(u"base"_s);
         Runner r(script, base);
