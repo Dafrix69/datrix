@@ -1,0 +1,7 @@
+bbaf9e8807932ed70122505141a4674b0fcca3266604e415a0b208d26d2b9603  proposals/P-0062.md
+b17e37d5e98b03d2a4c497f33b4395fa15279f0ea018c972e7af34a2ebb21fd6  src/proposer/P-0062_build.py
+91acadc5ee45216aaba3fafb666456f45ee0e48f64ec195b8c44498cff8e9d4a  src/proposer/P-0062_analyze.py
+Mon Nov 16 10:49:20 CST 2026
+36b7d134d226436f691e39aeb86aaafc02ee2920ae3aada9e158fcd63820ee35  src/proposer/P-0062_analyze.py
+de0ae9f8bd088346c7f735c1186c6d3f21892e1bf87869aefa46a7972edc51cf  src/proposer/P-0062_analyze.py
+spec frozen prefix = first 146 lines: head -n 146 proposals/P-0062.md | shasum -a 256 = bbaf9e88...

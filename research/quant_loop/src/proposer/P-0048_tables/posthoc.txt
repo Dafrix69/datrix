@@ -1,0 +1,11 @@
+LD long 10:00 k0.0         n 139 mean    43.1 [   8.0,   82.8] p1 0.006 se  19.2 uncond    1.5 delta    41.6 [  12.5,   74.5] p1 0.002
+    halves 48.1 (n 71) / 38.0 (n 68)  years 37.1 / 50.4 / 35.0  drop best5 6.8  win 56.8%  sd 310  by member {'TQQQ': 21.1, 'SOXL': 54.5, 'TSLL': 91.9, 'NVDL': 62.6, 'BITX': 46.1, 'CONL': 94.1} n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}
+LD long 10:00 k0.5         n 139 mean    30.3 [  -5.5,   70.3] p1 0.054 se  19.4 uncond   -9.9 delta    40.2 [  10.9,   73.3] p1 0.003
+    halves 32.4 (n 71) / 28.1 (n 68)  years 18.9 / 36.9 / 25.0  drop best5 -6.0  win 56.1%  sd 310  by member {'TQQQ': 16.9, 'SOXL': 47.0, 'TSLL': 76.9, 'NVDL': 48.3, 'BITX': 36.5, 'CONL': 74.0} n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}
+LD long 10:00 k1.0         n 139 mean    23.7 [ -12.4,   64.0] p1 0.109 se  19.6 uncond  -15.8 delta    39.5 [   9.9,   72.7] p1 0.003
+    halves 24.4 (n 71) / 22.9 (n 68)  years 10.3 / 29.8 / 19.9  drop best5 -12.6  win 55.4%  sd 310  by member {'TQQQ': 16.0, 'SOXL': 44.4, 'TSLL': 71.8, 'NVDL': 42.8, 'BITX': 30.3, 'CONL': 57.8} n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}
+LD long 10:00 k0.5 $1 comm n 139 mean    34.5 [  -1.1,   74.2] p1 0.030 se  19.3 uncond   -6.4 delta    40.9 [  11.7,   73.9] p1 0.002
+LD0 (no volume) long k0    n 205 mean   -36.7 [ -60.0,  -12.9] p1 0.999 se  11.9 uncond    0.9 delta   -37.6 [ -59.0,  -15.2] p1 1.000
+attention increment on the down side (k0): 79.2 [42.4, 119.6] p1 0.000
+LD best 8 days (k0, bp): [('2024-08-05', 1607), ('2025-04-02', 983), ('2024-07-12', 951), ('2025-04-07', 817), ('2025-06-09', 726), ('2024-10-25', 683), ('2024-04-22', 609), ('2024-11-12', 532)]
+LD worst 5 days (k0, bp): [('2025-08-01', -468), ('2025-02-14', -568), ('2025-02-25', -687), ('2024-02-20', -721), ('2024-10-31', -732)]

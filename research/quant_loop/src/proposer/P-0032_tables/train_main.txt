@@ -1,0 +1,56 @@
+=== P-0032 training evidence ===
+eligible cycles 576 2023-07-05T00:00:00.000000 -> 2025-11-03T00:00:00.000000 | half split at 2024-09-03T00:00:00.000000 | weeks 123
+
+-- main (bp per cycle; k0 gross mid-mid no commission; k0.5 primary) --
+cell   n  trig     k0  k0_lo  k0_hi    k05     lo    hi    loB   hiB   p1     k1  k1_lo  k1_hi   win  sd_cycle
+  C1 576  1.00  -7.37 -15.61   0.75 -12.29 -20.76 -3.90 -22.76 -2.35 1.00 -13.65 -22.25  -5.21 41.32     84.34
+  C2 358  0.62  -4.13 -12.16   3.38  -8.94 -17.08 -1.27 -18.99  0.59 0.99 -10.25 -18.49  -2.54 43.85     73.41
+  C3 270  0.47 -12.86 -30.50   5.19 -27.71 -45.53 -9.70 -48.97 -5.64 1.00 -32.56 -50.59 -14.15 36.67    121.04
+
+-- timing difference D (bp): k0.5 [95 %], one-sided p; k0; protocol-literal (vs long every day, k0.5); unconditional long --
+cell   D05   D_lo  D_hi  D_p    D0  D0_lo  D0_hi  Dlit  Dlit_lo  Dlit_hi   uL0   uL05
+  C1 -7.51 -16.03  0.87 0.96 -7.51 -16.03   0.86 -9.25   -22.51     3.79  1.88  -3.04
+  C2 -5.89 -13.64  1.43 0.94 -6.01 -13.77   1.35 -5.89   -13.64     1.43  1.88  -3.04
+  C3 -8.19 -21.11  5.18 0.89 -8.57 -21.51   4.75 -8.19   -21.11     5.18 -4.29 -19.52
+
+-- halves / years / drop best 5 / gates --
+cell     H1     H2  y2023  y2024  y2025  drop5  unfillable    G1    G2    G3    G4    G5  GATE
+  C1  -5.65 -18.93 -13.95  -8.11 -16.27 -15.04           0 False False False False False False
+  C2  -5.44 -12.47 -18.60  -3.33  -9.33 -11.59           0 False False False False False False
+  C3 -13.90 -41.33 -16.34 -23.58 -39.44 -35.15           0 False False False False  True False
+C1 members k0.5: {'SOXL': -15.62, 'TQQQ': -8.82} | k0: {'SOXL': -9.93, 'TQQQ': -4.67}
+C2 members k0.5: {'SOXL': -12.46, 'TQQQ': -7.49} | k0: {'SOXL': -6.91, 'TQQQ': -3.4}
+C3 members k0.5: {'SOXS': -27.71} | k0: {'SOXS': -12.86}
+
+GATE passed cells: []
+
+== report items (not criteria) ==
+-- long leg / short leg of C1 separately (member-trade mean, bp) --
+k0.0 TQQQ: long n 313 mean -3.40 | short n 260 mean -6.20 | uncond long 1.11
+k0.0 SOXL: long n 305 mean -6.91 | short n 270 mean -13.33 | uncond long 2.66
+k0.5 TQQQ: long n 313 mean -7.49 | short n 260 mean -10.42 | uncond long -3.04
+k0.5 SOXL: long n 305 mean -12.46 | short n 270 mean -19.19 | uncond long -3.04
+-- pre-registered dose split: |sig| >= own training median vs below --
+C1 big k0.0 n 362 mean -8.53 [-20.69, 4.37] D -8.79 [-21.48, 4.57] | k0.5 n 362 mean -13.44 [-25.84, -0.43] D -8.78 [-21.46, 4.58]
+C1 small k0.0 n 362 mean -6.39 [-13.87, 0.59] D -6.42 [-13.87, 0.58] | k0.5 n 362 mean -11.26 [-18.89, -4.11] D -6.37 [-13.83, 0.69]
+C2 big k0.0 n 205 mean -9.03 [-19.02, 1.10] D -10.91 [-21.45, 0.39] | k0.5 n 205 mean -13.70 [-23.98, -3.34] D -10.66 [-21.22, 0.63]
+C2 small k0.0 n 217 mean -0.01 [-9.00, 8.50] D -1.89 [-10.39, 6.36] | k0.5 n 217 mean -4.91 [-14.02, 3.72] D -1.87 [-10.38, 6.42]
+C3 big k0.0 n 130 mean -6.79 [-33.76, 20.62] D -2.50 [-24.64, 21.06] | k0.5 n 130 mean -21.47 [-49.27, 6.43] D -1.95 [-24.20, 21.76]
+C3 small k0.0 n 140 mean -18.50 [-35.58, -0.54] D -14.21 [-29.47, 1.57] | k0.5 n 140 mean -33.51 [-50.10, -16.07] D -13.99 [-29.31, 1.81]
+-- exit at the 16:00 bar instead of 15:55 (k0 / k0.5 / k1) --
+C1 n 576 k0 -9.23 k0.5 -14.64 [-23.93, -5.63] k1 -16.50
+C2 n 358 k0 -4.33 k0.5 -9.62 [-18.77, -1.07] k1 -11.43
+C3 n 270 k0 -17.94 k0.5 -34.29 [-51.78, -17.30] k1 -40.63
+-- C1 with Rule-201-flagged shorts skipped --
+k0.0 n 565 mean -7.94 [-14.93, -1.25]
+k0.5 n 565 mean -12.73 [-19.82, -5.87]
+k1.0 n 565 mean -14.03 [-21.18, -7.07]
+   flagged shorts: n 75, mean k0.5 -9.80 bp; unflagged shorts mean -15.73
+-- C3 with SOXS commission 10 bp per side --
+k0.5 mean -37.71 [-55.53, -19.70]
+k1.0 mean -42.56 [-60.59, -24.15]
+-- realised round-trip cost (k0 minus k0.5, k0 minus k1; bp) --
+cell  cost05  cost1
+  C1    4.92   6.29
+  C2    4.81   6.13
+  C3   14.85  19.70

@@ -1,0 +1,44 @@
+QQQ trading days in data 582 2023-07-03 .. 2025-11-03
+gap days present in data (should be 0): 0; post-gap days: ['2023-08-02', '2024-05-02', '2024-07-02', '2024-10-02', '2025-07-02', '2025-10-02']
+
+full-session days with a previous day 576; main (ex post-gap) 570
+
+(a) signal-source availability on main days
+  E (EWY ON TRADES first traded bar in [K,K+30m)): 0.033  (P0 missing 0, P1 missing 551); lag of first traded bar after K, min: median 10 mean 11.1
+  Q (KORU ON BID_ASK first valid bar in [K,K+30m)): 0.861  (P0 missing 0, P1 missing 79); P1 half-spread bp median 46.7 mean 59.2 p90 119.8
+  combined: 0.863
+  availability by year  E: {2023: 0.0, 2024: 0.025, 2025: 0.063}  Q: {2023: 0.869, 2024: 0.782, 2025: 0.951}
+SOURCE CHOICE (a): C
+
+(a) warm days 499 first warm 2023-10-17; valid signal among warm 432; eligible (gate) 499; gate fails among warm: both<18 0, half>30bp 0, trades<18 0
+  |s| median 0.68% mean 0.84% p80 1.31% p90 1.84% max 5.18%  thr80 median 1.20%  s>0 share 0.445
+  HALF SPLIT (median date of warm eligible cycles): 2024-10-24
+  U_80  n   52 rate 0.104 by year {2023: 3, 2024: 23, 2025: 26} mean |s| 2.00%
+  U_50  n  127 rate 0.255 by year {2023: 11, 2024: 58, 2025: 58} mean |s| 1.36%
+  U_90  n   27 rate 0.054 by year {2023: 2, 2024: 12, 2025: 13} mean |s| 2.41%
+  Dn_80  n   44 rate 0.088 by year {2023: 6, 2024: 20, 2025: 18} mean |s| 1.82%
+  Dn_50  n   97 rate 0.194 by year {2023: 12, 2024: 46, 2025: 39} mean |s| 1.32%
+  Dn_90  n   23 rate 0.046 by year {2023: 4, 2024: 10, 2025: 9} mean |s| 2.19%
+
+(b) warm days 510 first warm 2023-10-02; valid signal among warm 510; eligible (gate) 373; gate fails among warm: both<18 0, half>30bp 0, trades<18 137
+  |s| median 0.61% mean 0.87% p80 1.40% p90 1.91% max 11.03%  thr80 median 1.38%  s>0 share 0.558
+  HALF SPLIT (median date of warm eligible cycles): 2024-07-12
+  U_80  n   44 rate 0.118 by year {2023: 7, 2024: 30, 2025: 7} mean |s| 2.04%
+  U_50  n  105 rate 0.282 by year {2023: 19, 2024: 67, 2025: 19} mean |s| 1.45%
+  U_90  n   21 rate 0.056 by year {2023: 3, 2024: 14, 2025: 4} mean |s| 2.60%
+  Dn_80  n   36 rate 0.097 by year {2023: 4, 2024: 24, 2025: 8} mean |s| 2.33%
+  Dn_50  n   78 rate 0.209 by year {2023: 9, 2024: 55, 2025: 14} mean |s| 1.57%
+  Dn_90  n   23 rate 0.062 by year {2023: 1, 2024: 15, 2025: 7} mean |s| 2.73%
+
+(b) user rule |s_b| >= 1.5%: U 35 Dn 32
+(a) Korea-holiday (memory list) days among U/Dn triggers: 1; warm eligible krhol days 31
+(a) and (b) triggered on the same day: 21
+(a) five largest |s_a|: 2023-11-06 +5.2%, 2023-11-07 -4.0%, 2025-11-03 +3.4%, 2025-08-01 -3.3%, 2025-04-07 -3.3%
+
+KORU half-spread (bp) and fillability: all eligible days | triggered days
+  (a) 0930 n  499 fillable 1.000 half med   10.0 mean   10.5 p90   14.4 | trig n  96 fillable 1.000 med   10.3 mean   10.7
+  (a) 1555 n  499 fillable 1.000 half med    7.0 mean    7.7 p90   11.7 | trig n  96 fillable 1.000 med    7.2 mean    8.4
+  (a) KORU price at entry: median 3.73 min 1.41 max 10.00; trades in entry bar: median count 31, p10 7
+  (b) 1530 n  373 fillable 1.000 half med    6.6 mean    7.5 p90   11.6 | trig n  80 fillable 1.000 med    7.1 mean    7.9
+  (b) 1555 n  373 fillable 1.000 half med    6.9 mean    7.6 p90   11.7 | trig n  80 fillable 1.000 med    7.2 mean    8.0
+  (b) KORU price at entry: median 3.80 min 1.40 max 4.83; trades in entry bar: median count 8, p10 2

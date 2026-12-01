@@ -1,0 +1,124 @@
+events: R5 154 PL 157 D1 306 ALL 409  cycles 588 weeks 123
+unconditional TQQQ same-slot mean over all slots (bp):  {'H30_k0.0': 0.48, 'H30_k0.5': -4.35, 'H30_k1.0': -5.88, 'HEND_k0.0': 3.67, 'HEND_k0.5': -2.39, 'HEND_k1.0': -5.15}
+
+================ MAIN CELLS (TQQQ long, pooled sessions) ================
+
+--- cell H30 ---
+R5: n 154 unfillable 0 | k0 -5.2 [-13.3, +4.0] | k0.5 -10.1 [-18.4, -0.7] bonf[-20.3,+1.8] p1 0.982 | k1 -11.8 [-20.2, -2.2] | minus same-slot uncond -6.0 [-14.2, +3.4] | median -2.0 win 0.48 sd 59 | min-comm k0.5 -8.9 k1 -10.6
+PL: n 157 unfillable 0 | k0 +7.8 [-2.8, +18.8] | k0.5 +2.8 [-7.7, +13.8] bonf[-10.2,+17.1] p1 0.315 | k1 +1.1 [-9.3, +12.1] | minus same-slot uncond +6.8 [-3.7, +17.8] | median +0.6 win 0.51 sd 61 | min-comm k0.5 +4.1 k1 +2.4
+D1: n 306 unfillable 0 | k0 +1.1 [-5.3, +6.8] | k0.5 -4.0 [-10.5, +1.8] bonf[-12.6,+3.2] p1 0.901 | k1 -5.9 [-12.4, +0.0] | minus same-slot uncond +0.1 [-6.3, +5.9] | median +1.3 win 0.53 sd 52 | min-comm k0.5 -2.8 k1 -4.6
+ALL: n 409 unfillable 0 | k0 +2.6 [-0.8, +6.1] | k0.5 -2.4 [-5.9, +1.1] bonf[-6.9,+2.2] p1 0.911 | k1 -4.2 [-7.7, -0.6] | minus same-slot uncond +1.7 [-1.8, +5.3] | median -1.2 win 0.48 sd 41 | min-comm k0.5 -1.1 k1 -2.9
+  R5 - PL k0.0: -13.0 [-27.4, +1.5] bonf[-31.3,+4.8] p1 0.960
+  R5 - PL k0.5: -13.0 [-27.4, +1.5] bonf[-31.2,+5.0] p1 0.958
+  R5 - PL k1.0: -13.0 [-27.4, +1.6] bonf[-31.2,+5.0] p1 0.957
+  D1 - PL k0.0: -6.7 [-16.0, +3.0] bonf[-18.3,+5.9] p1 0.912
+  D1 - PL k0.5: -6.8 [-15.9, +2.7] bonf[-18.1,+5.6] p1 0.919
+  D1 - PL k1.0: -7.0 [-16.0, +2.5] bonf[-18.2,+5.2] p1 0.925
+  R5 - D1 k0.0: -6.3 [-14.1, +2.0] bonf[-16.2,+4.4] p1 0.933
+  R5 - D1 k0.5: -6.1 [-14.0, +2.3] bonf[-16.0,+4.7] p1 0.924
+  R5 - D1 k1.0: -6.0 [-13.9, +2.5] bonf[-15.9,+4.9] p1 0.918
+  R5 - ALL k0.0: -7.9 [-15.5, +1.1] bonf[-17.4,+3.9] p1 0.958
+  R5 - ALL k0.5: -7.7 [-15.5, +1.4] bonf[-17.3,+4.1] p1 0.953
+  R5 - ALL k1.0: -7.7 [-15.5, +1.5] bonf[-17.3,+4.2] p1 0.951
+  halves split at 2024-10-07: R5 net k0.5 -10.4 / -9.8 | R5-PL -19.7 / -6.9 (PL n 74/83)
+  drop best 5 R5 events: net k0.5 -14.1 | R5(drop5) - PL(full) -16.9 | best 5: [('2024-04-09', 81), ('2023-09-14', 85), ('2024-07-31', 96), ('2024-11-19', 113), ('2025-04-07', 165)]
+  drop best 5 of both: R5-PL -12.0
+  by year (k0.5 R5 | PL | diff): {2023: (np.float64(7.4), np.float64(3.9), np.float64(3.5), 13), 2024: (np.float64(-10.6), np.float64(9.8), np.float64(-20.4), 76), 2025: (np.float64(-13.1), np.float64(-5.2), np.float64(-7.9), 65)}
+  session POST: R5 n 20 k0 -1.9 k0.5 -7.2 k1 -9.2 | PL n 19 k0.5 -4.4 | R5-PL -2.8 [-28.9, +22.3]
+  session ON: R5 n 60 k0 -14.6 k0.5 -20.0 k1 -22.4 | PL n 65 k0.5 +13.7 | R5-PL -33.7 [-56.7, -11.4]
+  session PRE: R5 n 74 k0 +1.5 k0.5 -2.9 k1 -4.0 | PL n 73 k0.5 -5.0 | R5-PL +2.1 [-12.8, +17.6]
+  POST+PRE pooled (added after freeze): R5 n 94 k0.5 -3.8 | PL n 92 k0.5 -4.9 | R5-PL +1.0 [-11.3, +14.0]
+  R5 held(low>=L-0.10) n 72 k0 -6.0 k0.5 -10.9 | broke n 82 k0 -4.5 k0.5 -9.5
+  PL held(low>=L-0.10) n 62 k0 -2.9 k0.5 -7.7 | broke n 95 k0 +14.8 k0.5 +9.7
+  R5 at multiples of 10: n 82 k0.5 -11.8; other 5s: n 72 k0.5 -8.3
+  offset family (n, k0 mean, k0.5 minus-uncond): {0.0: (154, -5.2, -6.0), 0.5: (150, -6.4, -7.8), 1.0: (164, -5.7, -6.8), 1.5: (164, 0.3, -1.0), 2.0: (166, 6.1, 5.0), 2.5: (157, 7.8, 6.8), 3.0: (159, 2.2, 1.1), 3.5: (163, -2.0, -3.3), 4.0: (156, 0.5, -0.6), 4.5: (149, -7.5, -8.5)}
+  rank of offset 0 by k0 among 10 offsets (1 = best): 7
+  sens raw: R5 n 191 k0.5 -8.8 | PL n 196 k0.5 +7.7 | R5-PL -16.4 [-28.4, -4.1]
+  sens closetouch: R5 n 119 k0.5 -19.2 | PL n 128 k0.5 +5.8 | R5-PL -25.0 [-39.1, -8.3]
+  sens q5_tol0.25: R5 n 156 k0.5 -12.0 | PL n 163 k0.5 +3.9 | R5-PL -15.9 [-31.9, +0.8]
+  sens q5_tol0.05: R5 n 144 k0.5 -12.2 | PL n 159 k0.5 +3.7 | R5-PL -15.9 [-29.0, -1.8]
+  sens q2_tol0.1: R5 n 101 k0.5 -19.2 | PL n 107 k0.5 +6.3 | R5-PL -25.4 [-49.2, -1.4]
+  sens q10_tol0.1: R5 n 200 k0.5 -10.4 | PL n 204 k0.5 -0.9 | R5-PL -9.5 [-21.0, +1.9]
+
+--- cell HEND ---
+R5: n 154 unfillable 0 | k0 +1.9 [-22.3, +26.8] | k0.5 -4.3 [-28.4, +20.6] bonf[-34.6,+28.1] p1 0.620 | k1 -7.3 [-31.6, +17.7] | minus same-slot uncond -2.0 [-26.2, +22.9] | median -0.1 win 0.50 sd 155 | min-comm k0.5 -3.1 k1 -6.1
+PL: n 157 unfillable 0 | k0 +14.9 [-0.9, +31.3] | k0.5 +8.0 [-7.6, +24.6] bonf[-12.1,+29.5] p1 0.177 | k1 +4.4 [-11.6, +21.5] | minus same-slot uncond +10.5 [-5.0, +26.9] | median +4.4 win 0.53 sd 154 | min-comm k0.5 +9.3 k1 +5.7
+D1: n 306 unfillable 0 | k0 +1.1 [-6.8, +9.6] | k0.5 -5.8 [-13.6, +2.9] bonf[-15.8,+5.5] p1 0.910 | k1 -9.3 [-17.7, -0.3] | minus same-slot uncond -3.6 [-11.5, +5.0] | median +0.9 win 0.51 sd 127 | min-comm k0.5 -4.5 k1 -8.1
+ALL: n 409 unfillable 0 | k0 +3.4 [-4.5, +11.6] | k0.5 -3.7 [-12.0, +5.1] bonf[-14.0,+7.6] p1 0.808 | k1 -7.5 [-16.5, +1.9] | minus same-slot uncond -2.6 [-10.9, +6.1] | median +3.7 win 0.52 sd 118 | min-comm k0.5 -2.4 k1 -6.2
+  R5 - PL k0.0: -13.0 [-33.8, +9.0] bonf[-39.0,+14.1] p1 0.871
+  R5 - PL k0.5: -12.3 [-33.2, +9.8] bonf[-38.5,+15.3] p1 0.854
+  R5 - PL k1.0: -11.6 [-32.7, +10.6] bonf[-38.2,+16.3] p1 0.839
+  D1 - PL k0.0: -13.9 [-28.3, +0.7] bonf[-32.8,+4.5] p1 0.969
+  D1 - PL k0.5: -13.8 [-28.2, +0.8] bonf[-32.7,+4.7] p1 0.968
+  D1 - PL k1.0: -13.7 [-28.2, +0.9] bonf[-32.7,+4.7] p1 0.966
+  R5 - D1 k0.0: +0.9 [-19.5, +21.3] bonf[-24.8,+26.6] p1 0.449
+  R5 - D1 k0.5: +1.5 [-18.7, +21.7] bonf[-24.0,+27.0] p1 0.426
+  R5 - D1 k1.0: +2.0 [-18.0, +22.2] bonf[-23.1,+27.4] p1 0.407
+  R5 - ALL k0.0: -1.4 [-21.4, +19.3] bonf[-26.3,+24.9] p1 0.540
+  R5 - ALL k0.5: -0.5 [-20.7, +20.3] bonf[-25.6,+25.9] p1 0.507
+  R5 - ALL k1.0: +0.3 [-20.0, +21.3] bonf[-25.0,+27.0] p1 0.478
+  halves split at 2024-10-07: R5 net k0.5 +3.8 / -12.4 | R5-PL -0.6 / -23.6 (PL n 74/83)
+  drop best 5 R5 events: net k0.5 -22.2 | R5(drop5) - PL(full) -30.2 | best 5: [('2024-09-19', 275), ('2025-05-06', 347), ('2025-04-08', 608), ('2025-04-11', 626), ('2025-04-09', 796)]
+  drop best 5 of both: R5-PL -12.7
+  by year (k0.5 R5 | PL | diff): {2023: (np.float64(-5.5), np.float64(7.7), np.float64(-13.2), 13), 2024: (np.float64(3.9), np.float64(8.9), np.float64(-5.0), 76), 2025: (np.float64(-13.6), np.float64(7.1), np.float64(-20.6), 65)}
+  session POST: R5 n 20 k0 -5.2 k0.5 -10.2 k1 -11.8 | PL n 19 k0.5 +7.6 | R5-PL -17.7 [-70.5, +38.3]
+  session ON: R5 n 60 k0 -12.6 k0.5 -21.6 k1 -27.5 | PL n 65 k0.5 +13.0 | R5-PL -34.6 [-70.9, +11.2]
+  session PRE: R5 n 74 k0 +15.7 k0.5 +11.3 k1 +10.3 | PL n 73 k0.5 +3.6 | R5-PL +7.7 [-14.5, +30.7]
+  POST+PRE pooled (added after freeze): R5 n 94 k0.5 +6.8 | PL n 92 k0.5 +4.4 | R5-PL +2.3 [-16.3, +22.0]
+  R5 held(low>=L-0.10) n 72 k0 -22.7 k0.5 -30.0 | broke n 82 k0 +23.6 k0.5 +18.3
+  PL held(low>=L-0.10) n 62 k0 -0.5 k0.5 -6.2 | broke n 95 k0 +25.0 k0.5 +17.3
+  R5 at multiples of 10: n 82 k0.5 +2.7; other 5s: n 72 k0.5 -12.3
+  offset family (n, k0 mean, k0.5 minus-uncond): {0.0: (154, 1.9, -2.0), 0.5: (150, 1.7, -2.6), 1.0: (164, -3.0, -7.3), 1.5: (164, -0.5, -4.6), 2.0: (166, 11.3, 6.7), 2.5: (157, 14.9, 10.5), 3.0: (159, 9.8, 5.1), 3.5: (163, 4.1, -0.5), 4.0: (156, 7.2, 2.8), 4.5: (149, 3.2, -1.0)}
+  rank of offset 0 by k0 among 10 offsets (1 = best): 7
+  sens raw: R5 n 191 k0.5 -8.3 | PL n 196 k0.5 +14.4 | R5-PL -22.7 [-39.8, -5.3]
+  sens closetouch: R5 n 119 k0.5 -10.2 | PL n 128 k0.5 +4.9 | R5-PL -15.1 [-43.3, +14.0]
+  sens q5_tol0.25: R5 n 156 k0.5 -10.4 | PL n 163 k0.5 +9.9 | R5-PL -20.3 [-46.4, +7.7]
+  sens q5_tol0.05: R5 n 144 k0.5 -5.9 | PL n 159 k0.5 +8.3 | R5-PL -14.1 [-37.7, +11.0]
+  sens q2_tol0.1: R5 n 101 k0.5 -15.0 | PL n 107 k0.5 +27.7 | R5-PL -42.6 [-77.5, -8.8]
+  sens q10_tol0.1: R5 n 200 k0.5 -2.6 | PL n 204 k0.5 +2.9 | R5-PL -5.4 [-24.9, +13.7]
+
+================ Q2: high-beta carriers (report only; all in BID_ASK mid caliber, QQQ proxy = TQQQ mid return / 3) ================
+
+--- event set: ALL sharp drops (n 409) ---
+QQQ proxy same window (30 min) mean +0.9 bp, share > 0 0.55
+(i) amplitude vs normal beta
+  SOXL: normal beta [(None, None, np.float64(4.13), 18624)] | events n 409 carrier mean +0.4 QQQ +0.9 | event slope 4.44 [3.93, 5.08] vs normal 4.13 | residual (carrier - beta*QQQ) -3.3 [-7.4, +1.3] | QQQ>0 subset n 224: carrier +37.2 QQQ +9.5 ratio-of-means 3.93 residual -1.9 [-8.0, +5.0]
+  TSLL: normal beta [(None, '2024-04-02', np.float64(2.12), 5844), ('2024-04-02', None, np.float64(3.06), 12594)] | events n 405 carrier mean -4.4 QQQ +0.8 | event slope 3.09 [2.28, 3.86] vs normal 2.77 | residual (carrier - beta*QQQ) -6.8 [-13.0, +0.2] | QQQ>0 subset n 221: carrier +22.6 QQQ +9.4 ratio-of-means 2.39 residual -4.3 [-12.3, +6.2]
+  CONL: normal beta [(None, '2024-02-01', np.float64(1.65), 3695), ('2024-02-01', None, np.float64(3.18), 13770)] | events n 385 carrier mean +0.7 QQQ +0.8 | event slope 4.13 [3.08, 5.22] vs normal 2.88 | residual (carrier - beta*QQQ) -1.4 [-14.3, +11.2] | QQQ>0 subset n 211: carrier +31.3 QQQ +9.3 ratio-of-means 3.37 residual +3.9 [-8.0, +15.6]
+  MSTU: normal beta [('2024-09-18', None, np.float64(3.41), 8796)] | events n 179 carrier mean -2.7 QQQ +0.4 | event slope 4.97 [3.10, 6.98] vs normal 3.41 | residual (carrier - beta*QQQ) -4.1 [-34.7, +32.3] | QQQ>0 subset n 91: carrier +51.2 QQQ +11.4 ratio-of-means 4.48 residual +12.2 [-14.9, +45.0]
+(ii) tradable lag: signal = QQQ TRADES close(t+2)/close(t) - 1 > 0 (known at end of bar t+2); carrier bought in bar t+3, sold 30 min (and 10 min) later
+  signal available n 409; rebound (>0) n 205 mean +7.9 bp; not rebound n 204 mean -6.4 bp
+  hold 30 TQQQ: rebound n 201 k0 -2.6 [-9.6, +4.1] k0.5 -7.4 [-14.6, -0.6] k1 -9.0 [-16.3, -2.1] | not-rebound k0 -0.3 k0.5 -5.5 (n 197) | rebound - not k0.5 -1.9 [-10.2, +6.6]
+  hold 30 SOXL: rebound n 201 k0 -3.5 [-13.2, +6.7] k0.5 -13.3 [-23.6, -2.6] k1 -19.1 [-29.5, -8.3] | not-rebound k0 +1.8 k0.5 -9.2 (n 195) | rebound - not k0.5 -4.0 [-16.3, +8.8] | residual vs beta*QQQ: rebound +0.1 [-4.6, +4.9] ; rebound - not -2.0 [-8.8, +5.2]
+  hold 30 TSLL: rebound n 200 k0 -8.4 [-21.3, +5.1] k0.5 -23.3 [-36.3, -9.7] k1 -29.7 [-42.8, -16.0] | not-rebound k0 -3.7 k0.5 -19.5 (n 195) | rebound - not k0.5 -3.8 [-17.8, +11.1] | residual vs beta*QQQ: rebound -6.0 [-14.0, +4.4] ; rebound - not -2.5 [-11.1, +8.4]
+  hold 30 CONL: rebound n 195 k0 -19.5 [-36.7, -1.6] k0.5 -53.0 [-74.0, -32.9] k1 -82.3 [-111.4, -57.5] | not-rebound k0 +0.6 k0.5 -38.9 (n 179) | rebound - not k0.5 -14.1 [-35.3, +6.0] | residual vs beta*QQQ: rebound -15.6 [-30.9, -0.7] ; rebound - not -16.6 [-37.1, +2.0]
+  hold 30 MSTU: rebound n 105 k0 -10.8 [-35.3, +16.5] k0.5 -30.7 [-54.0, -5.6] k1 -48.6 [-71.4, -25.0] | not-rebound k0 -15.4 k0.5 -38.0 (n 71) | rebound - not k0.5 +7.3 [-23.1, +39.4] | residual vs beta*QQQ: rebound -4.8 [-24.7, +15.7] ; rebound - not +11.1 [-17.4, +39.4]
+  hold 10 TQQQ: rebound n 205 k0 +0.6 [-2.5, +3.9] k0.5 -4.2 [-7.4, -0.8] k1 -5.8 [-9.3, -2.4] | not-rebound k0 -0.5 k0.5 -5.6 (n 204) | rebound - not k0.5 +1.4 [-2.4, +5.3]
+  hold 10 SOXL: rebound n 205 k0 -0.7 [-6.0, +5.0] k0.5 -10.6 [-16.6, -4.4] k1 -16.6 [-23.2, -9.9] | not-rebound k0 +2.1 k0.5 -8.6 (n 203) | rebound - not k0.5 -2.0 [-9.6, +6.0] | residual vs beta*QQQ: rebound -1.5 [-5.2, +2.0] ; rebound - not -4.2 [-9.9, +1.0]
+  hold 10 TSLL: rebound n 204 k0 +3.5 [-5.4, +17.3] k0.5 -11.6 [-21.1, +2.7] k1 -18.2 [-28.6, -3.5] | not-rebound k0 -2.2 k0.5 -17.9 (n 201) | rebound - not k0.5 +6.4 [-4.2, +21.0] | residual vs beta*QQQ: rebound +2.8 [-4.8, +15.4] ; rebound - not +4.3 [-4.7, +17.6]
+  hold 10 CONL: rebound n 199 k0 -1.6 [-9.6, +7.1] k0.5 -35.5 [-49.8, -23.5] k1 -65.4 [-89.9, -46.3] | not-rebound k0 +3.0 k0.5 -39.2 (n 188) | rebound - not k0.5 +3.6 [-6.8, +13.5] | residual vs beta*QQQ: rebound -2.1 [-9.0, +5.1] ; rebound - not -5.8 [-14.7, +3.4]
+  hold 10 MSTU: rebound n 106 k0 +0.2 [-13.2, +18.8] k0.5 -19.1 [-31.0, -3.6] k1 -36.3 [-47.6, -22.8] | not-rebound k0 -0.4 k0.5 -23.0 (n 74) | rebound - not k0.5 +3.9 [-11.6, +24.5] | residual vs beta*QQQ: rebound -1.2 [-13.3, +15.5] ; rebound - not -2.5 [-14.8, +11.2]
+
+--- event set: R5 round-level (n 154) ---
+QQQ proxy same window (30 min) mean -1.7 bp, share > 0 0.51
+(i) amplitude vs normal beta
+  SOXL: normal beta [(None, None, np.float64(4.13), 18624)] | events n 154 carrier mean -19.6 QQQ -1.7 | event slope 4.39 [3.93, 4.96] vs normal 4.13 | residual (carrier - beta*QQQ) -12.4 [-21.0, -4.7] | QQQ>0 subset n 79: carrier +37.5 QQQ +11.5 ratio-of-means 3.26 residual -10.1 [-16.5, -3.3]
+  TSLL: normal beta [(None, '2024-04-02', np.float64(2.12), 5844), ('2024-04-02', None, np.float64(3.06), 12594)] | events n 153 carrier mean -24.0 QQQ -1.7 | event slope 3.45 [2.34, 5.08] vs normal 2.87 | residual (carrier - beta*QQQ) -18.6 [-39.9, +2.8] | QQQ>0 subset n 79: carrier +28.8 QQQ +11.5 ratio-of-means 2.50 residual -4.3 [-25.8, +24.1]
+  CONL: normal beta [(None, '2024-02-01', np.float64(1.65), 3695), ('2024-02-01', None, np.float64(3.18), 13770)] | events n 149 carrier mean -38.2 QQQ -1.8 | event slope 3.36 [2.42, 4.49] vs normal 3.00 | residual (carrier - beta*QQQ) -31.8 [-47.1, -18.3] | QQQ>0 subset n 76: carrier +9.3 QQQ +11.7 ratio-of-means 0.80 residual -25.3 [-47.0, -7.8]
+  MSTU: normal beta [('2024-09-18', None, np.float64(3.41), 8796)] | events n 76 carrier mean -34.2 QQQ -2.4 | event slope 4.45 [2.63, 5.57] vs normal 3.41 | residual (carrier - beta*QQQ) -26.1 [-57.8, -0.9] | QQQ>0 subset n 43: carrier +7.3 QQQ +10.7 ratio-of-means 0.68 residual -29.1 [-85.2, +16.7]
+(ii) tradable lag: signal = QQQ TRADES close(t+2)/close(t) - 1 > 0 (known at end of bar t+2); carrier bought in bar t+3, sold 30 min (and 10 min) later
+  signal available n 154; rebound (>0) n 89 mean +16.5 bp; not rebound n 65 mean -11.2 bp
+  hold 30 TQQQ: rebound n 88 k0 +0.1 [-11.3, +11.2] k0.5 -4.7 [-16.3, +6.5] k1 -6.2 [-18.1, +5.1] | not-rebound k0 -10.4 k0.5 -15.4 (n 62) | rebound - not k0.5 +10.7 [-7.7, +28.5]
+  hold 30 SOXL: rebound n 88 k0 -4.3 [-17.6, +9.9] k0.5 -13.1 [-27.2, +1.8] k1 -17.9 [-32.4, -2.6] | not-rebound k0 -23.0 k0.5 -32.4 (n 61) | rebound - not k0.5 +19.3 [-5.8, +43.3] | residual vs beta*QQQ: rebound -4.4 [-11.8, +2.8] ; rebound - not +3.2 [-7.9, +14.8]
+  hold 30 TSLL: rebound n 88 k0 +5.9 [-15.3, +32.0] k0.5 -8.6 [-29.6, +17.5] k1 -14.1 [-35.1, +12.1] | not-rebound k0 -50.5 k0.5 -65.4 (n 61) | rebound - not k0.5 +56.8 [+10.4, +113.2] | residual vs beta*QQQ: rebound +6.3 [-12.9, +28.9] ; rebound - not +45.6 [+7.4, +95.2]
+  hold 30 CONL: rebound n 88 k0 -26.0 [-45.9, -5.2] k0.5 -58.7 [-82.5, -35.8] k1 -87.2 [-119.0, -59.7] | not-rebound k0 -39.9 k0.5 -73.9 (n 60) | rebound - not k0.5 +15.2 [-17.6, +48.9] | residual vs beta*QQQ: rebound -24.7 [-42.7, -7.7] ; rebound - not +2.8 [-24.0, +29.1]
+  hold 30 MSTU: rebound n 47 k0 -31.9 [-56.0, -3.0] k0.5 -51.9 [-78.2, -21.5] k1 -69.8 [-99.7, -36.9] | not-rebound k0 -80.1 k0.5 -93.7 (n 27) | rebound - not k0.5 +41.9 [+0.8, +88.6] | residual vs beta*QQQ: rebound -25.0 [-55.1, +0.5] ; rebound - not +36.7 [-4.6, +84.1]
+  hold 10 TQQQ: rebound n 89 k0 -1.7 [-7.3, +3.4] k0.5 -6.5 [-12.2, -1.2] k1 -8.1 [-13.8, -2.7] | not-rebound k0 -0.7 k0.5 -5.7 (n 65) | rebound - not k0.5 -0.8 [-11.6, +9.1]
+  hold 10 SOXL: rebound n 89 k0 -5.1 [-13.0, +1.8] k0.5 -13.9 [-21.7, -6.4] k1 -18.5 [-26.5, -10.7] | not-rebound k0 -4.4 k0.5 -15.6 (n 65) | rebound - not k0.5 +1.8 [-14.4, +16.9] | residual vs beta*QQQ: rebound -2.8 [-6.5, +0.4] ; rebound - not +0.6 [-7.9, +8.0]
+  hold 10 TSLL: rebound n 89 k0 +3.4 [-16.1, +33.5] k0.5 -11.1 [-30.6, +19.3] k1 -16.5 [-36.3, +14.1] | not-rebound k0 -27.2 k0.5 -42.0 (n 64) | rebound - not k0.5 +31.0 [-1.5, +71.5] | residual vs beta*QQQ: rebound +4.7 [-12.7, +33.2] ; rebound - not +30.7 [+2.3, +67.6]
+  hold 10 CONL: rebound n 89 k0 -16.9 [-33.6, -3.2] k0.5 -50.0 [-73.3, -31.1] k1 -79.0 [-112.2, -52.6] | not-rebound k0 -5.7 k0.5 -41.1 (n 64) | rebound - not k0.5 -8.9 [-34.0, +16.6] | residual vs beta*QQQ: rebound -14.6 [-29.3, -2.8] ; rebound - not -9.9 [-31.2, +11.3]
+  hold 10 MSTU: rebound n 48 k0 -8.1 [-27.6, +6.1] k0.5 -26.6 [-50.0, -10.4] k1 -43.0 [-71.0, -23.9] | not-rebound k0 +3.0 k0.5 -10.4 (n 29) | rebound - not k0.5 -16.2 [-56.7, +15.7] | residual vs beta*QQQ: rebound -8.2 [-28.9, +7.1] ; rebound - not -14.1 [-42.0, +10.0]
+
+--- AXTI stock (TRADES, descriptive, not tradable) ---
+  ALL: only 4/409 events have AXTI trades in both bars - no description possible
+  R5: only 0/154 events have AXTI trades in both bars - no description possible

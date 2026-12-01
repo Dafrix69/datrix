@@ -1,0 +1,92 @@
+gap_*.parquet files present at run time (count of names): {'TQQQ': 0, 'SOXL': 0}
+TQQQ: calendar days with any bar 716 | days with 09:30 bar 582 | signal bars: a present 573 b present 582 both ok 572 bad 0 | days with 09:30 bar but signal invalid 10 (a missing 9, b missing 0) | has threshold 532 | up 59 dn 35 | up & unfillable 0
+   known gap days: 2023-08-01:MISSING 2024-05-01:MISSING 2024-07-01:MISSING 2024-10-01:MISSING 2025-07-01:MISSING 2025-10-01:MISSING
+   invalid cycles after first eligible day (have 09:30 bar, no valid signal): 1: 2023-07-19
+SOXL: calendar days with any bar 716 | days with 09:30 bar 582 | signal bars: a present 573 b present 582 both ok 556 bad 0 | days with 09:30 bar but signal invalid 26 (a missing 9, b missing 0) | has threshold 516 | up 50 dn 45 | up & unfillable 0
+   known gap days: 2023-08-01:MISSING 2024-05-01:MISSING 2024-07-01:MISSING 2024-10-01:MISSING 2025-07-01:MISSING 2025-10-01:MISSING
+   invalid cycles after first eligible day (have 09:30 bar, no valid signal): 17: 2023-07-19 2024-01-10 2024-01-31 2024-02-01 2024-02-05 2024-02-14 2024-02-22 2024-03-13 2024-04-15 2024-04-23 2024-05-09 2024-05-21 2024-06-03 2024-06-21 2024-06-25 2024-06-28 2024-07-25
+
+########## REPRODUCTION of P-0056 CL04-long (seed 56 = P-0056 seed; expected n 85, k0 +54.8, k0.5 +49.3 [+17.3,+81.1], D1 +53.2 [+22.5,+83.9], drop5 +17.8) ##########
+
+===== TRAIN reproduction, seed 56 | eligible cycles 532 2023-09-14..2025-11-03 | seed 56 =====
+trigger: cycles 85 (0.160) member-days 109 (0.104) | TQQQ 59 SOXL 50 | unfillable member-days 0
+  k0       : n 85 mean +54.84 [+22.5,+87.1] p1 0.0009 se 16.4 | U +1.27 D1 +53.57 [+22.6,+84.6] p 0.0011 | N -4.12 (n 506) D3 +58.95 [+24.1,+93.8] p 0.0009
+  k0.5     : n 85 mean +49.34 [+17.3,+81.1] p1 0.0013 se 16.2 | U -3.91 D1 +53.24 [+22.5,+83.9] p 0.0010 | N -9.27 (n 506) D3 +58.61 [+24.1,+93.0] p 0.0009
+  k1       : n 85 mean +47.60 [+15.7,+79.3] p1 0.0019 se 16.1 | U -5.60 D1 +53.20 [+22.6,+83.7] p 0.0009 | N -10.97 (n 506) D3 +58.57 [+24.2,+92.9] p 0.0008
+  k0.5 $1  : n 85 mean +51.10 [+18.9,+83.3] p1 0.0012 se 16.3 | U -2.43 D1 +53.52 [+22.6,+84.4] p 0.0011 | N -7.82 (n 506) D3 +58.91 [+24.2,+93.5] p 0.0009
+  k1 $1    : n 85 mean +49.36 [+17.2,+81.4] p1 0.0013 se 16.3 | U -4.12 D1 +53.48 [+22.7,+84.3] p 0.0010 | N -9.51 (n 506) D3 +58.87 [+24.2,+93.4] p 0.0008
+  halves (trigger-count midpoint 2024-10-03): +72.06 (n 42) / +27.14 (n 43)
+  halves (calendar midpoint of eligible cycles 2024-10-09): +71.52 (n 43) / +26.62 (n 42)
+  by year k0.5: 2023 +82.6 (n 11) 2024 +49.7 (n 39) 2025 +38.5 (n 35) | k0: 2023 +89.5 2024 +54.2 2025 +44.6
+  TQQQ: n 59 k0 +34.16 k0.5 +29.90 k1 +28.85 median +28.1 win 0.644 | entry/exit half-spread mean bp 1.18/0.91
+  SOXL: n 50 k0 +95.98 k0.5 +89.02 k1 +86.41 median +36.1 win 0.600 | entry/exit half-spread mean bp 2.70/2.47
+  drop best 1/3/5/10 (k0.5): +43.08 / +30.44 / +17.81 / -6.64 | $1 comm: +44.81 / +32.05 / +19.42 / -5.00 | k0 drop5 +23.05
+  median +25.5 win 0.624 sd 208.5 iid se 22.6 | sum 4194 bp; best 5 2769 (0.66); best 10 4691 (1.12); rest after best 10: -498
+
+===== TRAIN, own seed 61 | eligible cycles 532 2023-09-14..2025-11-03 | seed 61 =====
+trigger: cycles 85 (0.160) member-days 109 (0.104) | TQQQ 59 SOXL 50 | unfillable member-days 0
+  k0       : n 85 mean +54.84 [+23.0,+86.8] p1 0.0004 se 16.4 | U +1.27 D1 +53.57 [+21.9,+84.2] p 0.0003 | N -4.12 (n 506) D3 +58.95 [+24.0,+93.4] p 0.0002
+  k0.5     : n 85 mean +49.34 [+17.7,+81.1] p1 0.0013 se 16.2 | U -3.91 D1 +53.24 [+21.9,+83.4] p 0.0003 | N -9.27 (n 506) D3 +58.61 [+24.0,+92.8] p 0.0002
+  k1       : n 85 mean +47.60 [+16.0,+79.4] p1 0.0014 se 16.2 | U -5.60 D1 +53.20 [+22.0,+83.3] p 0.0003 | N -10.97 (n 506) D3 +58.57 [+24.1,+92.5] p 0.0002
+  k0.5 $1  : n 85 mean +51.10 [+19.3,+83.1] p1 0.0011 se 16.3 | U -2.43 D1 +53.52 [+22.0,+84.0] p 0.0003 | N -7.82 (n 506) D3 +58.91 [+24.1,+93.3] p 0.0002
+  k1 $1    : n 85 mean +49.36 [+17.6,+81.3] p1 0.0013 se 16.3 | U -4.12 D1 +53.48 [+22.0,+83.8] p 0.0003 | N -9.51 (n 506) D3 +58.87 [+24.2,+93.1] p 0.0002
+  halves (trigger-count midpoint 2024-10-03): +72.06 (n 42) / +27.14 (n 43)
+  halves (calendar midpoint of eligible cycles 2024-10-09): +71.52 (n 43) / +26.62 (n 42)
+  by year k0.5: 2023 +82.6 (n 11) 2024 +49.7 (n 39) 2025 +38.5 (n 35) | k0: 2023 +89.5 2024 +54.2 2025 +44.6
+  TQQQ: n 59 k0 +34.16 k0.5 +29.90 k1 +28.85 median +28.1 win 0.644 | entry/exit half-spread mean bp 1.18/0.91
+  SOXL: n 50 k0 +95.98 k0.5 +89.02 k1 +86.41 median +36.1 win 0.600 | entry/exit half-spread mean bp 2.70/2.47
+  drop best 1/3/5/10 (k0.5): +43.08 / +30.44 / +17.81 / -6.64 | $1 comm: +44.81 / +32.05 / +19.42 / -5.00 | k0 drop5 +23.05
+  median +25.5 win 0.624 sd 208.5 iid se 22.6 | sum 4194 bp; best 5 2769 (0.66); best 10 4691 (1.12); rest after best 10: -498
+  --- largest 10 trigger days (k0.5) ---
+            k05_bp        who    J_bp    legs_bp
+day                                             
+2023-10-26   574.5       SOXL     117       +574
+2025-04-23   564.1       SOXL      84       +564
+2025-04-08   559.0  TQQQ SOXL  38 111  +494 +624
+2024-08-08   550.3  TQQQ SOXL  43 136  +436 +665
+2024-01-18   520.7       SOXL     195       +521
+2024-03-07   463.2       SOXL     110       +463
+2025-03-12   445.9  TQQQ SOXL   54 86  +387 +505
+2024-05-03   359.7  TQQQ SOXL  28 120  +312 +408
+2025-01-17   342.7       TQQQ      37       +343
+2023-11-29   311.3       SOXL      74       +311
+  --- worst 5 trigger days ---
+            k05_bp        who    J_bp    legs_bp
+day                                             
+2025-02-28  -435.2       SOXL      70       -435
+2024-04-02  -347.7       TQQQ      33       -348
+2025-04-03  -345.6  TQQQ SOXL   40 82  -173 -518
+2025-01-28  -342.9  TQQQ SOXL  58 122  -148 -538
+2025-03-21  -299.3       TQQQ      39       -299
+  top-10 composition: SOXL in 9, TQQQ in 5, both 4; by year {2023: 2, 2024: 4, 2025: 4}; by month {'2023-10': 1, '2023-11': 1, '2024-01': 1, '2024-03': 1, '2024-05': 1, '2024-08': 1, '2025-01': 1, '2025-03': 1, '2025-04': 2}
+  [report L1555] k0: n 85 mean +97.74 [-4.6,+221.0] | U +5.87 D1 +91.87 [-2.9,+203.6] | drop5 -23.09
+  [report L1555] k0.5: n 85 mean +92.33 [-9.7,+214.9] | U +0.80 D1 +91.52 [-2.9,+202.8] | drop5 -28.27
+  [report L1555] k1: n 85 mean +90.67 [-11.2,+212.8] | U -0.78 D1 +91.45 [-2.8,+202.7] | drop5 -29.80
+  [report segments, trigger member-days, mid-to-mid gross bp] e_s1 +0.80 (TQQQ -0.6 SOXL +2.5) | s1_s2 +19.48 (TQQQ +13.9 SOXL +26.1) | s2_s3 +33.91 (TQQQ +26.4 SOXL +42.8) | s3_x +8.47 (TQQQ -5.2 SOXL +24.6)
+  [same segments, all threshold member-days]              e_s1 -2.01 | s1_s2 +1.56 | s2_s3 +7.60 | s3_x -6.09
+  [report down-jump, long same window] n 62 k0.5 -22.82 D1 -18.92 [-90.8,+57.8]
+  [report dose] up-trigger minus (J>0, not triggered): base n 323 mean -18.49 | diff +67.83 [+31.3,+106.8] p 0.0002
+  [report] neither-triggered days long: n 486 mean -9.15
+
+===== data-gap accounting =====
+TQQQ: threshold member-days 532; gap days in universe:  | absent: 2023-08-01 2024-05-01 2024-07-01 2024-10-01 2025-07-01 2025-10-01
+SOXL: threshold member-days 516; gap days in universe:  | absent: 2023-08-01 2024-05-01 2024-07-01 2024-10-01 2025-07-01 2025-10-01
+
+===== R6: rolling 252-eligible-cycle windows, step 21 (criteria T1-T7 as written in section 5; T6 split at window midpoint) =====
+     start        end  n  mean   se    lo  p1   d1  d1lo   d3  d3lo   k1  tqqq  soxl   h1   h2  drop5  median  win
+2023-09-14 2024-09-17 40  73.6 20.8  33.4 0.0 73.3  38.6 82.4  45.6 72.0  35.7 161.5 85.6 60.3   13.5    30.0  0.7
+2023-10-13 2024-10-17 42  72.5 19.7  35.8 0.0 62.1  28.6 70.6  34.1 71.0  37.6 149.3 67.0 78.6   15.6    37.5  0.7
+2023-11-13 2024-11-15 42  61.2 18.8  25.7 0.0 58.8  26.8 67.2  32.1 59.7  38.5 115.6 65.8 55.0    9.9    37.5  0.7
+2023-12-13 2024-12-17 38  53.6 21.7  10.3 0.0 51.6  12.3 58.5  15.1 52.1  32.9  99.5 52.3 55.3   -2.8    45.5  0.7
+2024-01-16 2025-01-21 41  64.4 25.2  17.8 0.0 59.4  18.9 66.9  21.0 62.9  48.3 105.3 54.5 78.4   11.2    48.5  0.7
+2024-02-14 2025-02-20 39  46.0 23.4  -1.3 0.0 43.8   3.8 49.8   5.0 44.4  44.6  63.9 57.4 31.2   -6.7    43.1  0.6
+2024-03-15 2025-03-21 44  35.2 23.2  -8.9 0.1 42.0   3.7 49.6   5.3 33.6  37.5  55.4 60.3 16.2  -11.6    35.6  0.6
+2024-04-16 2025-04-22 47  42.4 22.9  -2.1 0.0 54.3  10.0 63.4  12.0 40.4  61.5  50.3 78.6 15.5   -6.3    43.1  0.6
+2024-05-16 2025-05-21 44  43.9 25.2  -4.2 0.0 54.7   5.0 62.1   5.1 41.8  51.4  53.8 55.0 36.2  -13.6    12.3  0.5
+2024-06-17 2025-06-23 43  40.1 26.3 -10.2 0.1 51.3   0.4 58.2  -0.4 38.0  38.6  57.5 55.3 31.0  -19.4    11.2  0.6
+2024-07-19 2025-07-24 40  38.0 28.9 -18.1 0.1 47.2 -12.2 54.0 -12.4 35.8  37.0  56.5 78.4  8.1  -27.0     6.2  0.5
+2024-08-19 2025-08-22 39  33.6 28.0 -20.5 0.1 46.0 -11.8 50.8 -13.0 31.5  30.4  44.1 31.2 35.4  -26.7     6.8  0.5
+2024-09-18 2025-09-23 41  28.1 25.5 -22.8 0.1 39.5 -19.5 42.8 -22.1 26.1  24.2  42.1 16.2 46.8  -29.5     5.6  0.5
+2024-10-18 2025-10-23 41  27.9 25.8 -22.4 0.1 43.2 -13.7 46.3 -17.7 25.9  24.8  41.7 15.5 51.6  -29.8     5.6  0.5
+windows 14 | pass counts: T1 5 T2 10 T3 14 T3ci 9 T4 14 T5 14 T6 14 T7 4 ALL 4 p0034 4
+n per window: min 38 median 41 max 47 | bootstrap se: min 18.8 median 24.3 max 28.9

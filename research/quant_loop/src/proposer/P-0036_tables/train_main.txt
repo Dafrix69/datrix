@@ -1,0 +1,122 @@
+status counts by sym:
+sym   status  
+SOXL  half_day      6
+      ok          576
+TQQQ  half_day      6
+      ok          576
+
+basket cycles 576 members per cycle {2: 576} first 2023-07-05 last 2025-11-03
+
+===== BASKET (TQQQ+SOXL equal weight)  n=576 =====
+-- cell A long-only
+  trigger rate (days with >=1 order): 0.9896  orders/day mean 7.56  switches/day 7.02  e_long 0.548  e_short 0.0
+  k0 gross (no fee): +3.3 [-8.8, +16.0]  k0 net of fee: -10.3 [-22.3, +2.1]
+  k0.5 net: -15.6 [-27.7, -3.3]  97.5%: [-29.4, -1.5]  one-sided p 0.9933  win rate 0.368
+  k1 net: -21.0 [-33.2, -8.5]
+  D = rule - U (k0.5): -12.2 [-34.6, +10.5]  p 0.851
+  timing T (gross, e=0.548): +2.5 [-9.0, +14.2]  p 0.3401
+  fee/day bp 13.64  spread cost k0->k0.5 bp 5.31  k0.5->k1 bp 5.3
+  long leg gross 3.3  short leg gross 0.0
+  k0.5 drop best5: -27.0  drop worst5: -9.6  sd bp 249.0
+  halves k0.5: -15.3 / -16.0  gross: 3.8 / 2.8  D: -1.5 / -22.9
+  2023: n 123 gross -1.9 k0.5 -27.2 k1 -34.0 D -21.1 U -6.0
+  2024: n 246 gross +3.4 k0.5 -11.5 k1 -15.5 D +8.3 U -19.8
+  2025: n 207 gross +6.3 k0.5 -13.8 k1 -19.6 D -31.3 U +17.6
+  gross by day-range tercile: {'lo': -43.2, 'mid': -6.9, 'hi': 60.0}  k0.5: {'lo': -64.4, 'mid': -26.1, 'hi': 43.6}
+  16:00-exit sensitivity k0.5: -17.0 n 576
+-- cell B long/short
+  trigger rate (days with >=1 order): 1.0  orders/day mean 15.01  switches/day 7.51  e_long 0.548  e_short 0.452
+  k0 gross (no fee): +5.6 [-16.3, +27.8]  k0 net of fee: -21.5 [-45.2, +2.3]
+  k0.5 net: -32.0 [-56.8, -7.3]  97.5%: [-60.3, -3.2]  one-sided p 0.9939  win rate 0.417
+  k1 net: -42.6 [-68.5, -16.7]
+  D = rule - U (k0.5): -28.6 [-73.6, +17.1]  p 0.8862
+  timing T (gross, e=0.096): +5.5 [-17.7, +29.0]  p 0.3236
+  fee/day bp 27.08  spread cost k0->k0.5 bp 10.54  k0.5->k1 bp 10.54
+  long leg gross 3.3  short leg gross 2.3
+  k0.5 drop best5: -45.3  drop worst5: -21.9  sd bp 349.0
+  halves k0.5: -21.2 / -42.8  gross: 16.7 / -5.5  D: -7.5 / -49.7
+  2023: n 123 gross -3.9 k0.5 -54.0 k1 -67.5 D -47.9 U -6.0
+  2024: n 246 gross +22.7 k0.5 -7.0 k1 -15.1 D +12.9 U -19.8
+  2025: n 207 gross -9.1 k0.5 -48.8 k1 -60.4 D -66.3 U +17.6
+  gross by day-range tercile: {'lo': -128.1, 'mid': -47.3, 'hi': 192.2}  k0.5: {'lo': -169.6, 'mid': -85.5, 'hi': 159.0}
+  16:00-exit sensitivity k0.5: -35.9 n 576
+-- U buy 09:35 sell 15:55: gross +1.5 [-25.7, +28.8]  k0.5 -3.4 [-30.3, +23.4]
+
+===== TQQQ  n=576 =====
+-- cell A long-only
+  trigger rate (days with >=1 order): 0.9861  orders/day mean 7.49  switches/day 6.93  e_long 0.555  e_short 0.0
+  k0 gross (no fee): +4.5 [-6.7, +16.7]  k0 net of fee: -8.1 [-19.8, +4.4]
+  k0.5 net: -11.2 [-23.2, +1.3]  97.5%: [-24.9, +3.2]  one-sided p 0.9621  win rate 0.373
+  k1 net: -14.4 [-26.5, -1.8]
+  D = rule - U (k0.5): -11.3 [-26.8, +4.8]  p 0.9131
+  timing T (gross, e=0.555): +2.2 [-6.7, +11.2]  p 0.3226
+  fee/day bp 12.54  spread cost k0->k0.5 bp 3.18  k0.5->k1 bp 3.18
+  long leg gross 4.5  short leg gross 0.0
+  k0.5 drop best5: -20.7  drop worst5: -6.2  sd bp 205.0
+  halves k0.5: -22.8 / 0.3  gross: -3.7 / 12.7  D: -12.6 / -9.9
+  2023: n 123 gross -12.5 k0.5 -36.6 k1 -41.4 D -25.3 U -11.2
+  2024: n 246 gross +5.9 k0.5 -8.6 k1 -11.5 D -1.8 U -6.8
+  2025: n 207 gross +12.9 k0.5 +0.7 k1 -1.8 D -14.1 U +14.8
+  gross by day-range tercile: {'lo': -31.1, 'mid': 8.5, 'hi': 36.1}  k0.5: {'lo': -49.0, 'mid': -7.7, 'hi': 23.0}
+  16:00-exit sensitivity k0.5: -12.3 n 576
+  TQQQ real-price commission sensitivity k0.5: -6.6
+-- cell B long/short
+  trigger rate (days with >=1 order): 1.0  orders/day mean 14.84  switches/day 7.42  e_long 0.555  e_short 0.445
+  k0 gross (no fee): +5.1 [-12.1, +22.6]  k0 net of fee: -19.8 [-38.4, -1.1]
+  k0.5 net: -26.1 [-45.3, -7.1]  97.5%: [-47.9, -4.3]  one-sided p 0.9967  win rate 0.46
+  k1 net: -32.4 [-52.0, -12.8]
+  D = rule - U (k0.5): -26.1 [-57.2, +6.3]  p 0.9422
+  timing T (gross, e=0.109): +4.7 [-13.1, +22.9]  p 0.31
+  fee/day bp 24.9  spread cost k0->k0.5 bp 6.32  k0.5->k1 bp 6.32
+  long leg gross 4.5  short leg gross 0.7
+  k0.5 drop best5: -37.0  drop worst5: -17.3  sd bp 279.0
+  halves k0.5: -40.0 / -12.1  gross: -2.0 / 12.3  D: -29.8 / -22.4
+  2023: n 123 gross -19.5 k0.5 -67.4 k1 -76.9 D -56.1 U -11.2
+  2024: n 246 gross +14.7 k0.5 -14.1 k1 -20.0 D -7.4 U -6.8
+  2025: n 207 gross +8.4 k0.5 -15.8 k1 -20.7 D -30.5 U +14.8
+  gross by day-range tercile: {'lo': -91.6, 'mid': -28.8, 'hi': 135.9}  k0.5: {'lo': -126.9, 'mid': -60.5, 'hi': 109.2}
+  16:00-exit sensitivity k0.5: -28.7 n 576
+  TQQQ real-price commission sensitivity k0.5: -16.9
+-- U buy 09:35 sell 15:55: gross +4.2 [-16.8, +25.9]  k0.5 +0.0 [-20.9, +21.7]
+
+===== SOXL  n=576 =====
+-- cell A long-only
+  trigger rate (days with >=1 order): 0.9705  orders/day mean 7.64  switches/day 7.11  e_long 0.541  e_short 0.0
+  k0 gross (no fee): +2.1 [-14.0, +18.4]  k0 net of fee: -12.6 [-29.0, +3.9]
+  k0.5 net: -20.1 [-36.9, -3.3]  97.5%: [-39.2, -0.8]  one-sided p 0.9904  win rate 0.358
+  k1 net: -27.5 [-44.8, -10.1]
+  D = rule - U (k0.5): -13.2 [-43.8, +18.0]  p 0.7945
+  timing T (gross, e=0.541): +2.7 [-13.7, +19.7]  p 0.3711
+  fee/day bp 14.73  spread cost k0->k0.5 bp 7.43  k0.5->k1 bp 7.43
+  long leg gross 2.1  short leg gross 0.0
+  k0.5 drop best5: -33.8  drop worst5: -12.4  sd bp 318.0
+  halves k0.5: -7.7 / -32.4  gross: 11.3 / -7.1  D: 9.6 / -35.9
+  2023: n 123 gross +8.7 k0.5 -17.7 k1 -26.5 D -16.9 U -0.8
+  2024: n 246 gross +0.8 k0.5 -14.4 k1 -19.6 D +18.5 U -32.9
+  2025: n 207 gross -0.3 k0.5 -28.2 k1 -37.5 D -48.6 U +20.4
+  gross by day-range tercile: {'lo': -77.4, 'mid': -17.6, 'hi': 101.3}  k0.5: {'lo': -102.9, 'mid': -40.4, 'hi': 83.1}
+  16:00-exit sensitivity k0.5: -21.8 n 576
+-- cell B long/short
+  trigger rate (days with >=1 order): 1.0  orders/day mean 15.18  switches/day 7.59  e_long 0.541  e_short 0.459
+  k0 gross (no fee): +6.1 [-25.4, +38.7]  k0 net of fee: -23.2 [-58.5, +12.4]
+  k0.5 net: -38.0 [-75.5, -0.5]  97.5%: [-79.9, +4.5]  one-sided p 0.977  win rate 0.45
+  k1 net: -52.7 [-92.7, -13.3]
+  D = rule - U (k0.5): -31.1 [-92.7, +31.6]  p 0.8303
+  timing T (gross, e=0.082): +6.2 [-26.7, +40.3]  p 0.3553
+  fee/day bp 29.27  spread cost k0->k0.5 bp 14.76  k0.5->k1 bp 14.76
+  long leg gross 2.1  short leg gross 4.0
+  k0.5 drop best5: -55.2  drop worst5: -24.0  sd bp 478.0
+  halves k0.5: -2.5 / -73.5  gross: 35.4 / -23.3  D: 14.9 / -77.0
+  2023: n 123 gross +11.8 k0.5 -40.6 k1 -58.0 D -39.7 U -0.8
+  2024: n 246 gross +30.8 k0.5 +0.2 k1 -10.2 D +33.1 U -32.9
+  2025: n 207 gross -26.7 k0.5 -81.8 k1 -100.1 D -102.2 U +20.4
+  gross by day-range tercile: {'lo': -181.6, 'mid': -88.6, 'hi': 288.5}  k0.5: {'lo': -231.9, 'mid': -133.9, 'hi': 251.9}
+  16:00-exit sensitivity k0.5: -43.2 n 576
+-- U buy 09:35 sell 15:55: gross -1.2 [-35.9, +33.0]  k0.5 -6.9 [-41.1, +26.5]
+
+===== report: SOXL above VWAP long SOXL, below long SOXS =====
+  k0 gross 4.3  SOXS leg gross 2.2  k0.5 net -45.3 [-79.4, -10.0] n 576
+
+===== TRAIN GATES =====
+cell A: G1 False G2 False G3 False G4 False G5 False ({'SOXL': -20.1, 'TQQQ': -11.2}) G6 True  -> pass False
+cell B: G1 False G2 False G3 False G4 False G5 False ({'SOXL': -38.0, 'TQQQ': -26.1}) G6 True  -> pass False

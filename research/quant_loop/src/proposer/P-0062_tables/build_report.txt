@@ -1,0 +1,47 @@
+QQQ TRADES bars 166639 2023-07-03 04:00:00-04:00 2025-11-03 19:55:00-05:00 cycles 588 {'ON': 53983, 'POST': 27984, 'PRE': 38808, 'RTH': 45864}
+RTH close: share on 0.01 grid 1.0  by year {2023: 1.0, 2024: 1.0, 2025: 1.0}
+RTH low: share on 0.01 grid 1.0  by year {2023: 1.0, 2024: 1.0, 2025: 1.0}
+RTH high: share on 0.01 grid 1.0  by year {2023: 1.0, 2024: 1.0, 2025: 1.0}
+RTH open: share on 0.01 grid 1.0  by year {2023: 1.0, 2024: 1.0, 2025: 1.0}
+EXT low: share on 0.01 grid 1.0  by sess {'ON': 1.0, 'POST': 1.0, 'PRE': 1.0}
+  2023-09-29 last RTH bar close 358.34 vs remembered official close 358.27  dev +2.0 bp  (bars 78)
+  2023-12-29 last RTH bar close 409.46 vs remembered official close 409.52  dev -1.5 bp  (bars 78)
+  2024-06-28 last RTH bar close 478.99 vs remembered official close 479.11  dev -2.5 bp  (bars 78)
+  2024-12-31 last RTH bar close 511.17 vs remembered official close 511.23  dev -1.2 bp  (bars 78)
+  2025-06-30 last RTH bar close 551.65 vs remembered official close 551.64  dev +0.2 bp  (bars 78)
+daily last-RTH close: first 2023-07-03 370.15  last 2025-11-03 632.11  min 343.66 2023-10-26  max 635.87 2025-10-29
+largest close-to-close moves (split / adjustment breakpoints would show here): {'2025-04-10': 4.07, '2025-04-03': 5.34, '2025-04-04': 6.11, '2025-04-09': 11.75, '2023-07-03': nan}
+
+bars: ext ok 116965  with threshold 109234  eligible(entry)  98698  cycles with threshold 548
+threshold (R, bp) median by sess (cleaned): {2: {'POST': -29.6, 'ON': -20.2, 'PRE': -39.8}, 5: {'POST': -17.8, 'ON': -13.9, 'PRE': -27.3}, 10: {'POST': -12.4, 'ON': -10.0, 'PRE': -20.5}}
+threshold (R, bp) median by sess (raw): {2: {'POST': -30.0, 'ON': -20.2, 'PRE': -62.1}, 5: {'POST': -18.8, 'ON': -13.9, 'PRE': -41.0}, 10: {'POST': -13.0, 'ON': -10.0, 'PRE': -26.7}}
+
+== count grid (first event per cycle; signal distribution only, no returns) ==
+q tol | ALL sharp | round5 (POST/ON/PRE by entry sess) | placebo2.5 | $1 union(off 1-4) 
+q2 tol0.05: ALL 290 (36/151/103) | R5 98 (18/40/40) | PL 109 (14/44/51) | D1 203 (26/100/77)
+q2 tol0.1: ALL 290 (36/151/103) | R5 101 (17/42/42) | PL 107 (14/44/49) | D1 204 (26/100/78)
+q2 tol0.25: ALL 290 (36/151/103) | R5 105 (19/40/46) | PL 101 (16/41/44) | D1 199 (24/96/79)
+q5 tol0.05: ALL 409 (36/265/108) | R5 144 (19/57/68) | PL 159 (19/68/72) | D1 304 (32/163/109)
+q5 tol0.1: ALL 409 (36/265/108) | R5 154 (20/60/74) | PL 157 (19/65/73) | D1 306 (32/169/105)
+q5 tol0.25: ALL 409 (36/265/108) | R5 156 (22/64/70) | PL 163 (22/69/72) | D1 308 (31/158/119)
+q10 tol0.05: ALL 498 (16/394/88) | R5 197 (24/85/88) | PL 206 (25/96/85) | D1 401 (27/233/141)
+q10 tol0.1: ALL 498 (16/394/88) | R5 200 (22/86/92) | PL 204 (23/94/87) | D1 398 (28/230/140)
+q10 tol0.25: ALL 498 (16/394/88) | R5 200 (23/85/92) | PL 206 (24/98/84) | D1 388 (21/236/131)
+
+== balance table, frozen cell q5 tol0.1 (bar t only) ==
+off0.0: n 154 | entry sess POST/ON/PRE 20/60/74 | year {2023: 13, 2024: 76, 2025: 65} | R mean -52.9 med -35.8 bp | R/thr med 1.67 | price med 474.9 | held(low>=L-tol) 0.47 | overshoot med 4.7 bp | close-low med 2.7 bp | TQQQ entry-bar half-spread bp mean 1.67 med 1.41 missing 0
+off2.5: n 157 | entry sess POST/ON/PRE 19/65/73 | year {2023: 18, 2024: 73, 2025: 66} | R mean -55.6 med -39.4 bp | R/thr med 1.78 | price med 472.3 | held(low>=L-tol) 0.39 | overshoot med 6.6 bp | close-low med 2.5 bp | TQQQ entry-bar half-spread bp mean 1.73 med 1.44 missing 0
+D1: n 306 | entry sess POST/ON/PRE 32/169/105 | year {2023: 41, 2024: 149, 2025: 116} | R mean -38.3 med -29.3 bp | R/thr med 1.42 | price med 472.3 | held(low>=L-tol) 0.47 | overshoot med 4.8 bp | close-low med 1.4 bp | TQQQ entry-bar half-spread bp mean 1.65 med 1.44 missing 0
+ALL: n 409 | entry sess POST/ON/PRE 36/265/108 | year {2023: 70, 2024: 200, 2025: 139} | R mean -31.1 med -22.1 bp | R/thr med 1.24 | price med 468.7 | held(low>=L-tol) nan | overshoot med nan bp | close-low med 0.9 bp | TQQQ entry-bar half-spread bp mean 1.63 med 1.43 missing 0
+off0.0_closetouch: n 119 | entry sess POST/ON/PRE 13/56/50 | year {2023: 7, 2024: 57, 2025: 55} | R mean -48.9 med -34.5 bp | R/thr med 1.66 | price med 474.9 | held(low>=L-tol) 0.33 | overshoot med 6.8 bp | close-low med 1.2 bp | TQQQ entry-bar half-spread bp mean 1.76 med 1.53 missing 0
+off2.5_closetouch: n 128 | entry sess POST/ON/PRE 11/60/57 | year {2023: 19, 2024: 52, 2025: 57} | R mean -52.8 med -39.0 bp | R/thr med 1.69 | price med 469.6 | held(low>=L-tol) 0.29 | overshoot med 8.1 bp | close-low med 0.4 bp | TQQQ entry-bar half-spread bp mean 1.85 med 1.51 missing 0
+off0.0_raw: n 191 | entry sess POST/ON/PRE 16/60/115 | year {2023: 11, 2024: 91, 2025: 89} | R mean -69.0 med -57.6 bp | R/thr med 1.78 | price med 479.5 | held(low>=L-tol) 0.36 | overshoot med 9.5 bp | close-low med 13.2 bp | TQQQ entry-bar half-spread bp mean 1.45 med 1.20 missing 0
+off2.5_raw: n 196 | entry sess POST/ON/PRE 16/65/115 | year {2023: 17, 2024: 97, 2025: 82} | R mean -67.2 med -60.5 bp | R/thr med 1.78 | price med 476.3 | held(low>=L-tol) 0.26 | overshoot med 12.4 bp | close-low med 15.9 bp | TQQQ entry-bar half-spread bp mean 1.49 med 1.19 missing 0
+cycles with both round5 and placebo events: 80  same bar: 15
+offset family n: {0.0: 154, 0.5: 150, 1.0: 164, 1.5: 164, 2.0: 166, 2.5: 157, 3.0: 159, 3.5: 163, 4.0: 156, 4.5: 149}
+hour of event bar, round5: {0: 3, 1: 3, 2: 8, 3: 6, 4: 13, 5: 5, 6: 6, 7: 11, 8: 39, 16: 7, 17: 5, 18: 7, 19: 1, 20: 22, 21: 8, 22: 4, 23: 6}
+hour of event bar, placebo: {0: 7, 1: 8, 2: 14, 3: 3, 4: 11, 5: 6, 6: 5, 7: 8, 8: 43, 16: 2, 17: 5, 18: 8, 19: 4, 20: 17, 21: 3, 22: 5, 23: 8}
+minute-of-hour x hour of event bar (round5), top slots: {'08:30': 13, '08:10': 7, '08:40': 5, '20:35': 5, '04:10': 4, '20:00': 3, '20:45': 3, '08:00': 3}
+ON bars: trades per 5-min bar median 1.0  share with 0 trades 0.457 ; round5 event bars count median by esess {'ON': 9.0, 'POST': 155.0, 'PRE': 147.0}
+sharp-drop bars (all, not first-per-cycle) n 6240  low mod 5 histogram, 0.5 bins centred on 0,0.5,..4.5: [597, 557, 592, 647, 618, 623, 694, 653, 679, 580]
+  low mod 1 histogram, 0.1 bins centred on .0,.1,...9: [756, 632, 635, 519, 592, 644, 662, 555, 626, 619]

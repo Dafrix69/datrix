@@ -1,0 +1,16 @@
+/Users/dafrix/Developer/ibkr/work/datrix-qt/research/quant_loop/src/proposer/P-0034_build.py:83: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print('weekday of non-eligible warm days:', m[m['warm'] & ~m['next_is_td']].drop_duplicates('D')['D'].dt.dayofweek.value_counts().sort_index().to_dict())
+trading days 582 2023-07-03 2025-11-03
+
+per member: signal days / warm / eligible (warm & next day trading) / triggers (all warm) / triggers eligible / up / down / rate
+BITX   581  521  399   60   47   19   28 0.118 thr med 6.83% |r| at trigger med 8.08%
+CONL   581  521  399   61   43   20   23 0.108 thr med 11.98% |r| at trigger med 15.95%
+NVDL   581  521  399   63   47   22   25 0.118 thr med 7.40% |r| at trigger med 8.35%
+SOXL   581  521  399   56   43   14   29 0.108 thr med 6.85% |r| at trigger med 9.21%
+TQQQ   581  521  399   61   42   15   27 0.105 thr med 4.00% |r| at trigger med 5.32%
+TSLL   581  521  399   63   47   24   23 0.118 thr med 8.37% |r| at trigger med 10.33%
+
+eligible signal days (>=1 member warm): 399  with >=1 trigger: 156  rate 0.391  members triggered per triggered day: {1: 99, 2: 28, 3: 14, 4: 8, 5: 2, 6: 5}
+triggered days with mixed directions: 4
+weekday of non-eligible warm days: {0: 2, 1: 5, 2: 5, 3: 3, 4: 107}
+alt signal (last 60 min) triggers on eligible days: 315

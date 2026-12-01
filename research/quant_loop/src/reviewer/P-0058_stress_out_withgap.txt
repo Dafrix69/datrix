@@ -1,0 +1,196 @@
+gap files included: True
+TQQQ missing weekday sessions: []
+SOXL missing weekday sessions: []
+SOXS missing weekday sessions: []
+
+==== mode orig | train | weeks 123 ====
+tradeable days 504 | triggered 143 | TQQQ trig 107 SOXL trig 106
+A main  BA12:00->BA14:00 k0.0:  +49.67 [ +18.32,  +82.72] p1 0.0004 n 143
+A main  BA12:00->BA14:00 k0.5:  +44.78 [ +13.44,  +78.07] p1 0.0017 n 143
+A main  BA12:00->BA14:00 k1.0:  +43.42 [ +12.10,  +76.64] p1 0.0025 n 143
+   conc k0.5: median +41.7 win 61.5% sd 184 | drop best 1/3/5/10: +41.7 +36.1 +30.7 +18.0
+   halves k0.5: +68.3 (n 66) / +24.6 (n 77)
+   TQQQ k0.5:  +24.81 [  -2.58,  +53.88] p1 0.0405 n 107
+   SOXL k0.5:  +72.22 [ +25.46, +121.64] p1 0.0005 n 106
+   long leg k0.5:  +12.85 [ -28.68,  +49.92] p1 0.2529 n 81
+   short leg k0.5:  +86.50 [ +39.01, +131.63] p1 0.0003 n 62
+B long-only k0.5:  +45.75 [ +13.34,  +80.33] p1 0.0015 n 129
+   B conc: median +36.8 win 62.0% sd 184 | drop best 1/3/5/10: +42.6 +36.4 +30.4 +16.3
+   B buy TQQQ/SOXL legs only:  +12.85 [ -28.68,  +49.92] p1 0.2529 n 81
+   B SOXS leg only: +101.28 [ +49.77, +151.91] p1 0.0002 n 48
+B long-only k1.0:  +43.09 [ +10.79,  +77.82] p1 0.0037 n 129
+-- alternative price conventions (trigger days) --
+skip entry bar BA12:05->BA14:00 k0  :  +45.96 [ +12.10,  +81.36] p1 0.0026 n 143
+skip entry bar BA12:05->BA14:00 k0.5:  +41.07 [  +7.01,  +76.62] p1 0.0078 n 143
+BA12:05->BA14:05 k0.5               :  +44.39 [  +9.82,  +80.82] p1 0.0051 n 143
+last trade 12:05:00 -> 14:05:00 gross:  +51.10 [ +15.61,  +88.11] p1 0.0010 n 143
+last trade 12:00:00 -> 14:00:00 gross:  +47.03 [ +16.43,  +79.40] p1 0.0007 n 143
+first trade >=12:00 -> >=14:00 gross :  +46.54 [ +16.04,  +78.90] p1 0.0007 n 143
+drift signal px(11:55 close) -> TW mid 12:00-05 along d:   -1.60 [  -5.09,   +2.00] p1 0.8061 n 143
+drift 13:55 close -> TW mid 14:00-05 along d           :   +1.02 [  -4.07,   +6.01] p1 0.3339 n 143
+drift TW mid 12:00-05 -> TW mid 12:05-10 along d       :   +3.73 [  -1.31,   +8.59] p1 0.0684 n 143
+-- threshold contrast (follow m) --
+below threshold k0:   -8.07 [ -24.91,  +10.89] p1 0.8202 n 434
+every day k0      :   +2.39 [ -11.63,  +17.75] p1 0.3786 n 504
+below threshold skip-bar k0:   -7.18 [ -23.45,  +11.38] p1 0.8013 n 434
+triggered - below k0  :  +57.74 [ +17.06,  +97.73] p1 0.0034
+triggered - below k0.5:  +57.54 [ +16.65,  +97.62] p1 0.0035
+   2023: every day -5.8 (n 61) | below -27.7 (n 54) | triggered +57.1 (n 17)
+   2024: every day +8.4 (n 241) | below -1.1 (n 209) | triggered +64.1 (n 67)
+   2025: every day -2.3 (n 202) | below -10.4 (n 171) | triggered +31.2 (n 59)
+-- payoff shape, A k0.5 --
+sum +6404 bp | max drawdown -1225 bp (trough 2025-04-10) | longest losing streak 6 trades | worst 10-trade sum -741 | worst 20-trade sum -572
+months: 24 with trades, 8 negative; worst month -393, best +1498; top-10 days sum +4011 of +6404
+-- spreads on trigger legs (bp of mid; mean / median / p90) and bar volume --
+   TQQQ 12:00 half-spread: mean 0.84 median 0.81 p90 1.18 max 1.60 (n 107) | mid price median 31.22
+   TQQQ 14:00 half-spread: mean 0.84 median 0.81 p90 1.26 max 1.61 (n 107) | mid price median 31.35
+   SOXL 12:00 half-spread: mean 1.97 median 1.67 p90 3.03 max 6.10 (n 106) | mid price median 30.12
+   SOXL 14:00 half-spread: mean 1.99 median 1.69 p90 3.01 max 6.11 (n 106) | mid price median 29.67
+   SOXS 12:00 half-spread: mean 4.96 median 2.34 p90 11.36 max 16.47 (n 48) | mid price median 5156.18
+   SOXS 14:00 half-spread: mean 4.91 median 2.35 p90 11.09 max 15.95 (n 48) | mid price median 5268.98
+
+==== mode orig | test | weeks 53 ====
+tradeable days 244 | triggered 78 | TQQQ trig 62 SOXL trig 57
+A main  BA12:00->BA14:00 k0.0:  +44.51 [ +13.40,  +74.29] p1 0.0019 n 78
+A main  BA12:00->BA14:00 k0.5:  +41.06 [  +9.94,  +70.82] p1 0.0041 n 78
+A main  BA12:00->BA14:00 k1.0:  +39.68 [  +8.36,  +69.61] p1 0.0056 n 78
+   conc k0.5: median +45.9 win 60.3% sd 172 | drop best 1/3/5/10: +36.3 +27.3 +19.5 +0.8
+   halves k0.5: +37.1 (n 39) / +45.1 (n 39)
+   TQQQ k0.5:  +30.29 [  +0.17,  +59.49] p1 0.0244 n 62
+   SOXL k0.5:  +49.96 [  +7.30,  +95.24] p1 0.0100 n 57
+   long leg k0.5:  +28.58 [  +1.80,  +56.24] p1 0.0177 n 43
+   short leg k0.5:  +56.41 [ -16.42, +123.22] p1 0.0635 n 35
+B long-only k0.5:  +34.11 [  +4.33,  +66.83] p1 0.0132 n 69
+   B conc: median +62.7 win 60.9% sd 169 | drop best 1/3/5/10: +28.8 +18.9 +10.3 -9.7
+   B buy TQQQ/SOXL legs only:  +28.58 [  +1.80,  +56.24] p1 0.0177 n 43
+   B SOXS leg only:  +43.25 [ -36.44, +123.79] p1 0.1390 n 26
+B long-only k1.0:  +29.87 [  -0.14,  +62.50] p1 0.0254 n 69
+-- alternative price conventions (trigger days) --
+skip entry bar BA12:05->BA14:00 k0  :  +36.05 [  +5.69,  +65.17] p1 0.0104 n 78
+skip entry bar BA12:05->BA14:00 k0.5:  +32.62 [  +2.15,  +61.83] p1 0.0176 n 78
+BA12:05->BA14:05 k0.5               :  +35.90 [  +6.94,  +64.02] p1 0.0077 n 78
+last trade 12:05:00 -> 14:05:00 gross:  +44.13 [ +12.93,  +73.17] p1 0.0021 n 78
+last trade 12:00:00 -> 14:00:00 gross:  +43.02 [  +7.67,  +77.19] p1 0.0079 n 78
+first trade >=12:00 -> >=14:00 gross :  +42.65 [  +7.23,  +76.94] p1 0.0080 n 78
+drift signal px(11:55 close) -> TW mid 12:00-05 along d:   +1.35 [  -5.50,   +7.85] p1 0.3513 n 78
+drift 13:55 close -> TW mid 14:00-05 along d           :   +2.80 [  -2.37,   +7.59] p1 0.1526 n 78
+drift TW mid 12:00-05 -> TW mid 12:05-10 along d       :   +8.39 [  +0.32,  +17.30] p1 0.0215 n 78
+-- threshold contrast (follow m) --
+below threshold k0:  +28.59 [  +8.02,  +51.02] p1 0.0025 n 203
+every day k0      :  +29.58 [ +10.22,  +49.75] p1 0.0014 n 244
+below threshold skip-bar k0:  +23.72 [  +3.21,  +46.21] p1 0.0089 n 203
+triggered - below k0  :  +15.91 [ -12.52,  +46.28] p1 0.1494
+triggered - below k0.5:  +15.97 [ -12.49,  +46.33] p1 0.1481
+   2025: every day +16.9 (n 37) | below +17.0 (n 28) | triggered +19.4 (n 12)
+   2026: every day +31.8 (n 207) | below +30.4 (n 175) | triggered +49.1 (n 66)
+-- payoff shape, A k0.5 --
+sum +3203 bp | max drawdown -588 bp (trough 2026-05-20) | longest losing streak 3 trades | worst 10-trade sum -507 | worst 20-trade sum -79
+months: 13 with trades, 6 negative; worst month -373, best +1182; top-10 days sum +3146 of +3203
+-- spreads on trigger legs (bp of mid; mean / median / p90) and bar volume --
+   TQQQ 12:00 half-spread: mean 0.82 median 0.79 p90 1.04 max 1.26 (n 62) | mid price median 61.13
+   TQQQ 14:00 half-spread: mean 0.82 median 0.80 p90 1.02 max 1.22 (n 62) | mid price median 60.73
+   SOXL 12:00 half-spread: mean 2.11 median 1.41 p90 4.27 max 8.00 (n 57) | mid price median 90.89
+   SOXL 14:00 half-spread: mean 2.04 median 1.38 p90 4.23 max 6.90 (n 57) | mid price median 92.72
+   SOXS 12:00 half-spread: mean 9.08 median 7.87 p90 18.86 max 28.50 (n 26) | mid price median 128.41
+   SOXS 14:00 half-spread: mean 9.06 median 7.80 p90 18.57 max 28.57 (n 26) | mid price median 125.30
+TQQQ 2026-07-02 / 2025-12-02 signal rows (orig):
+                   m         q   trig  main_k0.5
+day                                             
+2025-12-02  0.013138  0.032423  False   0.004898
+2026-07-02 -0.039649  0.043303  False   0.027458
+SOXL 2026-07-02 / 2025-12-02 signal rows (orig):
+                   m         q   trig  main_k0.5
+day                                             
+2025-12-02  0.041858  0.072822  False   0.013334
+2026-07-02 -0.127361  0.136877  False   0.079648
+
+==== mode gapinv | train | weeks 123 ====
+tradeable days 504 | triggered 143 | TQQQ trig 107 SOXL trig 106
+A main  BA12:00->BA14:00 k0.0:  +49.67 [ +18.32,  +82.72] p1 0.0004 n 143
+A main  BA12:00->BA14:00 k0.5:  +44.78 [ +13.44,  +78.07] p1 0.0017 n 143
+A main  BA12:00->BA14:00 k1.0:  +43.42 [ +12.10,  +76.64] p1 0.0025 n 143
+   conc k0.5: median +41.7 win 61.5% sd 184 | drop best 1/3/5/10: +41.7 +36.1 +30.7 +18.0
+   halves k0.5: +68.3 (n 66) / +24.6 (n 77)
+   TQQQ k0.5:  +24.81 [  -2.58,  +53.88] p1 0.0405 n 107
+   SOXL k0.5:  +72.22 [ +25.46, +121.64] p1 0.0005 n 106
+   long leg k0.5:  +12.85 [ -28.68,  +49.92] p1 0.2529 n 81
+   short leg k0.5:  +86.50 [ +39.01, +131.63] p1 0.0003 n 62
+B long-only k0.5:  +45.75 [ +13.34,  +80.33] p1 0.0015 n 129
+   B conc: median +36.8 win 62.0% sd 184 | drop best 1/3/5/10: +42.6 +36.4 +30.4 +16.3
+   B buy TQQQ/SOXL legs only:  +12.85 [ -28.68,  +49.92] p1 0.2529 n 81
+   B SOXS leg only: +101.28 [ +49.77, +151.91] p1 0.0002 n 48
+B long-only k1.0:  +43.09 [ +10.79,  +77.82] p1 0.0037 n 129
+-- alternative price conventions (trigger days) --
+skip entry bar BA12:05->BA14:00 k0  :  +45.96 [ +12.10,  +81.36] p1 0.0026 n 143
+skip entry bar BA12:05->BA14:00 k0.5:  +41.07 [  +7.01,  +76.62] p1 0.0078 n 143
+BA12:05->BA14:05 k0.5               :  +44.39 [  +9.82,  +80.82] p1 0.0051 n 143
+last trade 12:05:00 -> 14:05:00 gross:  +51.10 [ +15.61,  +88.11] p1 0.0010 n 143
+last trade 12:00:00 -> 14:00:00 gross:  +47.03 [ +16.43,  +79.40] p1 0.0007 n 143
+first trade >=12:00 -> >=14:00 gross :  +46.54 [ +16.04,  +78.90] p1 0.0007 n 143
+drift signal px(11:55 close) -> TW mid 12:00-05 along d:   -1.60 [  -5.09,   +2.00] p1 0.8061 n 143
+drift 13:55 close -> TW mid 14:00-05 along d           :   +1.02 [  -4.07,   +6.01] p1 0.3339 n 143
+drift TW mid 12:00-05 -> TW mid 12:05-10 along d       :   +3.73 [  -1.31,   +8.59] p1 0.0684 n 143
+-- threshold contrast (follow m) --
+below threshold k0:   -8.07 [ -24.91,  +10.89] p1 0.8202 n 434
+every day k0      :   +2.39 [ -11.63,  +17.75] p1 0.3786 n 504
+below threshold skip-bar k0:   -7.18 [ -23.45,  +11.38] p1 0.8013 n 434
+triggered - below k0  :  +57.74 [ +17.06,  +97.73] p1 0.0034
+triggered - below k0.5:  +57.54 [ +16.65,  +97.62] p1 0.0035
+   2023: every day -5.8 (n 61) | below -27.7 (n 54) | triggered +57.1 (n 17)
+   2024: every day +8.4 (n 241) | below -1.1 (n 209) | triggered +64.1 (n 67)
+   2025: every day -2.3 (n 202) | below -10.4 (n 171) | triggered +31.2 (n 59)
+-- payoff shape, A k0.5 --
+sum +6404 bp | max drawdown -1225 bp (trough 2025-04-10) | longest losing streak 6 trades | worst 10-trade sum -741 | worst 20-trade sum -572
+months: 24 with trades, 8 negative; worst month -393, best +1498; top-10 days sum +4011 of +6404
+-- spreads on trigger legs (bp of mid; mean / median / p90) and bar volume --
+   TQQQ 12:00 half-spread: mean 0.84 median 0.81 p90 1.18 max 1.60 (n 107) | mid price median 31.22
+   TQQQ 14:00 half-spread: mean 0.84 median 0.81 p90 1.26 max 1.61 (n 107) | mid price median 31.35
+   SOXL 12:00 half-spread: mean 1.97 median 1.67 p90 3.03 max 6.10 (n 106) | mid price median 30.12
+   SOXL 14:00 half-spread: mean 1.99 median 1.69 p90 3.01 max 6.11 (n 106) | mid price median 29.67
+   SOXS 12:00 half-spread: mean 4.96 median 2.34 p90 11.36 max 16.47 (n 48) | mid price median 5156.18
+   SOXS 14:00 half-spread: mean 4.91 median 2.35 p90 11.09 max 15.95 (n 48) | mid price median 5268.98
+
+==== mode gapinv | test | weeks 53 ====
+tradeable days 244 | triggered 78 | TQQQ trig 62 SOXL trig 57
+A main  BA12:00->BA14:00 k0.0:  +44.51 [ +13.40,  +74.29] p1 0.0019 n 78
+A main  BA12:00->BA14:00 k0.5:  +41.06 [  +9.94,  +70.82] p1 0.0041 n 78
+A main  BA12:00->BA14:00 k1.0:  +39.68 [  +8.36,  +69.61] p1 0.0056 n 78
+   conc k0.5: median +45.9 win 60.3% sd 172 | drop best 1/3/5/10: +36.3 +27.3 +19.5 +0.8
+   halves k0.5: +37.1 (n 39) / +45.1 (n 39)
+   TQQQ k0.5:  +30.29 [  +0.17,  +59.49] p1 0.0244 n 62
+   SOXL k0.5:  +49.96 [  +7.30,  +95.24] p1 0.0100 n 57
+   long leg k0.5:  +28.58 [  +1.80,  +56.24] p1 0.0177 n 43
+   short leg k0.5:  +56.41 [ -16.42, +123.22] p1 0.0635 n 35
+B long-only k0.5:  +34.11 [  +4.33,  +66.83] p1 0.0132 n 69
+   B conc: median +62.7 win 60.9% sd 169 | drop best 1/3/5/10: +28.8 +18.9 +10.3 -9.7
+   B buy TQQQ/SOXL legs only:  +28.58 [  +1.80,  +56.24] p1 0.0177 n 43
+   B SOXS leg only:  +43.25 [ -36.44, +123.79] p1 0.1390 n 26
+B long-only k1.0:  +29.87 [  -0.14,  +62.50] p1 0.0254 n 69
+-- alternative price conventions (trigger days) --
+skip entry bar BA12:05->BA14:00 k0  :  +36.05 [  +5.69,  +65.17] p1 0.0104 n 78
+skip entry bar BA12:05->BA14:00 k0.5:  +32.62 [  +2.15,  +61.83] p1 0.0176 n 78
+BA12:05->BA14:05 k0.5               :  +35.90 [  +6.94,  +64.02] p1 0.0077 n 78
+last trade 12:05:00 -> 14:05:00 gross:  +44.13 [ +12.93,  +73.17] p1 0.0021 n 78
+last trade 12:00:00 -> 14:00:00 gross:  +43.02 [  +7.67,  +77.19] p1 0.0079 n 78
+first trade >=12:00 -> >=14:00 gross :  +42.65 [  +7.23,  +76.94] p1 0.0080 n 78
+drift signal px(11:55 close) -> TW mid 12:00-05 along d:   +1.35 [  -5.50,   +7.85] p1 0.3513 n 78
+drift 13:55 close -> TW mid 14:00-05 along d           :   +2.80 [  -2.37,   +7.59] p1 0.1526 n 78
+drift TW mid 12:00-05 -> TW mid 12:05-10 along d       :   +8.39 [  +0.32,  +17.30] p1 0.0215 n 78
+-- threshold contrast (follow m) --
+below threshold k0:  +28.59 [  +8.02,  +51.02] p1 0.0025 n 203
+every day k0      :  +29.58 [ +10.22,  +49.75] p1 0.0014 n 244
+below threshold skip-bar k0:  +23.72 [  +3.21,  +46.21] p1 0.0089 n 203
+triggered - below k0  :  +15.91 [ -12.52,  +46.28] p1 0.1494
+triggered - below k0.5:  +15.97 [ -12.49,  +46.33] p1 0.1481
+   2025: every day +16.9 (n 37) | below +17.0 (n 28) | triggered +19.4 (n 12)
+   2026: every day +31.8 (n 207) | below +30.4 (n 175) | triggered +49.1 (n 66)
+-- payoff shape, A k0.5 --
+sum +3203 bp | max drawdown -588 bp (trough 2026-05-20) | longest losing streak 3 trades | worst 10-trade sum -507 | worst 20-trade sum -79
+months: 13 with trades, 6 negative; worst month -373, best +1182; top-10 days sum +3146 of +3203
+-- spreads on trigger legs (bp of mid; mean / median / p90) and bar volume --
+   TQQQ 12:00 half-spread: mean 0.82 median 0.79 p90 1.04 max 1.26 (n 62) | mid price median 61.13
+   TQQQ 14:00 half-spread: mean 0.82 median 0.80 p90 1.02 max 1.22 (n 62) | mid price median 60.73
+   SOXL 12:00 half-spread: mean 2.11 median 1.41 p90 4.27 max 8.00 (n 57) | mid price median 90.89
+   SOXL 14:00 half-spread: mean 2.04 median 1.38 p90 4.23 max 6.90 (n 57) | mid price median 92.72
+   SOXS 12:00 half-spread: mean 9.08 median 7.87 p90 18.86 max 28.50 (n 26) | mid price median 128.41
+   SOXS 14:00 half-spread: mean 9.06 median 7.80 p90 18.57 max 28.57 (n 26) | mid price median 125.30

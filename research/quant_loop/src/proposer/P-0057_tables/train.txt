@@ -1,0 +1,79 @@
+=== P-0057 training reproduction (train only, entry < 2025-11-03 20:00 ET) ===
+universe member-days 3093  days 516 2023-09-29 -> 2025-11-03
+LD member-days 249 cycles 139 (0.269 of days)  LD0 member-days 400 cycles 205
+LD members per day {1: 85, 2: 29, 3: 4, 4: 14, 5: 4, 6: 3}  by year {2023: 19, 2024: 71, 2025: 49}  by member {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}
+LD half-spread mean bp: 09:30 7.4  10:00 5.5  15:55 4.1
+LD gap median -5.08%  A median 2.32
+
+--- C1 L-10 ---
+C1 L-10 k0.0                   n 139 (member-days 249, unfillable 0)  mean   43.1 [   7.1,   82.8]  Bonf-2 [   2.2,   89.6]  p 0.0088  se 19.3  | uncond   1.5  delta   41.6 [  12.4,   74.5] p 0.0020
+      halves 48.1 (n 71) / 38.0 (n 68)   years {2023: (np.float64(37.1), 19), 2024: (np.float64(50.4), 71), 2025: (np.float64(35.0), 49)}   drop best 5 6.8  drop best 10 -14.1   median 28.3  win 56.8%  sd 310
+      by member {'TQQQ': 21.1, 'SOXL': 54.5, 'TSLL': 91.9, 'NVDL': 62.6, 'BITX': 46.1, 'CONL': 94.1}  n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}  positive 6/6
+C1 L-10 k0.5                   n 139 (member-days 249, unfillable 0)  mean   30.3 [  -6.3,   70.3]  Bonf-2 [ -11.1,   77.5]  p 0.0519  se 19.5  | uncond  -9.9  delta   40.2 [  10.9,   73.2] p 0.0031
+      halves 32.4 (n 71) / 28.1 (n 68)   years {2023: (np.float64(18.9), 19), 2024: (np.float64(36.9), 71), 2025: (np.float64(25.0), 49)}   drop best 5 -6.0  drop best 10 -26.7   median 17.5  win 56.1%  sd 310
+      by member {'TQQQ': 16.9, 'SOXL': 47.0, 'TSLL': 76.9, 'NVDL': 48.3, 'BITX': 36.5, 'CONL': 74.0}  n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}  positive 6/6
+C1 L-10 k1.0                   n 139 (member-days 249, unfillable 0)  mean   23.7 [ -13.3,   64.0]  Bonf-2 [ -17.8,   71.3]  p 0.1024  se 19.7  | uncond -15.8  delta   39.5 [  10.2,   72.7] p 0.0040
+      halves 24.4 (n 71) / 22.9 (n 68)   years {2023: (np.float64(10.3), 19), 2024: (np.float64(29.8), 71), 2025: (np.float64(19.9), 49)}   drop best 5 -12.6  drop best 10 -33.2   median 9.1  win 55.4%  sd 310
+      by member {'TQQQ': 16.0, 'SOXL': 44.4, 'TSLL': 71.8, 'NVDL': 42.8, 'BITX': 30.3, 'CONL': 57.8}  n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}  positive 6/6
+C1 L-10 k0.5 $1/order          n 139 (member-days 249, unfillable 0)  mean   34.5 [  -1.8,   74.3]  Bonf-2 [  -6.6,   81.5]  p 0.0321  se 19.4  | uncond  -6.4  delta   40.9 [  11.6,   73.8] p 0.0022
+      drop best 5 -1.8  halves 38.1/30.8
+C1 L-10 k1 $1/order            n 139 (member-days 249, unfillable 0)  mean   27.9 [  -8.8,   68.1]  Bonf-2 [ -13.4,   75.1]  p 0.0667  se 19.6  | uncond -12.3  delta   40.3 [  10.9,   73.3] p 0.0032
+LD0 long X10 k0                n 205 (member-days 400, unfillable 0)  mean  -36.7 [ -60.1,  -12.7]  Bonf-2 [ -63.0,   -8.8]  p 0.9981  se 12.2  | uncond   0.9  delta  -37.6 [ -58.8,  -15.1] p 0.9993
+   volume increment (LD - LD0, gross delta): 79.2 [42.7, 119.6]  P(<=0) 0.0001  se 19.6
+
+--- C2 L-1555 ---
+C2 L-1555 k0.0                 n 139 (member-days 249, unfillable 0)  mean   40.0 [ -26.0,  115.1]  Bonf-2 [ -37.1,  126.5]  p 0.1189  se 36.0  | uncond   1.5  delta   38.5 [ -21.3,  101.8] p 0.0997
+      halves 9.1 (n 71) / 72.3 (n 68)   years {2023: (np.float64(34.3), 19), 2024: (np.float64(4.4), 71), 2025: (np.float64(93.9), 49)}   drop best 5 -19.9  drop best 10 -57.5   median 58.7  win 54.7%  sd 611
+      by member {'TQQQ': 37.0, 'SOXL': -19.2, 'TSLL': 87.6, 'NVDL': 54.2, 'BITX': 118.2, 'CONL': 185.4}  n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}  positive 5/6
+C2 L-1555 k0.5                 n 139 (member-days 249, unfillable 0)  mean   27.8 [ -38.2,  102.9]  Bonf-2 [ -49.1,  114.3]  p 0.2114  se 36.1  | uncond  -9.2  delta   37.0 [ -22.5,  100.4] p 0.1088
+      halves -5.8 (n 71) / 62.9 (n 68)   years {2023: (np.float64(17.3), 19), 2024: (np.float64(-8.5), 71), 2025: (np.float64(84.5), 49)}   drop best 5 -32.0  drop best 10 -69.5   median 42.7  win 54.7%  sd 610
+      by member {'TQQQ': 32.8, 'SOXL': -26.6, 'TSLL': 72.6, 'NVDL': 40.7, 'BITX': 109.3, 'CONL': 167.5}  n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}  positive 5/6
+C2 L-1555 k1.0                 n 139 (member-days 249, unfillable 0)  mean   21.9 [ -44.1,   97.2]  Bonf-2 [ -54.9,  108.4]  p 0.2664  se 36.1  | uncond -14.5  delta   36.3 [ -23.1,   99.7] p 0.1124
+      halves -13.0 (n 71) / 58.2 (n 68)   years {2023: (np.float64(9.9), 19), 2024: (np.float64(-14.9), 71), 2025: (np.float64(79.9), 49)}   drop best 5 -37.9  drop best 10 -75.4   median 37.4  win 54.0%  sd 609
+      by member {'TQQQ': 31.9, 'SOXL': -29.2, 'TSLL': 67.6, 'NVDL': 35.9, 'BITX': 103.7, 'CONL': 153.5}  n {'TQQQ': 33, 'SOXL': 35, 'TSLL': 54, 'NVDL': 38, 'BITX': 43, 'CONL': 46}  positive 5/6
+C2 L-1555 k0.5 $1/order        n 139 (member-days 249, unfillable 0)  mean   32.1 [ -34.2,  107.2]  Bonf-2 [ -44.9,  118.6]  p 0.1735  se 36.1  | uncond  -5.7  delta   37.8 [ -21.8,  101.2] p 0.1039
+      drop best 5 -27.8  halves -0.0/65.6
+C2 L-1555 k1 $1/order          n 139 (member-days 249, unfillable 0)  mean   26.1 [ -39.9,  101.2]  Bonf-2 [ -50.5,  112.4]  p 0.2260  se 36.1  | uncond -11.0  delta   37.1 [ -22.3,  100.4] p 0.1074
+LD0 long X16 k0                n 205 (member-days 400, unfillable 0)  mean  -61.9 [-112.8,  -12.0]  Bonf-2 [-119.7,   -3.8]  p 0.9917  se 25.8  | uncond   1.6  delta  -63.6 [-108.1,  -17.2] p 0.9978
+   volume increment (LD - LD0, gross delta): 102.1 [31.8, 180.0]  P(<=0) 0.0027  se 38.0
+
+--- C1 largest 10 trigger days (sorted by k0.5) ---
+             k0_bp  k05_bp  members                            who  gap_pct
+D                                                                          
+2024-08-05  1607.0  1593.0        4            TQQQ SOXL TSLL NVDL   -21.25
+2025-04-02   983.0   967.0        1                           TSLL   -10.28
+2024-07-12   951.0   939.0        1                           TSLL    -4.31
+2025-04-07   817.0   799.0        6  TQQQ SOXL TSLL NVDL BITX CONL   -13.76
+2025-06-09   726.0   710.0        1                           TSLL    -6.28
+2024-10-25   683.0   671.0        1                           TSLL    -3.55
+2024-04-22   609.0   579.0        1                           TSLL    -8.80
+2024-11-12   532.0   522.0        2                      TSLL CONL    -6.91
+2024-03-15   485.0   462.0        2                      BITX CONL    -5.86
+2025-04-11   425.0   408.0        1                           SOXL    -2.80
+--- C1 worst 5 trigger days ---
+            k0_bp  k05_bp  members                  who  gap_pct
+D                                                               
+2024-10-31 -732.0  -746.0        1                 CONL    -7.51
+2024-02-20 -721.0  -746.0        1                 NVDL    -1.81
+2025-02-25 -687.0  -702.0        2            BITX CONL    -8.51
+2025-02-14 -568.0  -583.0        1                 CONL    -6.95
+2025-08-01 -468.0  -477.0        4  TQQQ SOXL NVDL CONL    -8.99
+sum of all C1 k0.5 day returns 4206 bp; best 5 contribute 5008; best 10 7650
+
+--- R6 rolling 252-eligible-day windows, step 21 (C1 point criteria) ---
+     start  n  mean  se_iid   k1  drop5    h1    h2  npos  incr
+2023-09-29 74  28.3    35.8 20.5  -27.1  -5.7  84.2     6  92.5
+2023-10-30 72  42.2    38.8 34.3  -18.0  15.8  83.7     6 104.1
+2023-11-30 73  42.2    38.6 34.5  -18.0  15.7  82.4     6 101.7
+2024-01-02 73  32.0    39.0 25.0  -28.9  13.4  57.3     6 101.0
+2024-02-01 67  37.2    41.9 30.1  -29.2  51.7  15.8     6 111.5
+2024-03-04 67  30.7    43.1 24.6  -36.2  69.9 -12.2     6 103.6
+2024-04-03 65  53.9    48.4 48.1  -24.4  84.2  30.9     6 109.5
+2024-05-03 58  51.8    52.9 46.2  -37.0  83.7  22.1     6 108.9
+2024-06-04 60  50.6    52.3 45.1  -35.8  82.4  20.9     5 105.8
+2024-07-09 60  45.5    52.7 40.3  -41.4  57.3  32.9     5  96.9
+2024-08-07 57  14.4    44.9  8.8  -54.8  15.8  13.1     4  64.5
+2024-09-06 58  22.3    43.7 16.9  -44.8 -12.2  64.9     4  58.9
+2024-10-08 61  30.6    41.5 25.3  -32.2  30.9  30.1     4  69.7
+windows 13 | share with: mean>0 1.00, k1>0 1.00, drop5>0 0.00, both halves>0 0.77, >=4 members 1.00, increment>0 1.00, mean/se_iid>1.96 0.00, all point criteria 0.00
+n per window: min 57 median 65 max 74;  se_iid median 43.1

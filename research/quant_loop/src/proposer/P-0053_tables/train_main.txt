@@ -1,0 +1,131 @@
+=== P-0053 training evidence ===   p = 80
+warm days 522 2023-09-28 2025-11-03  shock days 82 up 53 dn 29  weeks 111
+
+-- fillability and half-spread (bp), TQQQ / SOXL / SOXS: shock days vs all warm days --
+ sym point  n_shock  fillable_shock  half_mean_shock  half_med_shock  half_p90_shock  fillable_all  half_mean_all  half_med_all
+TQQQ  0835       82              82             1.29            1.16            1.97           522           0.97          0.91
+TQQQ  0930       82              82             0.94            0.85            1.34           522           0.88          0.85
+TQQQ  1030       82              82             0.84            0.81            1.24           522           0.79          0.74
+TQQQ  1555       82              82             0.84            0.79            1.33           522           0.79          0.73
+SOXL  0835       82              82             2.73            2.40            4.43           522           2.34          2.09
+SOXL  0930       82              82             2.31            2.14            3.19           522           2.23          2.14
+SOXL  1030       82              82             1.99            1.80            2.79           522           1.88          1.67
+SOXL  1555       82              82             1.96            1.76            2.72           522           1.86          1.67
+SOXS  0835       82              82             6.53            5.82           11.26           522           6.16          5.03
+SOXS  0930       82              82             5.52            4.07           11.28           522           5.61          3.98
+SOXS  1030       82              82             5.09            3.02           11.34           522           5.26          3.06
+SOXS  1555       82              82             5.03            2.69           11.35           522           5.25          3.08
+
+-- R9 unconditional windows (all warm days, bp): long k0 / long k0.5 / short k0.5, sd --
+TQQQ 0835->1030: n 522 long k0    2.6 long k0.5   -1.4 short k0.5   -6.6 sd   173
+TQQQ 0930->1030: n 522 long k0    3.2 long k0.5   -0.8 short k0.5   -7.1 sd   152
+TQQQ 0835->0930: n 522 long k0   -0.6 long k0.5   -4.7 short k0.5   -3.4 sd    76
+TQQQ 0835->1555: n 517 long k0    7.6 long k0.5    3.6 short k0.5  -11.6 sd   343
+TQQQ 0930->1555: n 517 long k0    8.1 long k0.5    4.1 short k0.5  -12.1 sd   317
+SOXL 0835->1030: n 522 long k0   -0.6 long k0.5   -6.4 short k0.5   -5.3 sd   315
+SOXL 0930->1030: n 522 long k0   10.0 long k0.5    4.2 short k0.5  -15.8 sd   265
+SOXS 0835->1030: n 522 long k0   -2.5 long k0.5  -10.2 short k0.5   -5.2 sd   304
+
+-- main 4 cells: mean per shock cycle, bp --
+      cell  n  unfill     k0  k0_lo  k0_hi    k05   lo95  hi95     loB   hiB   p1    se     k1   win     sd
+ C1 F-0835 82       0 -40.02 -87.48   5.68 -44.40 -91.75  1.51 -104.54 14.38 0.97 23.62 -45.47 47.56 210.95
+ C2 R-0835 82       0  40.02  -5.68  87.48  35.64 -10.04 82.93  -22.82 95.68 0.06 23.56  34.57 52.44 210.54
+ C3 F-0930 82       0 -22.63 -58.43  12.48 -26.83 -62.68  8.35  -72.48 19.37 0.93 18.22 -27.72 42.68 183.47
+C4 FL-0835 53       0 -20.78 -87.10  45.69 -25.04 -91.59 41.44 -108.26 60.42 0.77 34.04 -26.07 49.06 198.70
+
+-- conditional minus unconditional (k0.5; and k0 gross) --
+      cell  uncond  delta   d_lo  d_hi  d_p1  k0_uncond  k0_delta  k0_dlo  k0_dhi  k0_dse  k0_dp1
+ C1 F-0835   -3.26 -41.14 -88.56  5.00  0.96       0.76    -40.78  -88.16    5.35   23.68    0.96
+ C2 R-0835   -4.77  40.42  -5.53 87.74  0.04      -0.76     40.78   -5.35   88.16   23.68    0.04
+ C3 F-0930   -3.04 -23.79 -60.69 11.90  0.91       0.93    -23.56  -60.41   12.09   18.54    0.91
+C4 FL-0835   -1.43 -23.61 -90.19 42.03  0.75       2.58    -23.36  -89.88   42.17   33.73    0.75
+
+-- halves / years / drop best 5 (k0.5) --
+      cell    h1  n_h1    h2  n_h2  y2023  y2024  y2025  drop5
+ C1 F-0835 -28.5    40 -59.5    42  -39.4  -13.7  -81.4  -68.4
+ C2 R-0835  18.4    40  52.1    42   26.2    5.1   73.9    6.4
+ C3 F-0930 -16.0    40 -37.1    42  -50.5    1.5  -51.6  -50.7
+C4 FL-0835  31.3    22 -65.0    31   35.6   27.0  -85.4  -60.7
+
+-- gates --
+      cell  soxl_k0_delta  up_k0_delta  dn_k0_delta  S_dir    G1    G2    G3    G4    G5    G6    G7  GATE
+ C1 F-0835          -69.3        -23.4        -72.6   -8.2 False False False False False False False False
+ C2 R-0835           69.3         23.4         72.6    8.2 False  True  True  True  True  True  True False
+ C3 F-0930          -42.4        -13.4        -42.0   14.3 False False False False False False  True False
+C4 FL-0835          -31.8          NaN          NaN   -8.2 False False False False False  True False False
+
+-- commission sensitivity: $1 per order (1 bp/side) --
+      cell   k05  k05_min1  lo_min1  hi_min1    k1  k1_min1   G1m   G3m
+ C1 F-0835 -44.4     -43.1    -90.6      2.6 -45.5    -44.2 False False
+ C2 R-0835  35.6      37.0     -8.7     84.4  34.6     35.9 False  True
+ C3 F-0930 -26.8     -25.5    -61.3      9.6 -27.7    -26.4 False False
+C4 FL-0835 -25.0     -23.8    -90.3     42.6 -26.1    -24.8 False False
+
+GATE passed cells: []
+abandon line (C1 gross delta CI contains 0 and |delta| < 1 se): delta -40.8 se 23.7 CI [-88.2, 5.3] -> not triggered
+
+-- R7 08:30 specificity S = delta0(shock follow) - delta0(placebo follow), k0 --
+PL-mag (entry T+5)             S   -13.8 [-91.9, 61.8] p1 0.654 se 39.3   base delta -40.8   placebo: n 42 mean -28.7 delta -27.0 [-87.0, 36.2]
+PL-rank (entry T+5)            S    -8.2 [-67.3, 49.6] p1 0.605 se 29.9   base delta -40.8   placebo: n 90 mean -33.3 delta -32.5 [-64.0, -1.5]
+PL-rank (entry 09:30) vs C3    S    14.3 [-33.0, 58.8] p1 0.287 se 23.4   base delta -23.6   placebo: n 90 mean -38.1 delta -37.8 [-61.2, -13.9]
+PL-mag (entry 09:30) vs C3     S    28.8 [-38.9, 93.8] p1 0.216 se 34.2   base delta -23.6   placebo: n 42 mean -53.2 delta -52.4 [-100.1, -5.1]
+
+-- R1 up / down shocks separately (follow direction; k0 and k0.5) --
+C1 up: long 0835->1030 k0          n  53 mean   -20.8 [ -87.1,   45.7] p1 0.726 se  34.0 uncond    2.6 delta   -23.4 [ -89.9,   42.2] p1 0.753 dse  33.7 drop5  -56.5
+C1 up: long 0835->1030 k0.5        n  53 mean   -25.0 [ -91.6,   41.4] p1 0.765 se  34.0 uncond   -1.4 delta   -23.6 [ -90.2,   42.0] p1 0.755 dse  33.8 drop5  -60.7
+C1 dn: short 0835->1030 k0         n  29 mean   -75.2 [-138.4,  -15.0] p1 0.994 se  31.0 uncond   -2.6 delta   -72.6 [-133.4,  -13.7] p1 0.991 dse  30.1 drop5 -131.5
+C1 dn: short 0835->1030 k0.5       n  29 mean   -79.8 [-143.3,  -19.5] p1 0.996 se  31.1 uncond   -6.6 delta   -73.2 [-134.1,  -14.2] p1 0.992 dse  30.1 drop5 -136.2
+C3 up: long 0930->1030 k0          n  53 mean   -10.3 [ -61.0,   41.2] p1 0.654 se  26.3 uncond    3.2 delta   -13.4 [ -66.1,   39.2] p1 0.694 dse  26.9 drop5  -41.5
+C3 up: long 0930->1030 k0.5        n  53 mean   -14.4 [ -65.1,   37.2] p1 0.710 se  26.3 uncond   -0.8 delta   -13.6 [ -66.3,   39.2] p1 0.696 dse  26.9 drop5  -45.6
+C3 dn: short 0930->1030 k0         n  29 mean   -45.2 [ -93.9,    2.6] p1 0.969 se  24.5 uncond   -3.2 delta   -42.0 [ -88.9,    3.7] p1 0.964 dse  23.6 drop5 -108.4
+C3 dn: short 0930->1030 k0.5       n  29 mean   -49.6 [ -98.5,   -1.7] p1 0.978 se  24.6 uncond   -7.1 delta   -42.5 [ -89.4,    3.3] p1 0.965 dse  23.7 drop5 -112.9
+
+-- R2 segment 08:35 -> 09:30 follow --
+seg 0835->0930 k0                  n  82 mean   -17.3 [ -36.9,    1.5] p1 0.963 se   9.7 uncond   -0.2 delta   -17.1 [ -36.1,    1.8] p1 0.961 dse   9.6 drop5  -27.7
+seg 0835->0930 k0.5                n  82 mean   -21.7 [ -41.2,   -2.9] p1 0.988 se   9.7 uncond   -4.2 delta   -17.5 [ -36.6,    1.5] p1 0.964 dse   9.7 drop5  -32.1
+seg 0835->0930 k0  up              n  53 mean   -10.5 [ -35.6,   14.1] p1 0.788 se  12.8 uncond   -0.6 delta    -9.9 [ -32.6,   11.8] p1 0.804 dse  11.3 drop5  -22.6
+seg 0835->0930 k0  dn              n  29 mean   -29.7 [ -71.8,   11.4] p1 0.918 se  21.3 uncond    0.6 delta   -30.3 [ -70.2,    8.9] p1 0.933 dse  20.1 drop5  -64.6
+
+-- R3 fade at 09:30 -> 10:30 (report only, NOT eligible for test from this proposal) --
+fade 0930->1030 k0                 n  82 mean    22.6 [ -12.5,   58.4] p1 0.099 se  18.2 uncond   -0.9 delta    23.6 [ -12.1,   60.4] p1 0.095 dse  18.5 drop5   -2.3
+fade 0930->1030 k0.5               n  82 mean    18.4 [ -16.6,   54.3] p1 0.145 se  18.1 uncond   -4.9 delta    23.3 [ -12.3,   60.2] p1 0.097 dse  18.5 drop5   -6.5
+
+-- R4 exit 15:55 (follow; half days excluded) --
+follow 0835->1555 k0               n  81 mean   -52.8 [-122.0,   10.9] p1 0.951 se  33.4 uncond    2.2 delta   -55.0 [-126.3,   10.3] p1 0.952 dse  34.5 drop5  -88.2
+follow 0835->1555 k0.5             n  81 mean   -57.2 [-126.7,    6.7] p1 0.962 se  33.5 uncond   -1.9 delta   -55.4 [-126.7,    9.9] p1 0.953 dse  34.5 drop5  -92.6
+follow 0930->1555 k0               n  81 mean   -33.8 [ -98.0,   21.9] p1 0.873 se  30.4 uncond    2.3 delta   -36.1 [-101.8,   21.7] p1 0.882 dse  31.4 drop5  -71.0
+follow 0930->1555 k0.5             n  81 mean   -38.1 [-102.2,   17.9] p1 0.901 se  30.5 uncond   -1.7 delta   -36.4 [-102.2,   21.5] p1 0.883 dse  31.4 drop5  -75.1
+
+-- R5 SOXL as carrier (follow) --
+SOXL follow 0835->1030 k0          n  82 mean   -69.4 [-155.3,    9.7] p1 0.956 se  42.0 uncond   -0.2 delta   -69.3 [-156.1,   11.0] p1 0.954 dse  42.4 drop5 -107.8
+SOXL follow 0835->1030 k0.5        n  82 mean   -75.8 [-162.2,    3.6] p1 0.970 se  42.2 uncond   -6.0 delta   -69.8 [-156.6,   10.4] p1 0.956 dse  42.4 drop5 -114.1
+SOXL follow 0930->1030 k0          n  82 mean   -39.5 [ -98.2,   14.0] p1 0.928 se  28.4 uncond    2.9 delta   -42.4 [-101.8,   11.3] p1 0.940 dse  28.7 drop5  -81.3
+SOXL follow 0930->1030 k0.5        n  82 mean   -45.6 [-104.6,    8.4] p1 0.953 se  28.6 uncond   -2.9 delta   -42.7 [-102.3,   11.0] p1 0.941 dse  28.7 drop5  -87.4
+
+-- R6 long-only expressions --
+dn shock: long SOXS k0             n  29 mean  -111.2 [-213.5,  -11.1] p1 0.984 se  51.1 uncond   -2.5 delta  -108.7 [-208.5,  -11.9] p1 0.986 dse  49.7 drop5 -200.4
+dn shock: long SOXS k0.5           n  29 mean  -119.1 [-221.4,  -18.3] p1 0.990 se  51.2 uncond  -10.2 delta  -108.9 [-208.5,  -12.0] p1 0.986 dse  49.7 drop5 -208.4
+up TQQQ + dn SOXS k0               n  82 mean   -52.8 [-109.2,    5.3] p1 0.964 se  29.2 uncond    0.8 delta   -53.6 [-110.4,    4.5] p1 0.966 dse  29.2 drop5  -81.3
+up TQQQ + dn SOXS k0.5             n  82 mean   -58.3 [-114.9,   -0.3] p1 0.975 se  29.2 uncond   -4.5 delta   -53.8 [-110.6,    4.1] p1 0.966 dse  29.3 drop5  -86.8
+
+-- R8 magnitude-only trigger (no volume condition), C1 --
+mag-only follow 0835->1030 k0      n 114 mean   -40.1 [ -78.1,   -5.9] p1 0.988 se  18.5 uncond    0.7 delta   -40.7 [ -79.0,   -6.1] p1 0.988 dse  18.6 drop5  -57.9
+mag-only follow 0835->1030 k0.5    n 114 mean   -44.4 [ -82.6,  -10.1] p1 0.993 se  18.5 uncond   -3.3 delta   -41.1 [ -79.3,   -6.3] p1 0.988 dse  18.6 drop5  -62.3
+
+SSR-flagged shock days: 2
+
+best / worst 6 C1 days (k0.5, bp):
+                r  shock
+ts                      
+2024-12-20  465.0  123.0
+2024-08-08  333.0  248.0
+2024-08-15  291.0  182.0
+2024-02-16  278.0 -117.0
+2024-09-11  259.0 -114.0
+2023-11-01  254.0  123.0
+2024-08-05 -879.0 -103.0
+2024-09-06 -410.0  168.0
+2025-04-11 -406.0  137.0
+2024-05-31 -398.0   82.0
+2025-04-04 -397.0  104.0
+2024-01-05 -364.0  -59.0

@@ -1,0 +1,13 @@
+trading days 582 2023-07-03 2025-11-03
+
+per member: signal days / eligible (next calendar day trading) / A / A&C / A&B&C (=trigger) on eligible / rate / |r| median at trigger
+TQQQ   581  445  199   78   61 0.137  r med at trigger -2.84%  pos med all 0.63
+SOXL   581  445  194   77   58 0.130  r med at trigger -4.61%  pos med all 0.60
+TSLL   581  445  230   94   71 0.160  r med at trigger -4.05%  pos med all 0.51
+NVDL   581  445  201   72   55 0.124  r med at trigger -5.35%  pos med all 0.58
+BITX   581  445  235   87   71 0.160  r med at trigger -3.39%  pos med all 0.51
+CONL   581  445  233  113   79 0.178  r med at trigger -7.30%  pos med all 0.48
+
+main basket eligible signal days: 445  with >=1 trigger: 81  rate 0.182  members per triggered day: {1: 43, 2: 38}
+triggered days by year: {2023: 19, 2024: 39, 2025: 23}  before/after 2024-09-01: 47 34
+non-eligible days by weekday: {0: 4, 1: 5, 2: 5, 3: 3, 4: 119}

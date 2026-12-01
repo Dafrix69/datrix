@@ -1,0 +1,129 @@
+[test] eligible cycles 250 2025-11-04..2026-11-06 half split 2026-05-11
+  {'sym': 'TQQQ', 'days': 252, 'half': 2, 'detected_short': [], 'no_open': 0, 'doji': 0, 'no_sig': 35, 'untr_entry': 0, 'untr_exit': 0}
+  {'sym': 'SOXL', 'days': 252, 'half': 2, 'detected_short': [], 'no_open': 0, 'doji': 0, 'no_sig': 52, 'untr_entry': 0, 'untr_exit': 0}
+
+== C1 brk L+S ==
+  cell         C1 brk L+S
+  n_cyc        232
+  n_tr         413
+  trig         0.93
+  k0.0         18.01
+  k0.5         16.57
+  k1.0         15.14
+  ci           (np.float64(-15.9), np.float64(49.3))
+  bon          (np.float64(-25.1), np.float64(58.8))
+  p            0.16
+  t            0.82
+  wL           0.51
+  uncond       -3.81
+  D            20.38
+  D_ci         (np.float64(-12.2), np.float64(53.6))
+  D_p          0.11
+  half1        22.31
+  half2        11.12
+  TQQQ         11.63
+  SOXL         17.80
+  long_leg     -9.06
+  short_leg    30.04
+  drop5        -10.65
+  drop10       -24.85
+  maxdd        -3079.95
+  stop_share   0.45
+  stop_slip    0.21
+  win          0.40
+  e_half_bp    1.69
+
+== C2 brk long only ==
+  cell         C2 brk long only
+  n_cyc        135
+  n_tr         211
+  trig         0.54
+  k0.0         -7.62
+  k0.5         -9.06
+  k1.0         -10.51
+  ci           (np.float64(-42.3), np.float64(25.2))
+  bon          (np.float64(-50.7), np.float64(35.0))
+  p            0.71
+  t            -0.39
+  wL           1.00
+  uncond       -18.28
+  D            9.22
+  D_ci         (np.float64(-36.1), np.float64(57.4))
+  D_p          0.36
+  half1        -4.60
+  half2        -14.16
+  TQQQ         -5.37
+  SOXL         1.92
+  long_leg     -9.06
+  short_leg    nan
+  drop5        -38.76
+  drop10       -58.39
+  maxdd        -2398.97
+  stop_share   0.48
+  stop_slip    -6.87
+  win          0.39
+  e_half_bp    1.65
+
+== legs / members (C1 trades, k0.5 per-cycle means with 95% CI) ==
+  long leg     n= 211 k0    -7.6  k0.5    -9.1 [-42.3, 25.2] p=0.713  k1   -10.5
+  short leg    n= 202 k0    31.5  k0.5    30.0 [-20.3, 85.7] p=0.138  k1    28.6
+  TQQQ long    n= 107 k0    -4.5  k0.5    -5.4 [-37.4, 23.7] p=0.639  k1    -6.2
+  TQQQ short   n= 108 k0    29.3  k0.5    28.5 [-14.6, 82.5] p=0.119  k1    27.6
+  SOXL long    n= 104 k0     4.0  k0.5     1.9 [-50.7, 58.1] p=0.494  k1    -0.2
+  SOXL short   n=  94 k0    37.6  k0.5    35.4 [-41.4, 115.9] p=0.195  k1    33.2
+
+== C1 with SOXL short leg -> long SOXS ==
+
+== C1-SOXS ==
+  cell         C1-SOXS
+  n_cyc        232
+  n_tr         413
+  trig         0.93
+  k0.0         15.63
+  k0.5         12.92
+  k1.0         10.20
+  ci           (np.float64(-16.0), np.float64(41.7))
+  bon          (np.float64(-23.8), np.float64(50.4))
+  p            0.19
+  t            0.69
+  half1        20.10
+  half2        6.10
+  TQQQ         11.63
+  SOXL         1.92
+  long_leg     4.63
+  short_leg    28.46
+  drop5        -10.75
+  drop10       -24.73
+  maxdd        -2694.04
+  stop_share   0.45
+  stop_slip    -3.61
+  win          0.40
+  e_half_bp    2.93
+  SOXS leg alone n=94 k0.5 20.8 [-40.9, 86.3] k1 12.7 vs SOXL short (same cycles) k0.5 35.4
+
+== C1 without stop (pure direction): n=413 k0 31.1 k0.5 29.7 [-10.4, 69.1] k1 28.4
+
+== random-direction null (same breakout + stop shape, side drawn by coin, 1000x): obs 16.6 bp, null mean 2.5, null 95% [-22.5, 27.2], perm p(null >= obs) = 0.131
+== stop filled exactly at the stop level (optimistic, report): k0.5 17.7
+
+== C1 k0.5 by quarter ==
+        mean  count
+cycle              
+2025Q4  45.5     34
+2026Q1  21.0     54
+2026Q2  16.3     59
+2026Q3 -25.5     58
+2026Q4  62.3     27
+
+== best 10 cycles ==
+cycle
+2026-11-05    1755.0
+2026-06-05    1657.0
+2025-11-20    1088.0
+2026-03-09     977.0
+2025-12-17     785.0
+2026-11-02     784.0
+2026-03-30     642.0
+2026-04-02     616.0
+2026-06-30     537.0
+2026-10-16     522.0

@@ -1,0 +1,58 @@
+eligible cycles 562  2023-07-25 -> 2025-11-03
+selfcheck TQQQ: days 582  trade/mid ratio off>2%: 0  overnight |r|>35%: []
+selfcheck SOXL: days 582  trade/mid ratio off>2%: 0  overnight |r|>35%: []
+selfcheck SOXS: days 582  trade/mid ratio off>2%: 0  overnight |r|>35%: []
+state share TQQQ: +1 0.147  -1 0.140  0 0.713  nan 0.0000; days with any +1 0.283, any -1 0.301; sigma10:00 median 81 bp, 15:30 186 bp
+state share SOXL: +1 0.151  -1 0.148  0 0.702  nan 0.0000; days with any +1 0.304, any -1 0.299; sigma10:00 median 165 bp, 15:30 317 bp
+half-spread bp at check bars (median / mean / p90): {'TQQQ': (np.float64(0.79), np.float64(0.86), np.float64(1.26)), 'SOXL': (np.float64(1.79), np.float64(2.02), np.float64(3.02)), 'SOXS': (np.float64(4.38), np.float64(5.42), np.float64(11.75))}
+half-spread bp at 16:00 bar (median / mean): {'TQQQ': (np.float64(1.02), np.float64(1.21)), 'SOXL': (np.float64(3.03), np.float64(3.5)), 'SOXS': (np.float64(6.52), np.float64(7.71))}
+half split date: 2024-09-12
+
+===== C1 =====  trades 464  counters {'TQQQ': {'entry_skip': 0, 'exit_defer': 0, 'exit_lost': 0}, 'SOXL': {'entry_skip': 0, 'exit_defer': 0, 'exit_lost': 0}}
+C1                         k0.0 n 215 trig  38.3%  mean    -9.0 [ -30.8, +13.8] bonf [ -35.4, +19.5] p 0.786 win 40.0%  ubar   -4.1 diff   -4.9 [ -23.5, +15.2] dp 0.692
+C1                         k0.5 n 215 trig  38.3%  mean   -11.1 [ -32.9, +11.6] bonf [ -37.5, +17.4] p 0.836 win 39.5%  ubar   -6.3 diff   -4.8 [ -23.5, +15.3] dp 0.688
+C1                         k1.0 n 215 trig  38.3%  mean   -13.2 [ -35.0,  +9.4] bonf [ -39.6, +15.2] p 0.878 win 38.6%  ubar   -8.5 diff   -4.7 [ -23.4, +15.4] dp 0.684
+  trades/trigger-day per member 1.41; hold minutes median 60 mean 130; entry-time share: {600: 0.336, 630: 0.136, 660: 0.062, 690: 0.088, 720: 0.058, 750: 0.06, 780: 0.058, 810: 0.032, 840: 0.052, 870: 0.034, 900: 0.052, 930: 0.03}
+  halves k0.5: H1 -18.4 (n 114, diff -11.9)  H2 -2.9 (n 101, diff +3.3)
+  by year k0.5: 2023 -18.2 (n 43, diff -12.0)  2024 -15.4 (n 95, diff -9.2)  2025 -1.8 (n 77, diff +4.7)
+  drop best 5 cycles k0.5: -29.1; worst day -604, best +2071; sd 215
+  member SOXL: n 171 k0.5 -3.3 diff +5.4  k1 -6.3
+  member TQQQ: n 159 k0.5 +13.0 diff +16.8  k1 +11.7
+  sigma10:00 high half k0.5 -10.0 (n 98, diff -3.5); low half -12.0 (n 117, diff -5.9)
+  GATES C1: G1 False  G2 False  G3 False  G4 False  G5 False  => pass False  (mean/sd -0.98)
+  report first-trade-only: C1 first                   k0.5 n 215 trig  38.3%  mean   -14.0 [ -31.8,  +2.9] bonf [ -35.4,  +6.4] p 0.947 win 38.6%  ubar   -4.5 diff   -9.6 [ -26.4,  +7.2] dp 0.864
+  report 15:55 exit:      C1 x1555                   k0.5 n 215 trig  38.3%  mean    -9.2 [ -30.8, +13.6] bonf [ -35.5, +19.2] p 0.792 win 39.5%  ubar   -6.7 diff   -2.5 [ -20.8, +17.5] dp 0.604
+
+===== C2 =====  trades 917  counters {'TQQQ': {'entry_skip': 0, 'exit_defer': 0, 'exit_lost': 0}, 'SOXL': {'entry_skip': 0, 'exit_defer': 0, 'exit_lost': 0}}
+C2                         k0.0 n 400 trig  71.2%  mean    +2.0 [ -17.2, +23.6] bonf [ -21.0, +29.1] p 0.436 win 38.2%  ubar   -4.7 diff   +6.8 [ -12.8, +28.6] dp 0.264
+C2                         k0.5 n 400 trig  71.2%  mean    -0.1 [ -19.2, +21.5] bonf [ -23.1, +26.8] p 0.517 win 37.8%  ubar   -6.9 diff   +6.8 [ -12.7, +28.7] dp 0.262
+C2                         k1.0 n 400 trig  71.2%  mean    -2.2 [ -21.3, +19.4] bonf [ -25.1, +24.6] p 0.597 win 37.5%  ubar   -9.1 diff   +6.9 [ -12.6, +28.8] dp 0.260
+  trades/trigger-day per member 1.39; hold minutes median 60 mean 129; entry-time share: {600: 0.325, 630: 0.14, 660: 0.08, 690: 0.074, 720: 0.052, 750: 0.053, 780: 0.046, 810: 0.044, 840: 0.041, 870: 0.047, 900: 0.052, 930: 0.046}
+  halves k0.5: H1 -0.8 (n 210, diff +6.3)  H2 +0.7 (n 190, diff +7.4)
+  by year k0.5: 2023 -5.4 (n 79, diff +1.4)  2024 +1.7 (n 180, diff +8.4)  2025 +0.6 (n 141, diff +7.8)
+  drop best 5 cycles k0.5: -14.6; worst day -604, best +2071; sd 240
+  member SOXL: n 335 k0.5 +22.8 diff +30.5  k1 +19.9
+  member TQQQ: n 323 k0.5 +5.4 diff +11.5  k1 +4.1
+  sigma10:00 high half k0.5 +14.4 (n 187, diff +21.6); low half -12.8 (n 213, diff -6.1)
+  GATES C2: G1 False  G2 True  G3 False  G4 False  G5 True  => pass False  (mean/sd -0.01)
+  report first-trade-only: C2 first                   k0.5 n 400 trig  71.2%  mean    +2.4 [ -14.2, +19.6] bonf [ -17.5, +23.4] p 0.397 win 37.0%  ubar   -4.8 diff   +7.2 [  -9.6, +24.7] dp 0.206
+  report 15:55 exit:      C2 x1555                   k0.5 n 400 trig  71.2%  mean    +1.6 [ -17.3, +23.4] bonf [ -20.9, +29.0] p 0.454 win 38.0%  ubar   -6.7 diff   +8.3 [ -11.1, +30.5] dp 0.217
+
+===== C3 =====  trades 459  counters {'SOXL': {'entry_skip': 0, 'exit_defer': 0, 'exit_lost': 0}, 'SOXS': {'entry_skip': 0, 'exit_defer': 0, 'exit_lost': 0}}
+C3                         k0.0 n 335 trig  59.6%  mean   +20.7 [  -8.6, +52.1] bonf [ -13.9, +58.5] p 0.086 win 40.3%  ubar   -5.7 diff  +26.4 [  -4.1, +58.6] dp 0.046
+C3                         k0.5 n 335 trig  59.6%  mean   +15.5 [ -14.0, +46.9] bonf [ -19.1, +53.3] p 0.156 win 39.7%  ubar  -11.0 diff  +26.5 [  -4.0, +58.7] dp 0.045
+C3                         k1.0 n 335 trig  59.6%  mean   +10.3 [ -19.2, +41.7] bonf [ -24.2, +47.9] p 0.258 win 38.8%  ubar  -16.2 diff  +26.5 [  -3.8, +58.8] dp 0.045
+  trades/trigger-day per member 1.37; hold minutes median 60 mean 132; entry-time share: {600: 0.338, 630: 0.146, 660: 0.083, 690: 0.07, 720: 0.065, 750: 0.044, 780: 0.046, 810: 0.046, 840: 0.039, 870: 0.035, 900: 0.054, 930: 0.035}
+  halves k0.5: H1 +18.2 (n 178, diff +29.5)  H2 +12.4 (n 157, diff +22.9)
+  by year k0.5: 2023 +8.5 (n 68, diff +19.6)  2024 +16.6 (n 151, diff +27.6)  2025 +18.2 (n 116, diff +29.0)
+  drop best 5 cycles k0.5: -2.3; worst day -994, best +1685; sd 299
+  member one: n 335 k0.5 +15.5 diff +26.5  k1 +10.3
+  sigma10:00 high half k0.5 +26.8 (n 153, diff +37.8); low half +6.0 (n 182, diff +16.9)
+  GATES C3: G1 False  G2 True  G3 True  G4 True  G5 True  => pass False  (mean/sd 1.01)
+  report first-trade-only: C3 first                   k0.5 n 335 trig  59.6%  mean   +18.8 [ -10.1, +49.3] bonf [ -15.0, +56.1] p 0.106 win 36.7%  ubar   -8.1 diff  +26.9 [  -2.9, +58.5] dp 0.041
+  report 15:55 exit:      C3 x1555                   k0.5 n 335 trig  59.6%  mean   +17.9 [ -12.1, +50.4] bonf [ -17.4, +57.1] p 0.128 win 40.3%  ubar  -10.2 diff  +28.1 [  -2.7, +61.4] dp 0.040
+
+===== report: short leg only (TQQQ, SOXL short when below band) =====
+SHORT                      k0.0 n 209 trig  37.2%  mean    +1.8 [ -36.4, +40.2] bonf [ -44.1, +48.1] p 0.466 win 34.9%  ubar   -5.2 diff   +7.0 [ -25.2, +40.1] dp 0.345
+SHORT                      k0.5 n 209 trig  37.2%  mean    -0.2 [ -38.4, +38.1] bonf [ -46.2, +46.0] p 0.508 win 34.4%  ubar   -7.2 diff   +7.0 [ -25.3, +40.2] dp 0.345
+SHORT                      k1.0 n 209 trig  37.2%  mean    -2.3 [ -40.5, +36.0] bonf [ -48.2, +44.0] p 0.553 win 34.4%  ubar   -9.3 diff   +7.0 [ -25.3, +40.2] dp 0.345

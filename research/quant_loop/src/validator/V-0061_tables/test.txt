@@ -1,0 +1,126 @@
+
+######## TEST, include_gap=True ########
+TQQQ read info: {'SMART': {'files': 49, 'gapfiles': 8, 'dup': 5904, 'conflict': 0, 'dropped_out_of_window': 0}, 'OVERNIGHT': {'files': 49, 'gapfiles': 8, 'dup': 2986, 'conflict': 0, 'dropped_out_of_window': 264}}
+TQQQ: test trading days 254 | elig 253 hasthr 253 up 30 dn 28 badJ 0 | up&unfillable 0
+   invalid (1): 2025-11-20(a-)
+   signal bar missing on trading days: 1 2025-11-20
+   monday: 48 days, 03:45 present 48, elig 48; invalid 
+   post_hol: 10 days, 03:45 present 10, elig 10; invalid 
+   dst_week: 8 days, 03:45 present 8, elig 8; invalid 
+SOXL read info: {'SMART': {'files': 49, 'gapfiles': 8, 'dup': 5904, 'conflict': 0, 'dropped_out_of_window': 0}, 'OVERNIGHT': {'files': 49, 'gapfiles': 8, 'dup': 2986, 'conflict': 0, 'dropped_out_of_window': 264}}
+SOXL: test trading days 254 | elig 254 hasthr 254 up 34 dn 27 badJ 0 | up&unfillable 0
+   invalid (0): 
+   signal bar missing on trading days: 0 
+   monday: 48 days, 03:45 present 48, elig 48; invalid 
+   post_hol: 10 days, 03:45 present 10, elig 10; invalid 
+   dst_week: 8 days, 03:45 present 8, elig 8; invalid 
+  universe cycles 254 (2025-11-04..2026-11-06), member-days 507; trigger cycles 46 (0.181), member-days 64 (0.126) TQQQ 30 SOXL 34; unfillable trigger member-days 0
+  k0      n 46 mean +32.46 [-33.1,+79.8] p1 0.1422 se 28.7 | U -4.30 D1 +36.77 [-33.4,+88.8] p 0.1338 | N -6.06 (n 236) D3 +38.52 [-36.0,+95.3] p 0.1388 | med +25.2 win 0.522 drop1/3/5/10 +17.8/+0.0/-14.5/-43.9 | maxDD -872
+  k0.5    n 46 mean +28.02 [-37.8,+75.5] p1 0.1745 se 28.8 | U -8.74 D1 +36.76 [-33.3,+89.0] p 0.1336 | N -10.48 (n 236) D3 +38.50 [-35.8,+95.4] p 0.1382 | med +21.9 win 0.522 drop1/3/5/10 +13.4/-4.4/-18.8/-48.3 | maxDD -897
+  k1      n 46 mean +25.62 [-40.5,+73.2] p1 0.1965 se 28.8 | U -11.13 D1 +36.75 [-33.1,+88.9] p 0.1336 | N -12.86 (n 236) D3 +38.47 [-35.9,+95.6] p 0.1387 | med +20.7 win 0.522 drop1/3/5/10 +11.0/-6.7/-21.1/-50.6 | maxDD -913
+  k0.5$1  n 46 mean +28.06 [-37.7,+75.5] p1 0.1737 se 28.7 | U -8.69 D1 +36.75 [-33.3,+89.0] p 0.1336 | N -10.43 (n 236) D3 +38.49 [-35.8,+95.4] p 0.1382 | med +22.0 win 0.522 drop1/3/5/10 +13.4/-4.3/-18.8/-48.3 | maxDD -897
+  k1$1    n 46 mean +25.66 [-40.5,+73.3] p1 0.1962 se 28.8 | U -11.08 D1 +36.74 [-33.1,+88.9] p 0.1336 | N -12.81 (n 236) D3 +38.46 [-35.9,+95.6] p 0.1389 | med +20.8 win 0.522 drop1/3/5/10 +11.0/-6.7/-21.1/-50.6 | maxDD -913
+  halves split 2026-05-06: +45.98 (n 26) / +4.67 (n 20)
+  by year k0.5: 2025 -41.4 (n 5) 2026 +36.5 (n 41)
+  by quarter k0.5: 2025Q4 -41.4 (n 5) 2026Q1 +65.1 (n 18) 2026Q2 +74.9 (n 13) 2026Q3 -143.6 (n 6) 2026Q4 +52.9 (n 4)
+  TQQQ: n 30 k0 -17.79 k0.5 -20.83 k1 -21.81 med -23.7 win 0.467 | entry/exit half bp 1.06/0.92
+  SOXL: n 34 k0 +57.32 k0.5 +51.62 k1 +47.95 med +49.0 win 0.588 | entry/exit half bp 3.72/3.58
+  sum 1289 bp; best5 2060; best10 3028; rest after best10 -1739
+  --- best 10 ---
+            k05_bp        who    J_bp    legs_bp
+day                                             
+2026-03-04   687.5       SOXL      51       +687
+2026-06-18   399.8       SOXL      94       +400
+2025-11-05   389.0       SOXL      45       +389
+2026-02-06   352.9  TQQQ SOXL   35 61  +237 +469
+2026-05-20   231.2       SOXL      61       +231
+2026-01-12   214.9  TQQQ SOXL   29 64  +159 +271
+2026-01-13   196.9       SOXL      55       +197
+2026-04-08   196.2       SOXL      83       +196
+2026-11-03   193.2  TQQQ SOXL  35 115   +84 +303
+2026-03-02   166.3       SOXL      48       +166
+  --- worst 5 ---
+            k05_bp        who     J_bp    legs_bp
+day                                              
+2025-11-14  -511.1  TQQQ SOXL  101 138  -409 -613
+2026-07-23  -309.1       TQQQ       43       -309
+2026-07-28  -299.8       SOXL      107       -300
+2026-03-12  -228.4  TQQQ SOXL    68 75  -135 -322
+2026-03-24  -214.1       SOXL       59       -214
+  [L1555 report] k0: n 46 mean +148.46 [+22.0,+262.2] D1 +165.74 [+33.7,+290.8] drop5 +35.1
+  [L1555 report] k0.5: n 46 mean +144.64 [+18.1,+258.2] D1 +165.72 [+33.7,+290.7] drop5 +31.4
+  [L1555 report] k1: n 46 mean +142.86 [+16.5,+256.1] D1 +165.69 [+33.8,+290.6] drop5 +29.8
+  [segments, trigger member-days, mid gross bp] e_s1 +30.08 (TQQQ +16.2 SOXL +42.3) | s1_s2 -17.24 (TQQQ -22.8 SOXL -12.4) | s2_s3 +11.96 (TQQQ -0.2 SOXL +22.7) | s3_x -0.49 (TQQQ -10.6 SOXL +8.4)
+  [segments, all threshold member-days] e_s1 +0.28 | s1_s2 -5.24 | s2_s3 +4.42 | s3_x -3.78
+  [down-jump, long same window] n 41 k0.5 -91.70 D1 -82.96 [-152.7,+1.7]
+  [dose] up-trigger minus (J>0 not triggered, n 143 mean +30.94): -2.92 [-76.5,+54.9]
+
+######## TEST, include_gap=False ########
+TQQQ read info: {'SMART': {'files': 41, 'gapfiles': 0, 'dup': 5904, 'conflict': 0, 'dropped_out_of_window': 0}, 'OVERNIGHT': {'files': 41, 'gapfiles': 0, 'dup': 2986, 'conflict': 0, 'dropped_out_of_window': 264}}
+TQQQ: test trading days 252 | elig 251 hasthr 251 up 30 dn 28 badJ 0 | up&unfillable 0
+   invalid (1): 2025-11-20(a-)
+   signal bar missing on trading days: 1 2025-11-20
+   monday: 47 days, 03:45 present 47, elig 47; invalid 
+   post_hol: 12 days, 03:45 present 12, elig 12; invalid 
+   dst_week: 8 days, 03:45 present 8, elig 8; invalid 
+SOXL read info: {'SMART': {'files': 41, 'gapfiles': 0, 'dup': 5904, 'conflict': 0, 'dropped_out_of_window': 0}, 'OVERNIGHT': {'files': 41, 'gapfiles': 0, 'dup': 2986, 'conflict': 0, 'dropped_out_of_window': 264}}
+SOXL: test trading days 252 | elig 252 hasthr 252 up 34 dn 26 badJ 0 | up&unfillable 0
+   invalid (0): 
+   signal bar missing on trading days: 0 
+   monday: 47 days, 03:45 present 47, elig 47; invalid 
+   post_hol: 12 days, 03:45 present 12, elig 12; invalid 
+   dst_week: 8 days, 03:45 present 8, elig 8; invalid 
+  universe cycles 252 (2025-11-04..2026-11-06), member-days 503; trigger cycles 45 (0.179), member-days 64 (0.127) TQQQ 30 SOXL 34; unfillable trigger member-days 0
+  k0      n 45 mean +29.09 [-43.4,+83.0] p1 0.1993 se 32.4 | U -2.14 D1 +31.23 [-40.8,+85.5] p 0.1802 | N -4.58 (n 233) D3 +33.67 [-43.5,+93.2] p 0.1794 | med +35.7 win 0.533 drop1/3/5/10 +14.0/-3.5/-15.1/-44.3 | maxDD -872
+  k0.5    n 45 mean +24.62 [-47.9,+79.0] p1 0.2367 se 32.5 | U -6.57 D1 +31.19 [-40.8,+85.6] p 0.1807 | N -9.00 (n 233) D3 +33.63 [-43.5,+93.2] p 0.1790 | med +32.1 win 0.533 drop1/3/5/10 +9.6/-7.9/-19.5/-48.7 | maxDD -897
+  k1      n 45 mean +22.20 [-50.5,+76.8] p1 0.2598 se 32.5 | U -8.96 D1 +31.15 [-40.9,+85.7] p 0.1811 | N -11.37 (n 233) D3 +33.57 [-43.4,+93.5] p 0.1795 | med +30.8 win 0.533 drop1/3/5/10 +7.1/-10.3/-21.8/-51.1 | maxDD -913
+  k0.5$1  n 45 mean +24.66 [-47.8,+79.0] p1 0.2364 se 32.5 | U -6.52 D1 +31.18 [-40.8,+85.6] p 0.1807 | N -8.95 (n 233) D3 +33.61 [-43.5,+93.2] p 0.1790 | med +32.3 win 0.533 drop1/3/5/10 +9.6/-7.9/-19.4/-48.7 | maxDD -897
+  k1$1    n 45 mean +22.23 [-50.5,+76.8] p1 0.2594 se 32.5 | U -8.91 D1 +31.14 [-40.9,+85.6] p 0.1814 | N -11.33 (n 233) D3 +33.56 [-43.4,+93.4] p 0.1797 | med +30.9 win 0.533 drop1/3/5/10 +7.2/-10.2/-21.7/-51.1 | maxDD -913
+  halves split 2026-05-06: +40.59 (n 25) / +4.67 (n 20)
+  by year k0.5: 2025 -149.0 (n 4) 2026 +41.6 (n 41)
+  by quarter k0.5: 2025Q4 -149.0 (n 4) 2026Q1 +76.6 (n 18) 2026Q2 +74.9 (n 13) 2026Q3 -143.6 (n 6) 2026Q4 +52.9 (n 4)
+  TQQQ: n 30 k0 -17.79 k0.5 -20.83 k1 -21.81 med -23.7 win 0.467 | entry/exit half bp 1.06/0.92
+  SOXL: n 34 k0 +57.12 k0.5 +51.43 k1 +47.77 med +49.0 win 0.588 | entry/exit half bp 3.71/3.58
+  sum 1108 bp; best5 1886; best10 2813; rest after best10 -1705
+  --- best 10 ---
+            k05_bp        who    J_bp    legs_bp
+day                                             
+2026-03-04   687.5       SOXL      51       +687
+2026-06-18   399.8       SOXL      94       +400
+2026-02-06   352.9  TQQQ SOXL   35 61  +237 +469
+2026-05-20   231.2       SOXL      61       +231
+2026-01-12   214.9  TQQQ SOXL   29 64  +159 +271
+2026-01-13   196.9       SOXL      55       +197
+2026-04-08   196.2       SOXL      83       +196
+2026-11-03   193.2  TQQQ SOXL  35 115   +84 +303
+2026-01-02   174.4  TQQQ SOXL   24 54   -34 +383
+2026-03-02   166.3       SOXL      48       +166
+  --- worst 5 ---
+            k05_bp        who     J_bp    legs_bp
+day                                              
+2025-11-14  -511.1  TQQQ SOXL  101 138  -409 -613
+2026-07-23  -309.1       TQQQ       43       -309
+2026-07-28  -299.8       SOXL      107       -300
+2026-03-12  -228.4  TQQQ SOXL    68 75  -135 -322
+2026-03-24  -214.1       SOXL       59       -214
+  [L1555 report] k0: n 45 mean +138.50 [-1.6,+263.0] D1 +153.14 [+23.9,+274.7] drop5 +28.5
+  [L1555 report] k0.5: n 45 mean +134.67 [-5.4,+259.1] D1 +153.10 [+23.9,+274.6] drop5 +24.8
+  [L1555 report] k1: n 45 mean +132.88 [-7.2,+257.1] D1 +153.06 [+24.0,+274.5] drop5 +23.2
+  [segments, trigger member-days, mid gross bp] e_s1 +32.71 (TQQQ +16.2 SOXL +47.3) | s1_s2 -15.99 (TQQQ -22.8 SOXL -10.0) | s2_s3 +7.80 (TQQQ -0.2 SOXL +14.8) | s3_x -0.39 (TQQQ -10.6 SOXL +8.6)
+  [segments, all threshold member-days] e_s1 +0.68 | s1_s2 -5.90 | s2_s3 +5.40 | s3_x -2.33
+  [down-jump, long same window] n 40 k0.5 -92.57 D1 -85.99 [-156.3,-0.1]
+  [dose] up-trigger minus (J>0 not triggered, n 142 mean +29.83): -5.21 [-82.9,+57.9]
+
+[criteria include_gap=True] n 46 | T1 False T2 False T3 True T4 True T5 False T6 True T7 False T8 True T8_detail $1: T1 False T4 True T7 False | ALL False | reading FAIL-unproven | p 0.1745 BF<= 1.21 post<= 0.060
+
+[criteria include_gap=False] n 45 | T1 False T2 False T3 True T4 True T5 False T6 True T7 False T8 True T8_detail $1: T1 False T4 True T7 False | ALL False | reading FAIL-unproven | p 0.2367 BF<= 1.08 post<= 0.054
+
+triggered member-days only with gap [('SOXL', datetime.date(2025, 11, 5))] | only without gap [('SOXL', datetime.date(2026, 1, 2))]
+test gap days (merged):
+       sym        day          J        thr       hsum     up     dn      r0.0      r0.5      r1.0
+630   TQQQ 2025-12-01 -14.568003  22.213249   4.298963  False  False -0.007312 -0.007614 -0.007716
+782   TQQQ 2026-07-01  -8.967654  32.782475   2.321146  False  False -0.017706 -0.018000 -0.018093
+1505  SOXL 2025-12-01 -61.853099  55.339889  10.259864  False   True -0.005249 -0.005724 -0.005948
+1657  SOXL 2026-07-01 -15.407604  73.424910  20.814680  False  False -0.080520 -0.081543 -0.082366
+  2025-12-01 in trigger cycles: False
+  2026-07-01 in trigger cycles: False

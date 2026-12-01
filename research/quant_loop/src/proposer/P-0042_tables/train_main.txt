@@ -1,0 +1,76 @@
+=== P-0042 training evidence ===
+eligible member-cycles 2384 eligible signal days 398 triggers 332 triggered days 168
+
+-- fillability and half-spread (bp): triggered member-cycles vs all eligible --
+         set point    n  fillable  missing  wide_or_bad  half_med  half_mean  half_p90
+   triggered     E  332       318        0           14      11.4       25.8      63.1
+   triggered    X1  332       324        0            8       6.4       18.2      45.5
+   triggered    X2  332       332        0            0       4.2        6.7      18.6
+all eligible     E 2384      2300        2           82      11.9       23.5      58.3
+all eligible    X1 2384      2346        0           38       6.7       16.2      37.7
+all eligible    X2 2384      2384        0            0       3.9        6.1      17.3
+entry venue of triggered: {'OVERNIGHT': 332}
+
+-- main 4 cells: basket mean per triggered cycle, bp --
+read exit   n  n_mem     k0    k05    lo95  hi95     loB   hiB   p1     k1   k1_lo  k1_hi   win    sr
+ REV   X1 166    314 -28.66 -55.75 -105.98 -2.66 -117.64 11.52 0.98 -77.56 -131.69 -21.02 34.34 -2.11
+ REV   X2 166    318  -6.67 -28.81  -82.28 30.11  -94.64 47.97 0.84 -45.59 -100.65  14.50 46.99 -1.00
+ CON   X1 166    314  28.66   1.61  -46.77 47.63  -60.01 58.73 0.47 -20.06  -67.38  26.05 48.19  0.07
+ CON   X2 166    318   6.67 -15.44  -73.11 36.60  -91.44 48.81 0.69 -32.10  -89.80  21.12 48.80 -0.55
+
+-- conditional minus unconditional (k0.5; and k0 gross) --
+read exit  uncond  delta   d_lo  d_hi  d_p1  k0_delta  k0_dlo  k0_dhi
+ REV   X1  -28.04 -27.71 -74.70 22.75  0.87    -24.49  -71.24   25.30
+ REV   X2  -24.35  -4.46 -56.58 53.59  0.58     -1.90  -53.44   55.53
+ CON   X1  -19.67  21.28 -27.99 68.17  0.19     24.49  -25.30   71.24
+ CON   X2  -14.79  -0.65 -57.69 50.94  0.49      1.90  -55.53   53.44
+
+-- gates --
+read exit    h1  n_h1    h2  n_h2  pos_members    G1    G2    G3    G4    G5  GATE
+ REV   X1 -69.1    77 -44.2    89            0 False False False False False False
+ REV   X2  -1.0    77 -52.9    89            4 False False False False  True False
+ CON   X1 -12.4    77  13.7    89            3 False  True False False False False
+ CON   X2 -61.5    77  24.4    89            1 False False False False False False
+
+-- by year / drop best 5 / by member (k0.5, bp) --
+read exit  y2023  y2024  y2025  drop5  TQQQ  SOXL  TSLL   NVDL  BITX   CONL
+ REV   X1  -58.4  -89.8   -4.7  -78.7 -19.5 -33.4 -36.2  -43.4  -7.2 -130.0
+ REV   X2  -47.4    2.1  -68.2  -60.1   4.0 -62.4  32.1   47.9   5.2  -21.9
+ CON   X1  -27.1   25.5  -23.9  -22.4   8.1   3.3  -4.7  -34.1 -53.3   15.4
+ CON   X2  -10.5  -54.8   41.0  -48.8 -14.7  34.5 -70.0 -100.6 -57.4  -69.8
+
+-- up-signal days vs down-signal days (k0.5; delta = cond - uncond same side) --
+read exit  up_n  up_k0  up_k05  up_lo  up_hi  up_delta  up_dlo  up_dhi  up_k0delta  down_n  down_k0  down_k05  down_lo  down_hi  down_delta  down_dlo  down_dhi  down_k0delta
+ REV   X1    98  -62.2   -89.0 -152.0  -30.6     -32.2   -86.5    19.8       -30.5      77     20.8      -6.3    -64.7     62.6       -16.2     -66.8      44.8         -11.9
+ REV   X2    98  -65.9   -88.1 -159.3  -16.8     -33.3   -93.8    32.2       -31.4      77     77.4      55.5    -30.0    131.7        40.2     -36.4     106.9          43.1
+ CON   X1    98   62.2    35.6  -18.6   95.5      28.8   -21.0    81.6        30.5      77    -20.8     -48.0   -114.5      8.5         7.7     -53.3      60.1          11.9
+ CON   X2    98   65.9    43.7  -26.7  115.0      29.6   -35.1    90.1        31.4      77    -77.4     -99.4   -174.4    -14.5       -46.0    -110.9      29.2         -43.1
+members per triggered cycle (REV X2): {1: 85, 2: 35, 3: 28, 4: 13, 5: 3, 6: 2}
+
+GATE passed cells: []
+
+-- report (a): reversal long leg only = down-signal days, see table above (down_* of REV rows) --
+-- report (b): SOXL up-signal days, buy SOXS at 20:00 instead of shorting SOXL (k0.5, bp) --
+X1 SOXS long n 31 mean -123.2 | SOXL short same days n 31 mean -113.5 | SOXS long every eligible night n 398 mean -45.8
+X2 SOXS long n 31 mean -154.6 | SOXL short same days n 31 mean -143.4 | SOXS long every eligible night n 398 mean -37.1
+
+-- sensitivity: commission = $1 per order only (k0.5 / k1 mean, 95% CI of k0.5, delta, gates) --
+REV X1 k05 -52.4 [-102.5, 0.7] k1 -74.2 delta -27.4 [-74.3, 23.1] halves -64.5 / -41.9 pos 0 gates [np.False_, np.False_, np.False_, np.False_, False] -> False
+REV X2 k05 -25.4 [-78.6, 33.3] k1 -42.2 delta -4.2 [-56.1, 53.8] halves 3.7 / -50.6 pos 4 gates [np.False_, np.False_, np.False_, np.False_, True] -> False
+CON X1 k05 4.9 [-43.4, 50.9] k1 -16.7 delta 21.6 [-27.6, 68.4] halves -7.9 / 16.0 pos 4 gates [np.False_, np.True_, np.False_, np.False_, True] -> False
+CON X2 k05 -12.0 [-70.0, 40.3] k1 -28.7 delta -0.4 [-57.6, 51.1] halves -56.8 / 26.7 pos 1 gates [np.False_, np.False_, np.False_, np.False_, False] -> False
+
+-- report: news nights only --
+REV X1 n 16 (mem 18) k0 2.2 k05 -15.9 [-146.7, 92.3] k1 -28.5 delta -1.2 [-130.8, 108.5] k0delta -1.4
+REV X2 n 16 (mem 18) k0 -7.6 k05 -21.0 [-317.8, 250.4] k1 -28.8 delta -7.1 [-309.4, 272.4] k0delta -9.9
+CON X1 n 16 (mem 18) k0 -2.2 k05 -20.4 [-125.3, 102.1] k1 -33.0 delta 1.5 [-107.9, 130.7] k0delta 1.4
+CON X2 n 16 (mem 18) k0 7.6 k05 -5.8 [-274.9, 286.2] k1 -13.7 delta 12.8 [-264.3, 309.1] k0delta 9.9
+
+-- report: all triggers (news not excluded) --
+REV X1 n 171 (mem 332) k0 -33.8 k05 -60.7 [-107.7, -12.0] k1 -82.3 delta -33.6 [-77.5, 12.4] k0delta -30.3
+REV X2 n 171 (mem 336) k0 -23.1 k05 -45.1 [-100.1, 16.8] k1 -61.6 delta -21.4 [-75.7, 40.6] k0delta -18.9
+CON X1 n 171 (mem 332) k0 33.8 k05 6.9 [-36.8, 49.8] k1 -14.6 delta 27.0 [-17.1, 70.5] k0delta 30.3
+CON X2 n 171 (mem 336) k0 23.1 k05 1.2 [-59.7, 55.5] k1 -15.3 delta 16.4 [-43.9, 70.4] k0delta 18.9
+
+|r_AH| at trigger (non-news), pct: median 3.26 mean 3.98
+unconditional long every eligible night, member-equal, bp:  {'X1': {0.0: 32.7, 0.5: 8.3, 1.0: -11.3}, 'X2': {0.0: 34.1, 0.5: 14.1, 1.0: -1.0}}

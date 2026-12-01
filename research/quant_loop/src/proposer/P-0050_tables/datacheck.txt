@@ -1,0 +1,25 @@
+== signal underlyings: 5-min TRADES bars ==
+NVDA PRE_early: bars 20952, cycles 582, count>=10 72.9%, count>=50 54.4%, count>=200 19.4%, valid(both>=50) 48.5%, valid bars/cycle 17.5; |r| bp p50 7.0 p90 22.9 p95 32.9 p99 63.1 max 285; |r|>10% bars 0
+NVDA PRE_late: bars 17460, cycles 582, count>=10 97.5%, count>=50 80.4%, count>=200 51.2%, valid(both>=50) 72.4%, valid bars/cycle 21.7; |r| bp p50 7.6 p90 25.8 p95 36.0 p99 72.4 max 329; |r|>10% bars 0
+NVDA RTH_1h: bars 6984, cycles 582, count>=10 100.0%, count>=50 100.0%, count>=200 100.0%, valid(both>=50) 91.7%, valid bars/cycle 11.0; |r| bp p50 22.9 p90 65.0 p95 85.8 p99 132.8 max 540; |r|>10% bars 0
+NVDA PRE all: valid bars 22813, |r| bp p90 24.6 p95 34.6 p99 68.8
+  by year p95 |r| bp (PRE valid): {2023: 35.0, 2024: 38.7, 2025: 30.9}
+TSLA PRE_early: bars 20952, cycles 582, count>=10 82.4%, count>=50 29.9%, count>=200 5.0%, valid(both>=50) 20.9%, valid bars/cycle 7.5; |r| bp p50 13.2 p90 38.7 p95 52.4 p99 99.0 max 547; |r|>10% bars 0
+TSLA PRE_late: bars 17460, cycles 582, count>=10 99.3%, count>=50 80.4%, count>=200 29.5%, valid(both>=50) 69.9%, valid bars/cycle 21.0; |r| bp p50 9.7 p90 30.3 p95 42.5 p99 94.0 max 652; |r|>10% bars 0
+TSLA RTH_1h: bars 6984, cycles 582, count>=10 100.0%, count>=50 100.0%, count>=200 100.0%, valid(both>=50) 91.7%, valid bars/cycle 11.0; |r| bp p50 28.4 p90 76.9 p95 97.9 p99 149.3 max 726; |r|>10% bars 0
+TSLA PRE all: valid bars 16590, |r| bp p90 33.0 p95 45.6 p99 96.3
+  by year p95 |r| bp (PRE valid): {2023: 33.4, 2024: 50.1, 2025: 46.2}
+
+== vehicles: BID_ASK coverage, half-spread (bp of mid), price level; TRADES counts ==
+SOXL PRE_early: BA bars 20952, cycles 582, fillable 100.0%, half bp mean 2.51 median 2.26 p90 3.93; mid median 28.38 (p10 17.83, p90 47.19); comm bp/side median 1.76 mean 1.90; TRADES count>=10 99.6% >=50 87.5%
+SOXL PRE_late: BA bars 17460, cycles 582, fillable 100.0%, half bp mean 2.34 median 2.08 p90 3.69; mid median 28.45 (p10 17.89, p90 47.07); comm bp/side median 1.76 mean 1.90; TRADES count>=10 100.0% >=50 97.7%
+SOXL RTH_1h: BA bars 6984, cycles 582, fillable 100.0%, half bp mean 1.96 median 1.81 p90 2.81; mid median 28.43 (p10 17.90, p90 46.91); comm bp/side median 1.76 mean 1.90; TRADES count>=10 100.0% >=50 100.0%
+  SOXL PRE half bp mean by year: {2023: 2.3, 2024: 2.59, 2025: 2.32}
+SOXS PRE_early: BA bars 20952, cycles 582, fillable 100.0%, half bp mean 6.69 median 5.53 p90 12.33; mid median 4812.74 (p10 1449.66, p90 20062.00); comm bp/side median 1.00 mean 1.00; TRADES count>=10 94.2% >=50 61.6%
+SOXS PRE_late: BA bars 17460, cycles 582, fillable 100.0%, half bp mean 6.06 median 5.08 p90 11.25; mid median 4819.83 (p10 1446.69, p90 20080.10); comm bp/side median 1.00 mean 1.00; TRADES count>=10 98.8% >=50 83.8%
+SOXS RTH_1h: BA bars 6984, cycles 582, fillable 100.0%, half bp mean 5.28 median 4.21 p90 11.42; mid median 4851.79 (p10 1442.89, p90 20258.20); comm bp/side median 1.00 mean 1.00; TRADES count>=10 100.0% >=50 100.0%
+  SOXS PRE half bp mean by year: {2023: 5.05, 2024: 7.54, 2025: 5.85}
+TSLL PRE_early: BA bars 20952, cycles 582, fillable 100.0%, half bp mean 4.06 median 3.76 p90 6.32; mid median 12.66 (p10 7.92, p90 21.02); comm bp/side median 3.95 mean 4.14; TRADES count>=10 85.4% >=50 55.6%
+TSLL PRE_late: BA bars 17460, cycles 582, fillable 100.0%, half bp mean 3.73 median 3.48 p90 5.94; mid median 12.68 (p10 7.90, p90 21.03); comm bp/side median 3.94 mean 4.14; TRADES count>=10 96.1% >=50 73.7%
+TSLL RTH_1h: BA bars 6984, cycles 582, fillable 100.0%, half bp mean 4.19 median 3.99 p90 6.33; mid median 12.62 (p10 7.90, p90 21.14); comm bp/side median 3.96 mean 4.14; TRADES count>=10 100.0% >=50 100.0%
+  TSLL PRE half bp mean by year: {2023: 3.23, 2024: 4.7, 2025: 3.38}

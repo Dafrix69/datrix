@@ -1,0 +1,173 @@
+=== P-0050 training evidence ===
+cycles 582 weeks 123 2023-07-03 00:00:00 -> 2025-11-03 00:00:00
+NVDA PRE valid signal bars 22115, with threshold 22002, triggered bars 1131 (5.14%), trades after non-overlap 937
+threshold bp: mean 34.3 min 16.5 max 51.7 ; |x| at trigger mean 50.5 median 43.0
+up / down triggers: 456 481  trades per triggered cycle:  {'count': 276.0, 'mean': 3.39, 'std': 3.37, 'min': 1.0, '25%': 1.0, '50%': 2.0, '75%': 4.0, 'max': 21.0}
+trigger by hour: {4: 212, 5: 89, 6: 101, 7: 166, 8: 282, 9: 87}
+LS entry / exit half-spread bp mean, median by vehicle:
+        hE           hX       
+      mean median  mean median
+veh                           
+SOXL  2.86   2.41  2.88   2.36
+LO entry / exit half-spread bp mean, median by vehicle:
+        hE           hX       
+      mean median  mean median
+veh                           
+SOXL  2.85   2.30  2.86   2.26
+SOXS  6.24   5.67  6.37   5.72
+
+===== MAIN 2 cells (per-cycle mean of trades, bp per trade) =====
+cell   n  trig_pct  n_tr  unfill   k0  k0_lo  k0_hi  k0_p1   k05  lo95  hi95   loB   hiB  p1     k1  k1_lo  k1_hi    sd   se
+  LS 276     47.42   937       0 0.01  -2.65   2.88   0.51 -6.38 -9.16 -3.42 -9.49 -2.91 1.0  -8.98 -11.93  -5.90 23.06 1.46
+  LO 276     47.42   937       0 0.05  -2.46   2.78   0.50 -7.02 -9.65 -4.18 -9.97 -3.75 1.0 -11.25 -14.11  -8.25 22.37 1.39
+cell   unc   dlt  d_lo  d_hi  d_p1  k0_dlt  k0_dlo  k0_dhi  alt_k05  alt_lo  alt_hi  alt_k1    h1  n_h1    h2  n_h2  drop5  tot_k05  y2023  n2023  y2024  n2024  y2025  n2025
+  LS -6.32 -0.06 -2.73  2.87  0.53    0.17   -2.44    3.04    -4.58   -7.31   -1.67   -7.18 -7.32   103 -5.83   173  -8.01   -26.55  -3.18     23  -5.10    124  -8.19    129
+  LO -7.38  0.37 -2.11  3.07  0.40    0.25   -2.24    3.00    -6.19   -8.86   -3.34  -10.42 -8.73   103 -6.00   173  -8.61   -28.22  -2.95     23  -6.46    124  -8.28    129
+
+===== REPORT by sub-window =====
+                cell   n  trig_pct  n_tr  unfill    k0  k0_lo  k0_hi  k0_p1   k05   lo95  hi95    loB   hiB  p1     k1  k1_lo  k1_hi    sd   se
+LS early 04:05-06:55 159     27.32   402       0  0.06  -2.05   2.16   0.47 -6.75  -9.23 -4.05  -9.73 -3.61 1.0  -9.57 -12.49  -6.48 19.08 1.32
+ LS late 07:00-09:15 234     40.21   535       0 -0.43  -3.64   3.10   0.61 -6.68 -10.24 -3.01 -10.70 -2.53 1.0  -9.19 -12.91  -5.41 28.20 1.81
+            LO early 159     27.32   402       0  0.29  -1.84   2.44   0.38 -7.51  -9.83 -5.44 -10.29 -5.11 1.0 -12.44 -15.31 -10.06 18.70 1.13
+             LO late 234     40.21   535       0 -0.37  -3.48   3.05   0.60 -7.15 -10.44 -3.58 -10.96 -3.08 1.0 -11.09 -14.63  -7.36 27.40 1.74
+                cell   unc   dlt  d_lo  d_hi  d_p1  k0_dlt  k0_dlo  k0_dhi  alt_k05  alt_lo  alt_hi  alt_k1    h1  n_h1    h2  n_h2  drop5  tot_k05  y2023  n2023  y2024  n2024  y2025  n2025
+LS early 04:05-06:55 -6.29 -0.47 -2.72  1.87  0.64    0.07   -2.05    2.21    -4.76   -7.19   -2.40   -7.58 -6.51    36 -6.83   123  -8.07   -18.12  -1.94      5  -6.67     61  -7.07     93
+ LS late 07:00-09:15 -6.31 -0.36 -3.64  3.22  0.59   -0.21   -3.36    3.29    -4.94   -8.29   -1.32   -7.46 -6.54    97 -6.77   137  -8.83   -19.01  -3.18     23  -5.10    107  -9.07    104
+            LO early -7.59  0.08 -2.17  2.20  0.45    0.30   -1.83    2.48    -6.64   -9.07   -4.59  -11.56 -9.48    36 -6.94   123  -8.87   -19.59  -0.60      5  -8.77     61  -7.05     93
+             LO late -7.23  0.09 -2.99  3.49  0.49   -0.10   -3.14    3.30    -6.31   -9.58   -2.77  -10.26 -7.54    97 -6.87   137  -9.25   -19.98  -3.01     23  -6.04    107  -9.20    104
+
+-- gates --
+LS {'G0': True, 'G1': np.False_, 'G2': np.False_, 'G3': np.False_, 'G4': np.False_, 'G5': np.False_, 'G6': np.False_} GATE False
+LO {'G0': True, 'G1': np.False_, 'G2': np.True_, 'G3': np.False_, 'G4': np.False_, 'G5': np.False_, 'G6': np.False_} GATE False
+
+===== REPORT up / down legs =====
+                 cell   n  trig_pct  n_tr  unfill    k0  k0_lo  k0_hi  k0_p1    k05   lo95  hi95    loB   hiB  p1     k1  k1_lo  k1_hi    sd   se
+   LS up -> long SOXL 204     35.05   456       0  0.83  -2.21   3.49   0.28  -5.53  -8.87 -2.55  -9.42 -2.11 1.0  -8.13 -11.71  -4.94 24.36 1.63
+LS down -> short SOXL 198     34.02   481       0 -2.78  -6.28   1.24   0.92  -9.43 -13.26 -5.09 -13.78 -4.39 1.0 -12.13 -16.12  -7.69 26.79 2.09
+ LO down -> long SOXS 198     34.02   481       0 -2.70  -6.05   1.17   0.92 -10.76 -14.57 -6.56 -15.15 -5.95 1.0 -16.83 -21.33 -12.01 26.15 2.06
+                 cell   unc   dlt  d_lo  d_hi  d_p1  k0_dlt  k0_dlo  k0_dhi  alt_k05  alt_lo  alt_hi  alt_k1     h1  n_h1     h2  n_h2  drop5  tot_k05  y2023  n2023  y2024  n2024  y2025  n2025
+   LS up -> long SOXL -6.61  1.07 -2.01  3.78  0.23    1.27   -1.62    3.77    -3.77   -6.92   -0.94   -6.37  -5.14    73  -5.75   131  -6.88   -12.38  -6.47     14  -5.42     89  -5.50    101
+LS down -> short SOXL -5.98 -3.45 -7.02  0.75  0.95   -2.97   -6.43    1.07    -7.48  -11.11   -3.38  -10.18  -8.80    66  -9.75   132 -11.76   -24.25  -1.62     17  -6.69     83 -13.10     98
+ LO down -> long SOXS -8.15 -2.62 -6.13  1.36  0.91   -2.82   -6.15    1.10   -10.76  -14.57   -6.56  -16.83 -12.04    66 -10.12   132 -13.06   -26.58  -0.99     17  -9.62     83 -13.43     98
+
+TSLA PRE trades 663; |x| at trigger mean 72.2
+NVDA RTH first hour trades 255; |x| at trigger mean 113.9
+
+===== REPORT control cells (long/short) =====
+                  cell   n  trig_pct  n_tr  unfill    k0  k0_lo  k0_hi  k0_p1    k05   lo95   hi95    loB    hiB   p1     k1  k1_lo  k1_hi    sd   se
+   CTRL TSLA->TSLL PRE 259     44.50   663       0  0.22  -3.07   3.48   0.45 -12.27 -15.93  -8.60 -16.47  -8.06 1.00 -16.27 -20.24 -12.29 31.46 1.88
+ CTRL TSLA->TSLL early 128     21.99   265       0  3.73  -1.51   9.51   0.09  -8.48 -14.03  -2.50 -14.69  -1.53 1.00 -12.49 -18.29  -6.24 33.06 2.95
+  CTRL TSLA->TSLL late 202     34.71   398       0 -2.59  -6.58   1.10   0.91 -15.23 -19.81 -10.86 -20.43 -10.28 1.00 -19.21 -24.08 -14.44 32.27 2.28
+CTRL NVDA->SOXL RTH 1h 183     31.44   255       0 -8.40 -21.09   2.73   0.93 -13.87 -27.14  -2.31 -29.37  -0.77 0.99 -15.73 -29.24  -4.05 69.42 6.36
+                  cell    unc   dlt   d_lo  d_hi  d_p1  k0_dlt  k0_dlo  k0_dhi  alt_k05  alt_lo  alt_hi  alt_k1     h1  n_h1     h2  n_h2  drop5  tot_k05  y2023  n2023  y2024  n2024  y2025  n2025
+   CTRL TSLA->TSLL PRE -12.18 -0.09  -3.36  3.22  0.52    0.30   -2.96    3.55    -5.79   -9.06   -2.49   -9.80 -13.24   129 -11.31   130 -14.57   -35.59  -9.28     54 -12.53    111 -13.68     94
+ CTRL TSLA->TSLL early -12.16  3.68  -1.87  9.91  0.11    3.64   -1.51    9.25    -2.29   -7.60    3.56   -6.30 -13.39    47  -5.63    81 -11.94   -19.52 -15.26     19  -6.45     53  -8.09     56
+  CTRL TSLA->TSLL late -12.17 -3.06  -6.98  0.67  0.94   -2.42   -6.31    1.17    -8.57  -12.62   -4.79  -12.54 -13.18   112 -17.78    90 -18.07   -33.26  -6.97     46 -16.65     88 -18.98     68
+CTRL NVDA->SOXL RTH 1h  -5.75 -8.12 -20.68  2.94  0.92   -8.40  -20.99    2.67   -12.27  -25.17   -1.00  -14.13  -6.03   109 -25.41    74 -18.02   -20.72 -23.04     38  -4.18     90 -23.38     55
+
+===== REPORT dose (threshold percentile) =====
+     cell   n  trig_pct  n_tr  unfill    k0  k0_lo  k0_hi  k0_p1   k05   lo95  hi95    loB   hiB  p1     k1  k1_lo  k1_hi    sd   se
+LS pct 90 379     65.12  1716       0  1.06  -0.83   3.39   0.15 -5.32  -7.51 -2.77  -7.82 -2.37 1.0  -7.89 -10.27  -5.18 19.03 1.20
+LS pct 99 108     18.56   193       0 -3.27  -9.22   1.82   0.88 -9.69 -16.47 -4.17 -17.65 -3.54 1.0 -12.35 -19.27  -6.81 25.38 3.19
+     cell   unc   dlt  d_lo  d_hi  d_p1  k0_dlt  k0_dlo  k0_dhi  alt_k05  alt_lo  alt_hi  alt_k1    h1  n_h1     h2  n_h2  drop5  tot_k05  y2023  n2023  y2024  n2024  y2025  n2025
+LS pct 90 -6.22  0.91 -1.05  3.26  0.19    1.12   -0.75    3.42    -3.51   -5.55   -1.08   -6.07 -3.42   140  -6.43   239  -6.40   -30.81   3.32     38  -4.50    169  -8.03    172
+LS pct 99 -6.17 -3.51 -9.78  1.84  0.89   -3.23   -9.24    1.94    -7.94  -13.96   -2.82  -10.61 -4.39    43 -13.19    65 -12.02   -19.63  -3.13      9  -3.84     48 -16.34     51
+
+===== REPORT decay (hold bars) =====
+     cell   n  trig_pct  n_tr  unfill   k0  k0_lo  k0_hi  k0_p1   k05   lo95  hi95    loB   hiB   p1    k1  k1_lo  k1_hi    sd   se
+LS hold 2 274     47.08   823       0 0.08  -4.68   4.91   0.49 -6.30 -10.81 -1.60 -11.44 -0.98 1.00 -8.90 -13.47  -4.17 38.22 2.37
+LS hold 3 272     46.74   725       0 3.15  -2.90   9.76   0.16 -3.25  -8.83  2.73  -9.51  3.54 0.86 -5.85 -11.31   0.02 47.77 2.96
+     cell   unc   dlt  d_lo  d_hi  d_p1  k0_dlt  k0_dlo  k0_dhi  alt_k05  alt_lo  alt_hi  alt_k1    h1  n_h1    h2  n_h2  drop5  tot_k05  y2023  n2023  y2024  n2024  y2025  n2025
+LS hold 2 -6.29 -0.02 -4.68  4.74  0.51    0.21   -4.50    5.01    -4.51   -9.24    0.31   -7.10 -8.57   101 -4.98   173  -8.63   -16.00   2.13     22  -6.38    123  -7.67    129
+LS hold 3 -6.36  3.11 -2.80  9.56  0.16    3.33   -2.75   10.01    -1.45   -7.37    5.02   -4.05 -4.52    99 -2.53   173  -6.35    -2.55  12.99     22  -2.87    121  -6.39    129
+
+-- mechanism regressions NVDA -> SOXL, PRE (all valid signal bars; week-clustered t) --
+  sd bp: xN 18.0 xS 36.2 xB 28.4 yT 26.8; corr(xN, xS) 0.679; contemporaneous slope xS~xN 1.336
+  T1a tradeable yT ~ xN                          n  22115  xN: b -0.0098 (t -0.62, std-beta -0.0066)
+  T1b yT ~ xN + xS                               n  20731  xN: b -0.0064 (t -0.33, std-beta -0.0043) | xS: b -0.0037 (t -0.36, std-beta -0.0048)
+  T1c yT ~ xN + xS + xB                          n  20731  xN: b -0.0081 (t -0.42, std-beta -0.0054) | xS: b -0.0176 (t -1.24, std-beta -0.0231) | xB: b +0.0267 (t +1.70, std-beta +0.0284)
+  T2 fwd  veh close(t+1) ~ xN + xS [common]      n  19515  xN: b +0.0899 (t +2.26, std-beta +0.0483) | xS: b -0.0456 (t -1.34, std-beta -0.0481)
+  T2 rev  sig close(t+1) ~ xS + xN [common]      n  19515  xS: b +0.0180 (t +1.40, std-beta +0.0368) | xN: b -0.0773 (t -3.03, std-beta -0.0805)
+  T3a overlap yO ~ xN (artifact, untradeable)    n  22115  xN: b +0.5478 (t +14.79, std-beta +0.3626)
+  T3b sig wap(t+1)/wap(t) ~ xS (artifact)        n  19867  xS: b +0.1278 (t +19.53, std-beta +0.2823)
+  T3b2 zW ~ xS + xW                              n  19867  xS: b +0.1533 (t +14.60, std-beta +0.3384) | xW: b -0.1121 (t -4.79, std-beta -0.1164)
+  T3c veh close(t+1) ~ sig wap ret               n  20700  xW: b +0.0072 (t +0.28, std-beta +0.0036)
+  T3c2 veh close(t+1) ~ xN (no own control)      n  20700  xN: b +0.0287 (t +1.24, std-beta +0.0155)
+  T1b early                                      n   9187  xN: b +0.0057 (t +0.18, std-beta +0.0039) | xS: b +0.0163 (t +0.78, std-beta +0.0207)
+  T2 fwd early                                   n   8478  xN: b +0.0529 (t +0.84, std-beta +0.0297) | xS: b +0.0074 (t +0.11, std-beta +0.0077)
+  T2 rev early                                   n   8478  xS: b +0.0130 (t +0.51, std-beta +0.0245) | xN: b -0.0448 (t -1.62, std-beta -0.0458)
+  T1b late                                       n  11544  xN: b -0.0186 (t -0.62, std-beta -0.0122) | xS: b -0.0122 (t -0.85, std-beta -0.0164)
+  T2 fwd late                                    n  11037  xN: b +0.1052 (t +1.84, std-beta +0.0550) | xS: b -0.0711 (t -1.75, std-beta -0.0757)
+  T2 rev late                                    n  11037  xS: b +0.0211 (t +1.38, std-beta +0.0454) | xN: b -0.0983 (t -2.54, std-beta -0.1036)
+
+-- mechanism regressions NVDA -> SOXL, RTH1 (all valid signal bars; week-clustered t) --
+  sd bp: xN 43.8 xS 84.4 xB 70.4 yT 65.0; corr(xN, xS) 0.772; contemporaneous slope xS~xN 1.487
+  T1a tradeable yT ~ xN                          n   5820  xN: b -0.0343 (t -1.02, std-beta -0.0232)
+  T1b yT ~ xN + xS                               n   5820  xN: b +0.0338 (t +0.86, std-beta +0.0228) | xS: b -0.0458 (t -1.30, std-beta -0.0595)
+  T1c yT ~ xN + xS + xB                          n   5820  xN: b +0.0331 (t +0.86, std-beta +0.0223) | xS: b -0.0267 (t -0.86, std-beta -0.0347) | xB: b -0.0343 (t -2.06, std-beta -0.0372)
+  T2 fwd  veh close(t+1) ~ xN + xS [common]      n   5820  xN: b +0.0876 (t +2.10, std-beta +0.0481) | xS: b -0.0487 (t -1.42, std-beta -0.0514)
+  T2 rev  sig close(t+1) ~ xS + xN [common]      n   5820  xS: b -0.0198 (t -1.36, std-beta -0.0413) | xN: b +0.0266 (t +1.20, std-beta +0.0288)
+  T3a overlap yO ~ xN (artifact, untradeable)    n   5820  xN: b +0.6921 (t +10.63, std-beta +0.4520)
+  T3b sig wap(t+1)/wap(t) ~ xS (artifact)        n   5820  xS: b +0.1663 (t +23.63, std-beta +0.3991)
+  T3b2 zW ~ xS + xW                              n   5820  xS: b +0.1657 (t +21.41, std-beta +0.3974) | xW: b +0.0028 (t +0.11, std-beta +0.0031)
+  T3c veh close(t+1) ~ sig wap ret               n   5820  xW: b -0.0521 (t -1.34, std-beta -0.0254)
+  T3c2 veh close(t+1) ~ xN (no own control)      n   5820  xN: b +0.0152 (t +0.32, std-beta +0.0083)
+
+-- mechanism regressions TSLA -> TSLL, PRE (all valid signal bars; week-clustered t) --
+  sd bp: xN 26.5 xS 56.4 xB 39.4 yT 37.2; corr(xN, xS) 0.946; contemporaneous slope xS~xN 1.959
+  T1a tradeable yT ~ xN                          n  15628  xN: b -0.0391 (t -2.08, std-beta -0.0278)
+  T1b yT ~ xN + xS                               n  12583  xN: b -0.0462 (t -1.40, std-beta -0.0323) | xS: b -0.0035 (t -0.22, std-beta -0.0051)
+  T1c yT ~ xN + xS + xB                          n  12583  xN: b -0.0398 (t -1.00, std-beta -0.0278) | xS: b -0.0026 (t -0.17, std-beta -0.0037) | xB: b -0.0083 (t -0.37, std-beta -0.0090)
+  T2 fwd  veh close(t+1) ~ xN + xS [common]      n  11106  xN: b +0.6551 (t +3.33, std-beta +0.3315) | xS: b -0.4122 (t -4.07, std-beta -0.4342)
+  T2 rev  sig close(t+1) ~ xS + xN [common]      n  11106  xS: b +0.0092 (t +0.29, std-beta +0.0203) | xN: b -0.0971 (t -1.56, std-beta -0.1029)
+  T3a overlap yO ~ xN (artifact, untradeable)    n  15628  xN: b +0.6659 (t +19.53, std-beta +0.4715)
+  T3b sig wap(t+1)/wap(t) ~ xS (artifact)        n  11472  xS: b +0.1511 (t +9.86, std-beta +0.3704)
+  T3b2 zW ~ xS + xW                              n  11472  xS: b +0.2196 (t +8.11, std-beta +0.5385) | xW: b -0.2510 (t -6.54, std-beta -0.2656)
+  T3c veh close(t+1) ~ sig wap ret               n  12461  xW: b -0.1589 (t -3.12, std-beta -0.0725)
+  T3c2 veh close(t+1) ~ xN (no own control)      n  12461  xN: b -0.1979 (t -4.05, std-beta -0.1033)
+  T1b early                                      n   4001  xN: b +0.0770 (t +0.74, std-beta +0.0521) | xS: b -0.0455 (t -0.89, std-beta -0.0617)
+  T2 fwd early                                   n   3255  xN: b +0.2629 (t +1.06, std-beta +0.1365) | xS: b -0.1788 (t -1.42, std-beta -0.1864)
+  T2 rev early                                   n   3255  xS: b +0.1205 (t +1.83, std-beta +0.2525) | xN: b -0.2862 (t -2.19, std-beta -0.2988)
+  T1b late                                       n   8582  xN: b -0.0769 (t -2.52, std-beta -0.0547) | xS: b +0.0010 (t +0.07, std-beta +0.0015)
+  T2 fwd late                                    n   7851  xN: b +0.6676 (t +3.65, std-beta +0.3334) | xS: b -0.4374 (t -4.66, std-beta -0.4630)
+  T2 rev late                                    n   7851  xS: b -0.0028 (t -0.10, std-beta -0.0063) | xN: b -0.0900 (t -1.67, std-beta -0.0962)
+
+-- mechanism regressions TSLA -> TSLL, RTH1 (all valid signal bars; week-clustered t) --
+  sd bp: xN 50.3 xS 95.9 xB 83.3 yT 72.6; corr(xN, xS) 0.990; contemporaneous slope xS~xN 1.888
+  T1a tradeable yT ~ xN                          n   5820  xN: b -0.0160 (t -0.27, std-beta -0.0111)
+  T1b yT ~ xN + xS                               n   5820  xN: b +0.0785 (t +0.25, std-beta +0.0544) | xS: b -0.0501 (t -0.26, std-beta -0.0661)
+  T1c yT ~ xN + xS + xB                          n   5820  xN: b +0.0788 (t +0.25, std-beta +0.0546) | xS: b -0.0639 (t -0.33, std-beta -0.0844) | xB: b +0.0241 (t +1.43, std-beta +0.0277)
+  T2 fwd  veh close(t+1) ~ xN + xS [common]      n   5820  xN: b +0.1741 (t +1.09, std-beta +0.0977) | xS: b -0.0704 (t -0.80, std-beta -0.0754)
+  T2 rev  sig close(t+1) ~ xS + xN [common]      n   5820  xS: b +0.0339 (t +0.71, std-beta +0.0693) | xN: b -0.0418 (t -0.47, std-beta -0.0449)
+  T3a overlap yO ~ xN (artifact, untradeable)    n   5820  xN: b +0.8600 (t +44.73, std-beta +0.5680)
+  T3b sig wap(t+1)/wap(t) ~ xS (artifact)        n   5820  xS: b +0.2279 (t +42.32, std-beta +0.5390)
+  T3b2 zW ~ xS + xW                              n   5820  xS: b +0.2982 (t +30.51, std-beta +0.7051) | xW: b -0.2251 (t -7.31, std-beta -0.2499)
+  T3c veh close(t+1) ~ sig wap ret               n   5820  xW: b -0.0016 (t -0.04, std-beta -0.0008)
+  T3c2 veh close(t+1) ~ xN (no own control)      n   5820  xN: b +0.0411 (t +1.47, std-beta +0.0231)
+
+trigger-sample increment (LS, n 919): s*yT = +0.41 bp (t +0.24) + -0.0214 (t -0.80) * s*xS ; mean s*xS +66.4 bp, mean s*yT -1.02 bp/Users/dafrix/Developer/ibkr/work/datrix-qt/research/quant_loop/src/proposer/P-0050_analyze.py:306: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  print(LS.assign(xbp=LS['x'] * 1e4, r0=LS['s'] * (LS['X_mid'] / LS['E_mid'] - 1) * 1e4).sort_values('xbp', key=abs, ascending=False).head(20)[['sig_ts', 'xbp', 'th', 'r0']].round(4).to_string(index=False))
+
+
+20 largest |x| triggers:
+                   sig_ts       xbp     th       r0
+2024-08-05 04:05:00-04:00  285.2807 0.0043  98.9606
+2024-08-02 08:30:00-04:00 -284.0801 0.0041 -69.0319
+2024-07-12 08:00:00-04:00 -196.7520 0.0040   3.1322
+2024-07-17 08:00:00-04:00  194.7516 0.0040  43.0378
+2025-01-15 08:30:00-05:00  194.5643 0.0028  17.0788
+2023-10-17 08:45:00-04:00 -185.9518 0.0032  16.3813
+2025-04-08 08:00:00-04:00 -185.4760 0.0041 -70.5433
+2024-08-15 08:30:00-04:00  175.8279 0.0050  27.3209
+2024-08-08 08:30:00-04:00  172.5370 0.0051  26.1956
+2025-03-12 08:30:00-04:00  165.6964 0.0038 -44.6079
+2025-10-06 06:50:00-04:00 -162.6573 0.0019  24.7202
+2024-08-01 04:05:00-04:00 -162.4111 0.0040 -53.0614
+2024-05-24 08:05:00-04:00  156.9767 0.0047  -5.2158
+2025-04-04 06:15:00-04:00 -156.4212 0.0038 156.9813
+2025-01-10 08:30:00-05:00 -154.7515 0.0027 -26.5012
+2024-04-17 08:05:00-04:00  150.3153 0.0045  32.7701
+2024-08-05 07:35:00-04:00 -147.9849 0.0043 -35.4921
+2024-05-31 08:05:00-04:00  147.9628 0.0046  -4.2856
+2024-01-26 08:05:00-05:00  143.3941 0.0036  -3.9481
+2024-07-22 08:00:00-04:00 -142.8453 0.0040  15.3686

@@ -1,0 +1,65 @@
+=== P-0038 training evidence ===
+eligible member-cycles 890 eligible signal days 445 member triggers 119 triggered days 81 trigger rate 0.182
+
+-- fillability and half-spread (bp): triggered member-cycles vs all eligible --
+     syms          set point   n  fillable  missing  wide_or_bad  half_med  half_mean  half_p90
+TQQQ+SOXL    triggered     E 119       118        1            0       4.9        9.6      17.2
+TQQQ+SOXL    triggered    X1 119       119        0            0       2.1        3.0       5.8
+TQQQ+SOXL    triggered    X2 119       119        0            0       1.4        1.6       2.7
+TQQQ+SOXL all eligible     E 890       878       12            0       5.2        9.0      16.9
+TQQQ+SOXL all eligible    X1 890       890        0            0       2.0        2.8       5.3
+TQQQ+SOXL all eligible    X2 890       890        0            0       1.4        1.6       2.6
+     TQQQ    triggered     E  61        61        0            0       2.0        2.6       4.5
+     TQQQ    triggered    X1  61        61        0            0       1.3        1.4       1.7
+     TQQQ    triggered    X2  61        61        0            0       0.9        1.0       1.4
+     TQQQ all eligible     E 445       439        6            0       1.7        2.4       3.8
+     TQQQ all eligible    X1 445       445        0            0       1.2        1.3       1.8
+     TQQQ all eligible    X2 445       445        0            0       0.9        0.9       1.3
+     SOXL    triggered     E  58        57        1            0      11.5       17.2      21.1
+     SOXL    triggered    X1  58        58        0            0       4.1        4.7       7.5
+     SOXL    triggered    X2  58        58        0            0       2.1        2.2       2.9
+     SOXL all eligible     E 445       439        6            0      10.7       15.7      25.3
+     SOXL all eligible    X1 445       445        0            0       3.9        4.2       6.4
+     SOXL all eligible    X2 445       445        0            0       2.1        2.2       3.0
+
+-- main 2 cells (long): basket mean per triggered cycle, bp --
+exit  n  n_mem    k0  k0_lo  k0_hi   k05   lo95  hi95    loB  hiB   p1    k1  k1_lo  k1_hi  win  sd_cycle
+  X1 80    118 35.71   8.67  67.79 25.77  -1.94 57.87  -5.26 63.5 0.04 19.45  -8.82  51.85 60.0    144.83
+  X2 80    118 16.37 -39.92  74.32  7.16 -49.53 65.40 -59.02 73.9 0.40  1.57 -55.33  59.79 55.0    298.41
+
+-- conditional minus unconditional (k0.5; and k0 gross) --
+exit  uncond  delta   d_lo  d_hi  d_p1  k0_uncond  k0_delta  k0_dlo  k0_dhi
+  X1   13.39  12.37 -12.43 40.11  0.17      22.66     13.05  -11.37   40.90
+  X2    9.06  -1.90 -52.75 48.44  0.53      17.73     -1.36  -52.26   48.82
+
+-- gates --
+exit   h1  n_h1   h2  n_h2  TQQQ  SOXL    G1    G2   G3   G4    G5  GATE
+  X1 15.8    46 39.2    34  18.3  24.2 False  True True True  True False
+  X2 11.6    46  1.2    34  16.7  -4.5 False False True True False False
+
+-- by year / drop best 5 / by member (k0.5, bp; member delta = own cond - own uncond) --
+exit  y2023  n2023  y2024  n2024  y2025  n2025  drop5  TQQQ  TQQQ_n  TQQQ_delta  SOXL  SOXL_n  SOXL_delta
+  X1   24.7     18    7.3     39   57.9     23    4.7  18.3      61         9.0  24.2      57         6.3
+  X2   69.1     18  -10.2     39  -11.9     23  -34.8  16.7      61         4.1  -4.5      57        -9.7
+members per triggered cycle (X2): {1: 42, 2: 38}
+
+GATE passed cells: []
+
+-- report: dose, k0 gross, cond - uncond (bp) --
+A down day                 X1 n 232 k0    31.9 uncond   22.8 delta     9.0 [-3.8, 24.2]
+A down day                 X2 n 232 k0    34.1 uncond   17.7 delta    16.4 [-5.5, 39.7]
+A & close in bottom 20%    X1 n  97 k0    23.4 uncond   22.9 delta     0.5 [-18.4, 21.3]
+A & close in bottom 20%    X2 n  97 k0     5.3 uncond   17.7 delta   -12.4 [-49.0, 26.1]
+A & B & C (main)           X1 n  80 k0    35.7 uncond   22.7 delta    13.1 [-11.4, 40.9]
+A & B & C (main)           X2 n  80 k0    16.4 uncond   17.7 delta    -1.4 [-52.3, 48.8]
+
+-- report: segment X1 -> X2 (04:00 -> 09:30), k0 --
+{'n': 81.0, 'mean': -22.6, 'lo': -77.1, 'hi': 30.4, 'uncond': -4.5, 'delta': -18.1, 'd_lo': -62.9, 'd_hi': 23.5}
+
+-- report: TSLL NVDL BITX CONL basket, same rule --
+X1 k 0.0 {'n': 163.0, 'mean': 41.1, 'lo': 3.6, 'hi': 76.9, 'uncond': 39.0, 'delta': 2.0, 'd_lo': -34.5, 'd_hi': 30.9} 
+X1 k 0.5 {'n': 163.0, 'mean': 3.3, 'lo': -38.2, 'hi': 42.9, 'uncond': 6.1, 'delta': -2.8, 'd_lo': -38.5, 'd_hi': 26.5} {'BITX': -37.3, 'CONL': 46.7, 'NVDL': 28.8, 'TSLL': 34.1}
+X1 k 1.0 {'n': 163.0, 'mean': -28.3, 'lo': -75.5, 'hi': 15.9, 'uncond': -21.1, 'delta': -7.3, 'd_lo': -42.8, 'd_hi': 23.4} 
+X2 k 0.0 {'n': 163.0, 'mean': 30.7, 'lo': -53.0, 'hi': 105.3, 'uncond': 41.2, 'delta': -10.5, 'd_lo': -79.1, 'd_hi': 46.0} 
+X2 k 0.5 {'n': 163.0, 'mean': 2.7, 'lo': -84.1, 'hi': 79.9, 'uncond': 15.0, 'delta': -12.4, 'd_lo': -81.1, 'd_hi': 44.8} {'BITX': 1.9, 'CONL': -11.0, 'NVDL': 83.7, 'TSLL': 55.7}
+X2 k 1.0 {'n': 163.0, 'mean': -19.3, 'lo': -110.3, 'hi': 61.4, 'uncond': -5.1, 'delta': -14.1, 'd_lo': -83.2, 'd_hi': 44.2} 

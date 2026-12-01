@@ -1,0 +1,6 @@
+TQQQ TRADES rth days 252, with 09:25 bar 252 | BID_ASK 09:30: 252 bars, ok 252; 10:00: 252 bars, ok 252; 15:55: 252 bars, ok 252
+SOXL TRADES rth days 252, with 09:25 bar 252 | BID_ASK 09:30: 252 bars, ok 252; 10:00: 252 bars, ok 252; 15:55: 252 bars, ok 252
+TSLL TRADES rth days 252, with 09:25 bar 252 | BID_ASK 09:30: 252 bars, ok 252; 10:00: 252 bars, ok 252; 15:55: 252 bars, ok 252
+NVDL TRADES rth days 252, with 09:25 bar 252 | BID_ASK 09:30: 252 bars, ok 252; 10:00: 252 bars, ok 252; 15:55: 252 bars, ok 252
+BITX TRADES rth days 252, with 09:25 bar 252 | BID_ASK 09:30: 252 bars, ok 252; 10:00: 252 bars, ok 252; 15:55: 252 bars, ok 252
+CONL TRADES rth days 252, with 09:25 bar 252 | BID_ASK 09:30: 252 bars, ok 252; 10:00: 252 bars, ok 252; 15:55: 252 bars, ok 252

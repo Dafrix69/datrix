@@ -1,0 +1,69 @@
+eligible cycles (>=1 member with tradable unconditional window): 576  2023-07-05 .. 2025-11-03  half split at 2024-09-03
+ sym  days  half_day  no_open_bar  doji  brk_no_signal
+TQQQ   582         6            0     6             79
+SOXL   582         6            0     8            103
+
+== primary cells (bp per cycle, basket mean) ==
+cell                         C1 brk L+S          C2 brk long              C3 0935 L+S         C4 0935 long
+n_cycles                            534                  323                      576                  364
+n_trades                            956                  483                     1138                  575
+trig_rate                          0.93                 0.56                     1.00                 0.63
+wL                                 0.51                 1.00                     0.51                 1.00
+stop_share                         0.50                 0.50                     0.71                 0.71
+k0.0                              24.38                11.89                    11.60                 3.05
+k0.5                              23.03                10.53                    10.20                 1.64
+ci_lo                              2.27                -9.65                    -6.44               -18.66
+ci_hi                             46.33                35.46                    29.17                25.23
+bon_lo                            -3.39               -14.93                   -11.36               -23.25
+bon_hi                            53.61                44.13                    35.01                32.11
+p_one                              0.02                 0.18                     0.12                 0.46
+t                                  1.89                 0.71                     1.16                 0.13
+k1.0                              21.69                 9.16                     8.80                 0.23
+uncond                            -4.93                -3.32                    -4.94                -3.44
+D                                 27.97                13.85                    15.14                 5.08
+D_lo                               6.94                -9.00                    -1.53               -18.99
+D_hi                              51.50                37.59                    34.16                30.52
+D_p                                0.00                 0.12                     0.04                 0.34
+D_k0                              27.92                13.83                    15.15                 5.09
+half1                             19.01                 8.63                    17.69                 1.39
+half2                             26.97                12.49                     2.72                 1.90
+TQQQ                              14.30                21.73                     7.00                 7.75
+TQQQ_n                              491                  248                      570                  290
+SOXL                              25.39                 6.12                    12.60                 2.76
+SOXL_n                              465                  235                      568                  285
+long_leg                          10.53                10.53                     1.64                 1.64
+short_leg                         23.99                  NaN                    18.11                  NaN
+y2023                             29.44                14.05                    29.89                10.78
+y2024                             18.34                 8.60                     9.31               -10.15
+y2025                             24.76                10.37                    -0.43                 8.29
+stop_slip_bp                       2.83                -1.98                     4.27                 0.97
+e_half_mean_bp                     1.37                 1.39                     1.42                 1.43
+e_half_med_bp                      1.18                 1.20                     1.22                 1.22
+x_half_mean_bp                     1.35                 1.36                     1.38                 1.39
+win                                0.42                 0.43                     0.33                 0.33
+gates           G1+ G2+ G3+ G4+ G5+ G6+  G1- G2+ G3+ G4+ G5+  G1- G2+ G3+ G4+ G5+ G6+  G1- G2+ G3+ G4+ G5+
+pass                               True                False                    False                False
+
+== report items (k0 / k0.5 / k1 bp, n cycles) ==
+                                                   item  n_cycles  n_trades    k0   k05     lo    hi    k1                                                                                         exits
+                                     1. C3 + 10R target       576      1138  9.46  8.06  -8.73 27.31  6.66                                                     {'stop': 812, 'close': 316, 'target': 10}
+                        3a. C1 no stop (pure direction)       534       956 11.51 10.17 -10.93 32.52  8.83                                                                                {'close': 956}
+                        3b. C3 no stop (pure direction)       576      1138  6.02  4.63 -27.71 33.23  3.24                                                                               {'close': 1138}
+                   4. control: long every day + stop L1       576      1152  2.10  0.69 -10.67 13.14 -0.72                                                                   {'stop': 937, 'close': 215}
+                 5a. SOXS long for SOXL short leg (brk)       230       230 50.45 45.57  -2.28 94.51 40.70                                                                   {'close': 126, 'stop': 104}
+                5b. SOXS long for SOXL short leg (0935)       283       283 26.26 21.41 -21.67 67.18 16.56                                                                    {'stop': 197, 'close': 86}
+                               (ref) SOXL short leg brk       230       230 46.96 45.07  -1.99 92.78 43.18                                                                   {'close': 126, 'stop': 104}
+                              (ref) SOXL short leg 0935       283       283 24.46 22.51 -20.54 67.65 20.57                                                                    {'stop': 197, 'close': 86}
+                                    split brk TQQQ long       248       248 22.58 21.73   0.14 51.54 20.87                                                                   {'stop': 132, 'close': 116}
+                                   split brk TQQQ short       243       243  7.55  6.73 -22.34 35.37  5.91                                                                   {'stop': 135, 'close': 108}
+                                    split brk SOXL long       235       235  8.05  6.12 -18.99 33.58  4.20                                                                   {'close': 124, 'stop': 111}
+                                   split brk SOXL short       230       230 46.96 45.07  -1.99 92.78 43.18                                                                   {'close': 126, 'stop': 104}
+                                   split 0935 TQQQ long       290       290  8.63  7.75 -12.60 34.91  6.87                                                                    {'stop': 218, 'close': 72}
+                                  split 0935 TQQQ short       280       280  7.05  6.22 -16.19 27.00  5.39                                                                    {'stop': 207, 'close': 73}
+                                   split 0935 SOXL long       285       285  4.71  2.76 -23.35 32.07  0.81                                                                    {'stop': 191, 'close': 94}
+                                  split 0935 SOXL short       283       283 24.46 22.51 -20.54 67.65 20.57                                                                    {'stop': 197, 'close': 86}
+                               uncond 09:35->15:55 long       576      1152 -2.04 -3.44    NaN   NaN -4.83                                                                                           NaN
+                              uncond 09:35->15:55 short       576      1152 -5.08 -6.47    NaN   NaN -7.87                                                                                           NaN
+2. C3 paper sizing (1% risk, 4x cap), bp of equity k0.5       572      1103   NaN -3.81 -19.80 14.21   NaN {'meanR': -0.319, 'skipped_nonpos_R': 35, 'median_stop_dist_bp': 87.4, 'lev_cap_share': 0.08}
+
+E-brk entry time: share at 09:40 = 0.41, by 10:00 = 0.72, by 11:00 = 0.91, median = 09:45

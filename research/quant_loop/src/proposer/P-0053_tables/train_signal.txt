@@ -1,0 +1,47 @@
+TQQQ trading days 582 2023-07-03 2025-11-03
+slot 0700: valid r 582  missing 0  |r| median 9.7 bp  p90 27.3  p99 65.9  vol median 91988
+slot 0800: valid r 582  missing 0  |r| median 10.5 bp  p90 40.1  p99 130.4  vol median 763340
+slot 0830: valid r 582  missing 0  |r| median 16.1 bp  p90 80.9  p99 269.3  vol median 204606
+slot 0900: valid r 582  missing 0  |r| median 11.7 bp  p90 29.8  p99 73.9  vol median 176656
+
+warm days with an 08:30 signal: 522 2023-09-28 2025-11-03
+p 70: |r| cond 0.299  vol cond 0.285  JOINT 0.216 (n 113; up 71 dn 42)  by year {2023: 15, 2024: 53, 2025: 45}  halves 53/60  by weekday {0: 3, 1: 12, 2: 20, 3: 36, 4: 42}  median |r| of shocks 79 bp  ssr 2
+p 80: |r| cond 0.218  vol cond 0.190  JOINT 0.157 (n 82; up 53 dn 29)  by year {2023: 11, 2024: 38, 2025: 33}  halves 40/42  by weekday {0: 3, 1: 11, 2: 16, 3: 21, 4: 31}  median |r| of shocks 101 bp  ssr 2
+p 90: |r| cond 0.115  vol cond 0.113  JOINT 0.080 (n 42; up 29 dn 13)  by year {2023: 4, 2024: 19, 2025: 19}  halves 18/24  by weekday {0: 0, 1: 5, 2: 10, 3: 10, 4: 17}  median |r| of shocks 143 bp  ssr 1
+SELECTED p (closest to 15 %, ties -> higher): 80
+
+placebo counts at selected p (signal only):
+  slot 0700: PL-mag 13  PL-rank 42
+  slot 0800: PL-mag 21  PL-rank 41
+  slot 0900: PL-mag 17  PL-rank 33
+
+largest 25 shocks by |r| (for eyeballing against known release days; rule unchanged):
+            r_0830          v  wd
+ts                               
+2024-04-10  -449.0  3357242.0   2
+2023-10-06  -406.0  6264796.0   4
+2025-01-15   401.0  3396140.0   2
+2023-11-14   366.0  5572948.0   1
+2025-01-10  -315.0  1612308.0   4
+2025-02-12  -308.0  3541848.0   2
+2024-02-13  -260.0  2364892.0   1
+2024-05-03   257.0  4405988.0   4
+2024-08-02  -248.0  1830190.0   4
+2024-08-08   248.0  1889054.0   3
+2023-11-03   217.0  3219860.0   4
+2024-06-12   215.0  1961506.0   2
+2025-01-14   209.0  2355236.0   1
+2024-08-15   182.0  1721622.0   3
+2024-05-15   176.0  4157642.0   2
+2024-04-11   173.0  2397738.0   3
+2025-08-14  -169.0  1641568.0   3
+2024-09-06   168.0  2017966.0   4
+2024-02-29   157.0  1607136.0   3
+2025-03-12   156.0  3717120.0   2
+2025-06-11   148.0  2165746.0   2
+2024-01-11  -138.0  2877694.0   3
+2025-04-11   137.0   883716.0   4
+2024-02-02  -130.0  1896204.0   4
+2025-04-10   126.0  3557050.0   3
+
+quote availability on warm days (missing bars):  {'TQQQ_0705_mid': 0, 'TQQQ_0805_mid': 0, 'TQQQ_0835_mid': 0, 'TQQQ_0905_mid': 0, 'TQQQ_0930_mid': 0, 'TQQQ_1030_mid': 0, 'TQQQ_1555_mid': 0, 'SOXL_0705_mid': 0, 'SOXL_0805_mid': 0, 'SOXL_0835_mid': 0, 'SOXL_0905_mid': 0, 'SOXL_0930_mid': 0, 'SOXL_1030_mid': 0, 'SOXL_1555_mid': 0, 'SOXS_0705_mid': 0, 'SOXS_0805_mid': 0, 'SOXS_0835_mid': 0, 'SOXS_0905_mid': 0, 'SOXS_0930_mid': 0, 'SOXS_1030_mid': 0, 'SOXS_1555_mid': 0}

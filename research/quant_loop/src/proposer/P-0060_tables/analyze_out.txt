@@ -1,0 +1,76 @@
+  return _nanquantile_unchecked(
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+=== P-0060 training evidence ===
+(a) benchmark days 499 2023-10-17..2025-11-03  unconditional long 0930->1555: n 499 k0    6.3  k0.5  -34.2  k1  -43.4  short k0.5  -46.8  | min-comm: long k0.5   -4.9 short k0.5  -17.4  sd   257
+(b) benchmark days 373 2023-10-05..2025-08-11  unconditional long 1530->1555: n 373 k0    1.2  k0.5  -37.1  k1  -44.6  short k0.5  -39.6  | min-comm: long k0.5   -8.3 short k0.5  -10.8  sd    43
+
+-- main 3 cells (protocol commission: per share on adjusted bar price), bp per triggered cycle --
+cell  n  n_long  unfill     k0  k0_lo  k0_hi  k0_se    k05    lo95   hi95     loB    hiB   p1    se     k1   win    med     sd
+  AF 96      52       0 -12.84 -69.56  42.58  28.82 -54.48 -112.39  -0.53 -124.73  11.28 0.98 28.59 -64.08 37.50 -47.76 282.09
+  AR 96      44       0  12.84 -42.58  69.56  28.82 -28.81  -86.93  27.67 -100.41  41.84 0.83 29.40 -38.41 38.54 -28.50 281.90
+  BF 80      44       0  -0.59 -10.40  12.23   5.80 -41.19  -52.29 -29.14  -55.10 -26.23 1.00  5.96 -49.13 13.75 -36.44  51.01
+
+-- conditional minus unconditional: k0.5 (protocol comm), and k0 gross --
+cell  uncond  delta   d_lo  d_hi  k0_delta  k0_dlo  k0_dhi  k0_dse  k0_dp1
+  AF  -39.97 -14.51 -71.77 40.24    -13.36  -70.63   42.23   28.85    0.68
+  AR  -41.01  12.20 -44.43 69.18     13.36  -42.23   70.63   28.85    0.32
+  BF  -38.21  -2.98 -12.23  8.43     -0.71  -10.64   12.13    5.82    0.57
+
+-- gates, protocol commission --
+cell    h1  n_h1    h2  n_h2  drop5    G1    G2    G3    G4    G5  GATE  y2023  n2023  y2024  n2024  y2025  n2025
+  AF -61.6    42 -49.0    54  -88.0 False False False False False False -212.1      9  -59.1     43  -17.7     44
+  AR  -9.0    42 -44.2    54  -67.2 False  True False False False False  138.5      9  -20.5     43  -71.2     44
+  BF -33.1    37 -48.1    43  -48.6 False False False False False False  -28.8     11  -42.0     54  -47.3     15
+
+-- commission sensitivity: $1 minimum per order (1 bp / side) --
+cell  m_k05  m_lo  m_hi  m_p1  m_k1  m_delta  m_dlo  m_dhi  m_h1  m_h2  m_drop5  m_G1  m_G2  m_G3  m_G4  m_G5  m_GATE  m_y2023  m_y2024  m_y2025
+  AF  -24.4 -81.4  30.9   0.8 -34.0    -13.8  -71.1   41.7 -36.5 -15.1    -58.7 False False False False False   False   -185.0    -30.3     14.1
+  AR    1.2 -54.1  57.9   0.5  -8.4     12.9  -42.7   69.9  16.1 -10.3    -37.2 False  True False False False   False    165.6      8.3    -39.3
+  BF  -10.5 -20.4   2.2   1.0 -18.5     -1.1  -10.9   11.7  -8.7 -12.1    -18.4 False False False False False   False     -0.5    -14.7     -2.9
+
+GATE passed (protocol): []  (min-comm): []
+abandon lines: (a) AF gross delta -13.4 vs 1 se 28.9 -> within 1 se: True;  (b) BF gross delta -0.7 <= 0: True
+
+-- report: long-only / short-only halves (k0 gross; k0.5 min-comm) --
+(a) U long (follow) k0             n  52 mean    -2.8 [  -65.0,    52.1] se  30.0 p1 0.509  uncond    6.3  delta    -9.0 [  -66.5,    43.3] dse  28.3
+(a) U long (follow) k0.5 min       n  52 mean   -14.0 [  -76.4,    41.1] se  30.2 p1 0.656  uncond   -4.9  delta    -9.1 [  -66.8,    43.7] dse  28.3
+(a) Dn long (fade) k0              n  44 mean    24.7 [  -59.8,   117.9] se  45.8 p1 0.288  uncond    6.3  delta    18.5 [  -68.2,   107.7] dse  45.1
+(a) Dn long (fade) k0.5 min        n  44 mean    12.6 [  -72.1,   105.6] se  45.8 p1 0.388  uncond   -4.9  delta    17.5 [  -69.2,   106.7] dse  45.1
+(a) U short (fade) k0              n  52 mean     2.8 [  -52.1,    65.0] se  30.0 p1 0.491  uncond   -6.3  delta     9.0 [  -43.3,    66.5] dse  28.3
+(a) U short (fade) k0.5 min        n  52 mean    -8.4 [  -63.1,    53.6] se  29.9 p1 0.632  uncond  -17.4  delta     9.0 [  -43.3,    66.3] dse  28.2
+(a) Dn short (follow) k0           n  44 mean   -24.7 [ -117.9,    59.8] se  45.8 p1 0.712  uncond   -6.3  delta   -18.5 [ -107.7,    68.2] dse  45.1
+(a) Dn short (follow) k0.5 min     n  44 mean   -36.8 [ -129.6,    47.4] se  45.7 p1 0.799  uncond  -17.4  delta   -19.4 [ -108.5,    67.2] dse  45.1
+(b) U long (follow) k0             n  44 mean    -4.6 [  -17.0,     7.5] se   6.3 p1 0.759  uncond    1.2  delta    -5.9 [  -16.3,     4.6] dse   5.3
+(b) U long (follow) k0.5 min       n  44 mean   -14.5 [  -27.5,    -1.7] se   6.6 p1 0.989  uncond   -8.3  delta    -6.2 [  -16.7,     4.4] dse   5.4
+(b) Dn short (follow) k0           n  36 mean     4.4 [  -16.3,    28.2] se  11.2 p1 0.365  uncond   -1.2  delta     5.6 [  -13.2,    27.7] dse  10.4
+(b) Dn short (follow) k0.5 min     n  36 mean    -5.7 [  -26.0,    17.7] se  11.0 p1 0.711  uncond  -10.8  delta     5.1 [  -13.6,    27.1] dse  10.3
+
+-- report: dose (follow, k0 gross) --
+(a) F thr_50 k0                    n 224 mean    -7.1 [  -41.0,    26.7] se  17.2 p1 0.649  uncond    0.8  delta    -7.9 [  -42.1,    26.4] dse  17.4
+(a) F thr_80 k0                    n  96 mean   -12.8 [  -69.6,    42.6] se  28.8 p1 0.676  uncond    0.5  delta   -13.4 [  -70.6,    42.2] dse  28.9
+(a) F thr_90 k0                    n  50 mean   -46.9 [ -123.7,    25.2] se  37.6 p1 0.903  uncond    0.5  delta   -47.4 [ -122.9,    24.7] dse  37.5
+(b) F thr_50 k0                    n 183 mean    -0.8 [   -7.6,     7.3] se   3.8 p1 0.599  uncond    0.2  delta    -1.0 [   -7.9,     7.2] dse   3.9
+(b) F thr_80 k0                    n  80 mean    -0.6 [  -10.4,    12.2] se   5.8 p1 0.560  uncond    0.1  delta    -0.7 [  -10.6,    12.1] dse   5.8
+(b) F thr_90 k0                    n  44 mean     3.6 [  -13.0,    24.1] se   9.4 p1 0.362  uncond   -0.1  delta     3.7 [  -12.9,    24.0] dse   9.3
+
+-- report: (a) alternative source (the one not chosen), ex-Korea-holiday (memory list), gap original algorithm; (b) user 1.5 %, gap original --
+(a) F alt source k0                n   0 mean     nan [    nan,     nan] se   nan p1 0.000  uncond    0.0  delta     nan [    nan,     nan] dse   nan
+(a) F ex-KR-holiday k0             n  92 mean   -16.2 [  -75.7,    41.4] se  30.0 p1 0.709  uncond    0.9  delta   -17.1 [  -76.9,    40.7] dse  30.1
+(a) F gap-orig k0                  n  97 mean   -13.2 [  -69.4,    41.8] se  28.6 p1 0.683  uncond    0.8  delta   -14.0 [  -70.7,    41.5] dse  28.6
+(b) F gap-orig k0                  n  80 mean    -0.8 [  -10.6,    12.2] se   5.8 p1 0.571  uncond    0.2  delta    -1.0 [  -10.7,    12.0] dse   5.9
+(b) F user 1.5% k0                 n  67 mean     2.1 [  -10.6,    18.0] se   7.2 p1 0.407  uncond    0.1  delta     2.1 [  -10.8,    17.8] dse   7.3
+(b) F user 1.5% k0.5 min           n  67 mean    -8.0 [  -20.5,     7.6] se   7.1 p1 0.866  uncond   -9.5  delta     1.5 [  -11.3,    17.1] dse   7.2
+(b) F user 1.5% k0.5 std           n  67 mean   -40.7 [  -52.6,   -27.5] se   6.4 p1 1.000  uncond  -38.3  delta    -2.5 [  -13.9,    10.8] dse   6.3
+
+-- report: regressions (White se; all warm eligible days) --
+(a) KORU 09:30->15:55 mid return on s_a (prev close -> Korea close, EWY scale) and post leg (Korea close -> last EWY pre-market trade):
+    n 414 const +0.001 (t +0.64)  s_a -0.087 (t -0.68)  post -0.235 (t -0.89)
+    n 432 const +0.001 (t +0.48)  s_a -0.098 (t -0.79)
+(b) KORU 15:30->15:55 mid return on s_b (QQQ) and EWY own prev close -> 15:30 move:
+    n 373 const +0.000 (t +0.42)  s_b +0.027 (t +0.86)  ewy_day -0.012 (t -0.56)
+    n 373 const +0.000 (t +0.46)  s_b +0.018 (t +0.72)
+    corr(s_b, ewy_day) 0.66
+
+-- report: KORU minus 3 x EWY, same window, signed by follow direction (k0; EWY by bar wap) --
+(a) trig n 96: signed KORU  -12.8, signed 3xEWY   -7.8, signed deviation   -5.0 (se 2.2, iid); all days: mean dev   0.9, sd    15, n 499, slope KORU on EWY 2.95
+(b) trig n 80: signed KORU   -0.6, signed 3xEWY    0.9, signed deviation   -1.5 (se 0.9, iid); all days: mean dev   0.2, sd     8, n 373, slope KORU on EWY 2.83

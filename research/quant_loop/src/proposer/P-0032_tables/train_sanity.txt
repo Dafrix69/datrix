@@ -1,0 +1,9 @@
+sanity (report only): TRADES 15:25 close -> 15:55 close, signed by sig, gross bp; and mid 15:30 bar -> mid 15:55 bar
+TQQQ trades signed -7.89 | mid signed -4.65 | first-5-min piece (15:25 close -> 15:30 bar mid) signed -2.98 | corr(sig, r_mid) -0.023 | sign-hit 0.476
+    2023 mid signed -5.06 n 123
+    2024 mid signed -4.85 n 246
+    2025 mid signed -4.17 n 207
+SOXL trades signed -15.54 | mid signed -9.91 | first-5-min piece (15:25 close -> 15:30 bar mid) signed -5.31 | corr(sig, r_mid) -0.037 | sign-hit 0.460
+    2023 mid signed -8.92 n 123
+    2024 mid signed -3.45 n 246
+    2025 mid signed -18.17 n 207

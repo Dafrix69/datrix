@@ -1,0 +1,118 @@
+=== P-0048 training evidence ===   m = 1.5
+warm eligible valid member-days 3093 days 516 2023-09-29 2025-11-03
+
+-- fillability and half-spread (bp) --
+     set point    n  fillable  missing  wide_or_bad  half_med  half_mean  half_p90
+      HU     E  350       350        0            0       4.4        7.0      18.8
+      HU   X10  350       350        0            0       3.7        5.2      12.2
+      HU   X16  350       350        0            0       2.7        3.7       8.2
+     GU0     E  559       559        0            0       3.5        5.4      15.2
+     GU0   X10  559       559        0            0       2.8        4.2       9.8
+     GU0   X16  559       559        0            0       2.1        3.0       6.5
+      LD     E  249       249        0            0       5.3        7.4      18.7
+      LD   X10  249       249        0            0       4.4        5.5      12.2
+      LD   X16  249       249        0            0       3.4        4.1       8.3
+     all     E 3093      3093        0            0       3.8        6.1      17.3
+     all   X10 3093      3093        0            0       3.2        4.6      11.5
+     all   X16 3093      3093        0            0       2.3        3.3       7.1
+SOXS all     E  516       516        0            0       4.0        5.6      11.9
+SOXS all   X10  516       516        0            0       3.3        5.3      11.9
+SOXS all   X16  516       516        0            0       2.9        5.3      11.8
+entry / 10:00 half-spread mean by member, all vs HU (bp):
+      hE_all  hX_all  hE_HU  hX_HU
+sym                               
+TQQQ     0.9     0.8    0.9    0.8
+SOXL     2.2     1.9    2.3    1.9
+TSLL     4.5     4.3    4.4    4.2
+NVDL     4.7     3.4    5.6    4.1
+BITX     5.8     5.1    6.4    5.3
+CONL    18.8    12.4   18.4   12.4
+
+-- R7 report: unconditional per member (bp), long k0 / short k0.5 --
+X10 TQQQ  n  516 long k0   -0.5  long k0.5   -4.5  short k0.5   -3.5  short k1   -4.3  sd   119
+X10 SOXL  n  516 long k0    1.6  long k0.5   -4.2  short k0.5   -7.4  short k1   -9.5  sd   219
+X10 TSLL  n  516 long k0    2.1  long k0.5  -10.8  short k0.5  -15.1  short k1  -19.5  sd   289
+X10 NVDL  n  516 long k0    2.2  long k0.5   -9.7  short k0.5  -14.0  short k1  -18.0  sd   241
+X10 BITX  n  515 long k0   -5.5  long k0.5  -14.0  short k0.5   -2.9  short k1   -8.3  sd   151
+X10 CONL  n  514 long k0    8.2  long k0.5  -11.0  short k0.5  -27.5  short k1  -43.1  sd   365
+X10 SOXS  long k0   -2.7  long k0.5  -10.2
+X16 TQQQ  n  516 long k0    7.4  long k0.5    3.5  short k0.5  -11.4  short k1  -12.2  sd   317
+X16 SOXL  n  516 long k0    1.3  long k0.5   -4.4  short k0.5   -7.1  short k1   -9.1  sd   525
+X16 TSLL  n  516 long k0    1.1  long k0.5  -11.9  short k0.5  -14.0  short k1  -18.4  sd   555
+X16 NVDL  n  516 long k0    8.8  long k0.5   -2.4  short k0.5  -20.0  short k1  -23.3  sd   475
+X16 BITX  n  515 long k0   -4.5  long k0.5  -12.1  short k0.5   -3.1  short k1   -7.7  sd   399
+X16 CONL  n  514 long k0   -0.9  long k0.5  -17.7  short k0.5  -16.0  short k1  -29.2  sd   751
+X16 SOXS  long k0   -7.2  long k0.5  -14.6
+
+-- main 4 cells: mean per triggered cycle, bp --
+      cell   n  n_mem  unfill     k0  k0_lo  k0_hi    k05   lo95   hi95    loB    hiB   p1    se     k1   win     sd
+   C1 S-10 178    350       0   4.35 -32.37  49.15  -7.38 -44.39  37.82 -52.09  53.33 0.66 20.81 -13.76 48.31 278.45
+ C2 S-1555 178    350       0  28.80 -57.64 123.92  17.87 -68.84 112.83 -92.93 141.77 0.36 45.88  12.31 50.00 647.66
+  C3 AV-10 177    344       0 -16.38 -42.47  11.53 -14.91 -40.91  12.77 -47.28  21.85 0.86 13.71 -13.85 46.89 253.87
+C4 SOXS-10  47     47       0  -4.63 -65.57  61.23 -11.41 -72.45  54.72 -88.22  72.01 0.63 31.93 -16.19 51.06 208.04
+
+-- conditional minus unconditional (k0.5; and k0 gross) --
+      cell  uncond  delta   d_lo   d_hi  d_p1  k0_uncond  k0_delta  k0_dlo  k0_dhi  k0_dse  k0_dp1
+   C1 S-10  -13.04   5.66 -24.13  40.93  0.37      -1.64      5.99  -23.67   40.87   16.48    0.37
+ C2 S-1555  -12.67  30.54 -38.59 108.19  0.20      -2.07     30.87  -38.56  108.44   37.26    0.20
+  C3 AV-10    0.71 -15.63 -41.58  11.73  0.88      -0.52    -15.86  -41.79   11.67   13.65    0.88
+C4 SOXS-10  -10.16  -1.25 -57.54  60.23  0.50      -2.68     -1.95  -58.39   59.42   29.90    0.51
+
+-- attention increment I = [HU - uncond] - [GU0 - uncond], short, k0 gross --
+X10: I   -4.1 [-40.4, 33.0] p1 0.586 se 18.6   HU delta 6.0 (n 178)  GU0 delta 10.1 (n 267)
+X16: I   18.9 [-77.0, 111.0] p1 0.333 se 47.8   HU delta 30.9 (n 178)  GU0 delta 12.0 (n 267)
+SOXL only X10: I 5.9 [-55.8, 73.3]  HU -1.3 (n 47) GU0 -7.2 (n 100)
+
+-- gates --
+      cell    h1  n_h1    h2  n_h2  n_pos    I    G1    G2    G3    G4    G5    G6  GATE
+   C1 S-10 -23.5    90   9.2    88    3.0 -4.1 False  True False False False False False
+ C2 S-1555  14.9    90  20.9    88    3.0 18.9 False  True  True  True False  True False
+  C3 AV-10 -20.3    90  -9.4    87    1.0 -4.1 False False False False False False False
+C4 SOXS-10  -1.5    19 -18.2    28    NaN  5.9 False False False False  True  True False
+
+-- commission sensitivity: $1 per order (1 bp/side) --
+      cell   k05  k05_min1  lo_min1  hi_min1    k1  k1_min1   G1m   G3m
+   C1 S-10  -7.4      -4.0    -40.9     40.9 -13.8    -10.4 False False
+ C2 S-1555  17.9      21.2    -65.3    116.4  12.3     15.7 False  True
+  C3 AV-10 -14.9     -15.3    -41.3     12.4 -13.9    -14.3 False False
+C4 SOXS-10 -11.4     -11.4    -72.5     54.7 -16.2    -16.2 False False
+
+-- by year / drop best 5 / by member (k0.5, bp) --
+      cell  y2023  y2024  y2025  drop5  TQQQ  TQQQ_n  SOXL  SOXL_n  TSLL  TSLL_n  NVDL  NVDL_n  BITX  BITX_n  CONL  CONL_n
+   C1 S-10  -31.9  -13.7    9.1  -31.6   3.0      52  -8.7      47 -17.7      51  15.2      69  11.8      59 -35.0      72
+ C2 S-1555  124.7  -11.6   27.2  -31.9  64.8      52 -56.8      47 -54.6      51 -16.9      69   0.4      59  32.0      72
+  C3 AV-10    3.3  -29.4   -0.0  -34.9 -24.6      51  -6.7      46 -43.2      50 -11.2      68   0.3      58 -35.8      71
+C4 SOXS-10  -24.8   48.9  -73.3  -49.6   NaN       0   NaN       0   NaN       0   NaN       0   NaN       0   NaN       0
+
+GATE passed cells: []
+
+-- R1 60-day baseline (C1) --
+HU60 short 10:00 k0        n 211 mean    11.2 [ -22.4,   48.8] p1 0.273 se  18.1 uncond   -1.5 delta    12.7 [ -13.8,   42.1] p1 0.182
+HU60 short 10:00 k0.5      n 211 mean    -0.8 [ -34.5,   37.3] p1 0.528 se  18.3 uncond  -13.1 delta    12.3 [ -14.4,   42.1] p1 0.192
+
+-- R2 symmetric: LD (gap down + volume) LONG --
+LD long X10 k0             n 139 mean    43.1 [   8.0,   82.8] p1 0.006 se  19.2 uncond    1.5 delta    41.6 [  12.5,   74.5] p1 0.002
+LD long X10 k0.5           n 139 mean    30.3 [  -5.5,   70.3] p1 0.054 se  19.4 uncond   -9.9 delta    40.2 [  10.9,   73.3] p1 0.003
+LD long X16 k0             n 139 mean    40.0 [ -28.7,  113.8] p1 0.128 se  36.2 uncond    1.5 delta    38.5 [ -22.9,  101.6] p1 0.109
+LD long X16 k0.5           n 139 mean    27.8 [ -40.5,  101.9] p1 0.216 se  36.3 uncond   -9.2 delta    37.0 [ -24.1,  100.4] p1 0.118
+
+-- R3 GU0 (gap up, no volume) SHORT --
+GU0 short X10 k0           n 267 mean     9.1 [ -14.6,   34.9] p1 0.237 se  12.7 uncond   -1.0 delta    10.1 [  -8.4,   29.2] p1 0.140
+GU0 short X10 k0.5         n 267 mean    -0.5 [ -24.2,   25.7] p1 0.525 se  12.8 uncond  -11.0 delta    10.5 [  -8.1,   29.7] p1 0.131
+GU0 short X16 k0           n 267 mean     9.7 [ -37.9,   59.3] p1 0.356 se  24.7 uncond   -2.2 delta    12.0 [ -34.1,   63.7] p1 0.328
+GU0 short X16 k0.5         n 267 mean     0.8 [ -47.4,   51.0] p1 0.503 se  25.0 uncond  -11.6 delta    12.4 [ -33.7,   64.3] p1 0.321
+
+-- R4 dose: m = 2.0 (C1) --
+HU m2 short 10:00 k0       n 126 mean    17.5 [ -19.0,   61.0] p1 0.184 se  20.2 uncond   -2.0 delta    19.5 [ -11.2,   54.5] p1 0.106
+HU m2 short 10:00 k0.5     n 126 mean     5.1 [ -31.5,   49.3] p1 0.407 se  20.3 uncond  -13.9 delta    19.0 [ -11.8,   54.3] p1 0.113
+
+-- R5 groups (C1) --
+index short 10:00 k0       n  65 mean     4.8 [ -33.7,   48.0] p1 0.395 se  20.7 uncond   -0.5 delta     5.3 [ -28.8,   44.4] p1 0.371
+index short 10:00 k0.5     n  65 mean     0.0 [ -39.4,   43.5] p1 0.489 se  20.9 uncond   -5.3 delta     5.3 [ -29.1,   44.6] p1 0.372
+single short 10:00 k0      n 163 mean     1.8 [ -38.0,   51.3] p1 0.491 se  22.7 uncond   -2.1 delta     3.9 [ -29.3,   42.5] p1 0.424
+single short 10:00 k0.5    n 163 mean   -11.6 [ -51.4,   38.5] p1 0.714 se  22.8 uncond  -15.3 delta     3.7 [ -29.5,   42.8] p1 0.430
+
+-- R6 excluding SSR-flagged member-days (C1) --
+SSR member-days among HU: 45 of 350
+noSSR short 10:00 k0       n 163 mean     6.0 [ -26.3,   43.9] p1 0.374 se  17.8 uncond    4.6 delta     1.4 [ -24.2,   31.1] p1 0.461
+noSSR short 10:00 k0.5     n 163 mean    -5.6 [ -37.5,   32.9] p1 0.639 se  17.9 uncond   -6.4 delta     0.8 [ -24.7,   30.9] p1 0.476

@@ -1,0 +1,50 @@
+/Users/dafrix/Developer/ibkr/work/datrix-qt/research/quant_loop/src/proposer/P-0042_build.py:112: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  print('weekday of non-eligible warm days:', m[m['warm'] & ~m['next_is_td']].drop_duplicates('D')['D'].dt.dayofweek.value_counts().sort_index().to_dict())
+trading days 582 2023-07-03 2025-11-03
+
+-- news-night flags per underlying (POST volume >= 5x prior-60d median) --
+COIN  days  582 known  522 flagged   8 ratio p50 1.05 p90 2.20 p99 5.42
+       2023-11-02(5x) 2023-12-15(6x) 2024-01-10(6x) 2024-02-15(8x) 2024-03-15(5x) 2024-06-28(6x) 2025-02-13(5x) 2025-05-16(41x)
+IBIT  days  450 known  390 flagged   5 ratio p50 1.06 p90 2.37 p99 5.11
+       2024-06-04(9x) 2024-10-30(5x) 2024-11-11(6x) 2025-07-10(6x) 2025-10-10(10x)
+NVDA  days  582 known  522 flagged   2 ratio p50 1.00 p90 1.67 p99 4.75
+       2024-02-29(5x) 2024-06-21(6x)
+QQQ   days  582 known  522 flagged   1 ratio p50 1.02 p90 1.87 p99 3.69
+       2025-04-02(6x)
+SOXX  days  582 known  522 flagged  18 ratio p50 1.02 p90 2.88 p99 8.05
+       2023-09-28(9x) 2023-12-22(13x) 2024-01-09(7x) 2024-01-11(16x) 2024-01-12(16x) 2024-01-23(6x) 2024-03-25(6x) 2024-03-28(6x) 2024-06-12(5x) 2024-07-15(8x) 2024-07-17(7x) 2024-07-30(8x) 2024-07-31(12x) 2024-08-02(7x) 2024-08-06(5x) 2025-04-09(7x) 2025-04-10(6x) 2025-04-24(6x)
+TSLA  days  582 known  522 flagged   7 ratio p50 1.03 p90 1.95 p99 5.36
+       2023-10-18(6x) 2023-12-15(8x) 2024-01-24(5x) 2024-04-23(8x) 2024-07-23(5x) 2024-10-23(7x) 2024-12-20(6x)
+
+per member: days / has signal / warm / eligible (warm & next day trading) / trig_all elig / news among trig / trig (non-news) / up / down / rate / news nights elig / undetermined
+BITX   581  570  510  397   51   2   49   34   15 0.128   4  101 thr med 2.87% |r| at trig med 3.73% sig half-spread med 8.6bp
+CONL   581  568  508  395   57   3   54   35   19 0.144   4    0 thr med 3.17% |r| at trig med 4.74% sig half-spread med 20.8bp
+NVDL   581  573  513  398   60   0   60   35   25 0.151   1    0 thr med 2.54% |r| at trig med 3.36% sig half-spread med 6.3bp
+SOXL   581  573  513  398   63   7   56   31   25 0.158  14    0 thr med 2.21% |r| at trig med 2.83% sig half-spread med 2.8bp
+TQQQ   581  573  513  398   61   3   58   33   25 0.153   7    0 thr med 1.19% |r| at trig med 1.77% sig half-spread med 1.2bp
+TSLL   581  573  513  398   60   5   55   26   29 0.151   5    0 thr med 1.89% |r| at trig med 2.63% sig half-spread med 5.3bp
+
+eligible signal days (>=1 member warm): 398  with >=1 non-news trigger: 168  rate 0.422  members triggered per triggered day: {1: 84, 2: 37, 3: 26, 4: 11, 5: 8, 6: 2}
+triggered days with mixed directions: 11
+weekday of non-eligible warm days: {0: 2, 1: 3, 2: 4, 3: 2, 4: 104}
+news-night triggers (member, date, r_AH %):
+    BITX 2024-11-11 4.13
+    BITX 2025-07-10 4.64
+    CONL 2023-11-02 -7.13
+    CONL 2024-01-10 7.72
+    CONL 2024-02-15 28.65
+    SOXL 2024-06-12 3.13
+    SOXL 2024-07-17 3.47
+    SOXL 2024-07-30 7.41
+    SOXL 2024-07-31 3.63
+    SOXL 2024-08-06 -5.51
+    SOXL 2025-04-09 -3.56
+    SOXL 2025-04-10 -3.62
+    TQQQ 2024-04-23 1.65
+    TQQQ 2024-07-23 -1.96
+    TQQQ 2025-04-02 -13.14
+    TSLL 2023-10-18 -5.99
+    TSLL 2024-01-24 -8.81
+    TSLL 2024-04-23 26.08
+    TSLL 2024-07-23 -15.46
+    TSLL 2024-10-23 24.06

@@ -1,0 +1,16 @@
+TQQQ trading days 582 2023-07-03 2025-11-03  full sessions 576  half days dropped: ['2023-07-03', '2023-11-24', '2024-07-03', '2024-11-29', '2024-12-24', '2025-07-03']
+
+per member: days / eligible / missing 09:25 / break>35% / warm&eligible / U / Dn / U90 / Dn90 / rate(U+Dn) / |g| median / thr80 median (pct)
+TQQQ   582  576   0  0  516   68   46   33   27 0.221  1.12  2.28  first warm 2023-09-29
+SOXL   582  576   0  0  516   63   50   39   26 0.219  2.25  4.13  first warm 2023-09-29
+TSLL   582  576   0  0  516   56   62   34   35 0.229  1.93  3.71  first warm 2023-09-29
+NVDL   582  576   0  0  516   75   52   42   28 0.246  1.95  3.94  first warm 2023-09-29
+BITX   582  576   0  1  516   69   40   40   23 0.211  2.66  5.27  first warm 2023-09-29
+   breaks: [('2024-08-05', -0.409)]
+CONL   582  576   1  1  516   71   41   41   27 0.217  3.03  5.78  first warm 2023-09-29
+   breaks: [('2024-08-05', -0.402)]
+U     warm eligible days 516  days with >=1 trigger 187  rate 0.362  members/day {1: 85, 2: 40, 3: 31, 4: 14, 5: 14, 6: 3}  by year {2023: 22, 2024: 98, 2025: 67}  before/after 2024-09-01 90/97
+Dn    warm eligible days 516  days with >=1 trigger 141  rate 0.273  members/day {1: 74, 2: 30, 3: 12, 4: 13, 5: 3, 6: 9}  by year {2023: 20, 2024: 71, 2025: 50}  before/after 2024-09-01 71/70
+U90   warm eligible days 516  days with >=1 trigger 124  rate 0.240  members/day {1: 69, 2: 26, 3: 15, 4: 8, 5: 5, 6: 1}  by year {2023: 14, 2024: 65, 2025: 45}  before/after 2024-09-01 61/63
+Dn90  warm eligible days 516  days with >=1 trigger 88  rate 0.171  members/day {1: 52, 2: 15, 3: 11, 4: 3, 5: 3, 6: 4}  by year {2023: 14, 2024: 43, 2025: 31}  before/after 2024-09-01 46/42
+days with both a U and a Dn member: 27

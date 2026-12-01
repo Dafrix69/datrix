@@ -1,0 +1,177 @@
+dry 2026-11-16T14:47:15.828019 root /Users/dafrix/Data/tws_etf period 2023-07-03 2026-11-06 
+load TQQQ: TRADES bars 161340 dup ts 5904 conflicting 0 | BID_ASK bars 161340 dup ts 5904 conflicting 0
+load SOXL: TRADES bars 161340 dup ts 5904 conflicting 0 | BID_ASK bars 161340 dup ts 5904 conflicting 0
+load SOXS: TRADES bars 161208 dup ts 5904 conflicting 0 | BID_ASK bars 161208 dup ts 5904 conflicting 0
+  same-bar TQQQ 11:55 TRADES close / BID_ASK mid: min 0.9896 max 1.0075 n 842 (>2% off: 0)
+  same-bar TQQQ 15:55 TRADES close / BID_ASK mid: min 0.9862 max 1.0079 n 842 (>2% off: 0)
+  same-bar SOXL 11:55 TRADES close / BID_ASK mid: min 0.9843 max 1.0133 n 842 (>2% off: 0)
+  same-bar SOXL 15:55 TRADES close / BID_ASK mid: min 0.9825 max 1.0203 n 842 (>2% off: 1)
+  same-bar SOXS 11:55 TRADES close / BID_ASK mid: min 0.9861 max 1.0166 n 842 (>2% off: 0)
+  same-bar SOXS 15:55 TRADES close / BID_ASK mid: min 0.9808 max 1.0132 n 842 (>2% off: 0)
+
+==================== P-0063 [main] commission main = 1bp ====================
+tradeable cycles 748 (2023-09-29 .. 2026-11-06), ISO weeks 163
+  TQQQ: full days in period 834 | excluded (FOMC list) 27 | no signal/warm-up 61 | tradeable 748 | triggered 169 (22.6%; up 92 dn 77) | q median 371 bp | unfillable trig legs 0 / all tradeable 0 | SSR-flagged short legs 8 | half-spread 12:00 0.80 14:00 0.80 bp
+  SOXL: full days in period 834 | excluded (FOMC list) 27 | no signal/warm-up 61 | tradeable 748 | triggered 163 (21.8%; up 89 dn 74) | q median 682 bp | unfillable trig legs 0 / all tradeable 0 | SSR-flagged short legs 42 | half-spread 12:00 1.96 14:00 1.92 bp
+  SOXS legs needed 74, unfillable 0
+A k 0.0: +47.85 [+24.63, +71.91] Bonf97.5 [+21.37, +76.30] p1 <1e-4 n 221
+A k 0.5: +44.48 [+21.21, +68.65] Bonf97.5 [+18.00, +72.96] p1 <1e-4 n 221
+A k 1.0: +43.11 [+19.82, +67.36] Bonf97.5 [+16.60, +71.69] p1 <1e-4 n 221
+  triggered days 221 of 748 (29.5%); up-only 124 down-only 97 mixed 0 | U (every day long, k0) +1.83
+C3 D_A (k0) +47.62 [+23.32, +72.63] p1 <1e-4
+   report: literal mean(S|trig) - mean(U) (k0) +46.02 [+11.36, +79.39] p1 0.0053 | random-direction baseline (k0) mean +0.00, S - random +47.85 [+24.63, +71.91] p1 <1e-4
+C4 trig - non-trig (k0.5) +44.22 [+16.00, +72.80] p1 0.0017 | non-trig k0.5 +0.25 [-14.21, +15.78] p1 0.4933 n 637
+   report k0: trig - non-trig +44.24 [+16.03, +72.85] p1 0.0017 | non-trig k0 +3.61
+reading (b): every day follow morning direction (no threshold) k0.5 +7.89 [-4.38, +20.55] Bonf97.5 [-6.10, +22.46] p1 0.1058 n 748 | k0 +11.26
+C5 years k0.5: {2023: (53.17, 17), 2024: (60.99, 67), 2025: (25.76, 71), 2026: (45.6, 66)} -> positive 4 of 4
+C6 ex 2024-07-15..2024-09-30 k0.5 +35.21
+C7 drop best 5 trigger cycles k0.5 +35.40
+C8 TQQQ k0.5 +27.64 [+5.48, +49.50] p1 0.0068 n 169 | k0 +30.47 k1 +26.82 | years {2023: (30.53, 11), 2024: (32.55, 51), 2025: (11.88, 56), 2026: (39.42, 51)}
+C8 SOXL k0.5 +65.73 [+30.96, +103.27] p1 <1e-4 n 163 | k0 +69.73 k1 +63.72 | years {2023: (119.2, 13), 2024: (99.83, 48), 2025: (32.55, 55), 2026: (54.93, 47)}
+C9a X_long (k0) +20.70 [-16.99, +53.27] p1 0.1214 (n 124) | X_short (k0) +82.04 [+42.86, +118.85] p1 <1e-4 (n 97)
+   strategy k0.5: long leg +19.23 [-10.00, +47.22] p1 0.0952 n 124 | short leg +76.75 [+33.54, +118.51] p1 0.0003 n 97
+C9b Rule 201: short legs 151, flagged 50 on 43 days, flagged mean k0.5 +123.28, unflagged short +52.98 | flagged shorts flat k0.5 +36.34 [+14.47, +58.29] p1 0.0007 n 205
+conc A k0.5: median +42.21 win 61.5% sd 179.2 | drop best 1 +42.45 | drop best 5 +35.40 | drop best 10 +26.98 | maxDD -1208 total 9829
+
+--- P-0063 A criteria ---
+  [PASS] 1 k0.5 >= +10 and Bonf97.5 excl 0 : +44.48 Bonf [+18.00, +72.96]
+  [PASS] 2 k1 > 0 : +43.11
+  [PASS] 3 D_A > 0, 95% excl 0 : +47.62 [+23.32, +72.63]
+  [PASS] 4 trig - nontrig > 0, 95% excl 0 : +44.22 [+16.00, +72.80]
+  [PASS] 5 >= 5 of 6 years positive : 4 of 4
+  [PASS] 6 ex-COVID > 0 : +35.21
+  [PASS] 7 drop best 1% (>=5) > 0 : +35.40 (dropped 5)
+  [PASS] 8 TQQQ and SOXL each > 0 : TQQQ +27.64 / SOXL +65.73
+  [PASS] 9 X_long>0, X_short>0, T8>0 : X_long +20.70 X_short +82.04 T8 +36.34
+
+--- P-0063 B (long-only expression) ---
+B k 0.0: +47.50 [+23.92, +73.10] Bonf97.5 [+21.32, +76.95] p1 <1e-4 n 198 | unfillable legs 0
+B k 0.5: +42.28 [+18.79, +68.04] Bonf97.5 [+16.24, +71.88] p1 <1e-4 n 198 | unfillable legs 0
+B k 1.0: +39.07 [+15.66, +65.02] Bonf97.5 [+13.02, +68.98] p1 0.0005 n 198 | unfillable legs 0
+B3 D_B (k0.5) +48.42 [+23.49, +75.66] p1 <1e-4 | weights {'TQQQ': 0.321, 'SOXL': 0.306, 'SOXS': 0.374} | U^j k0.5 {'TQQQ': np.float64(0.4), 'SOXL': np.float64(-3.48), 'SOXS': np.float64(-13.91)}
+B4 trig - nontrig (k0.5) +40.62 [+9.66, +72.20] p1 0.0065 | nontrig +1.66
+   B every day (no threshold) k0.5 +10.98 [-3.23, +25.86] Bonf97.5 [-5.13, +28.04] p1 0.0683 n 748
+B5 years {2023: (56.91, 15), 2024: (66.73, 61), 2025: (21.96, 64), 2026: (35.22, 58)} -> positive 4 of 4
+B6 ex-COVID +31.47 | B7 drop best 5 +32.32
+B8 by signal member k0.5: {'TQQQ': 15.21, 'SOXL': 51.9}
+B9 leg TQQQ: +15.21 [-8.46, +37.88] p1 0.1008 n 92 | excess vs buy-every-day +14.81 [-16.46, +40.99] p1 0.1526
+B9 leg SOXL: +27.77 [-13.96, +67.65] p1 0.0922 n 89 | excess vs buy-every-day +31.25 [-19.59, +76.80] p1 0.1028
+B9 leg SOXS: +80.92 [+33.04, +127.59] p1 0.0010 n 74 | excess vs buy-every-day +94.83 [+50.98, +136.14] p1 <1e-4
+conc B k0.5: median +41.71 win 61.6% sd 178.7 | drop best 1 +40.25 | drop best 5 +32.32 | drop best 10 +22.88 | maxDD -1034 total 8372
+  [PASS] B1 k0.5 >= +10 and Bonf97.5 excl 0 : +42.28 Bonf [+16.24, +71.88]
+  [PASS] B2 k1 > 0 : +39.07
+  [PASS] B3 D_B > 0, 95% excl 0 : +48.42 [+23.49, +75.66]
+  [PASS] B4 trig - nontrig > 0, 95% excl 0 : +40.62 [+9.66, +72.20]
+  [PASS] B5 >= 5 of 6 years positive : 4 of 4
+  [PASS] B6 ex-COVID > 0 : +31.47
+  [PASS] B7 drop best 1% > 0 : +32.32
+  [PASS] B8 TQQQ- and SOXL-signal legs each > 0 : {'TQQQ': 15.21, 'SOXL': 51.9}
+  [PASS] B9 TQQQ / SOXL / SOXS legs excess > 0 : {'TQQQ': 14.81, 'SOXL': 31.25, 'SOXS': 94.83}
+
+--- P-0063 reports ---
+other commission (proto) A k 0.5 +43.47 [+20.16, +67.70] Bonf97.5 [+16.78, +72.04] p1 <1e-4 n 221 | B +41.69
+other commission (proto) A k 1.0 +42.10 [+18.74, +66.35] Bonf97.5 [+15.33, +70.68] p1 <1e-4 n 221 | B +38.48
+exit 15:55 A k0.5 +43.27 [+11.23, +75.24] p1 0.0045 n 221
+best 10:
+               bp                                        legs
+day                                                          
+2025-04-16  491.0   TQQQ S m-5.8% r+437 SOXL S m-10.8% r+544*
+2025-10-22  430.0                         SOXL S m-7.2% r+430
+2024-01-19  429.0                         SOXL L m+6.1% r+429
+2024-08-01  422.0   TQQQ S m-5.2% r+286 SOXL S m-15.9% r+557*
+2026-10-30  410.0   TQQQ S m-9.0% r+268 SOXL S m-24.4% r+553*
+2025-07-31  401.0                         SOXL S m-6.0% r+401
+2024-03-01  400.0                        SOXL L m+10.1% r+400
+2025-01-27  396.0  TQQQ S m-9.5% r+108* SOXL S m-21.8% r+684*
+2026-03-31  385.0                         TQQQ L m+4.0% r+385
+2024-03-08  373.0                         SOXL S m-7.0% r+373
+worst 5:
+               bp                                         legs
+day                                                           
+2025-04-08 -725.0      TQQQ L m+8.3% r-596 SOXL L m+9.9% r-855
+2025-04-10 -434.0  TQQQ S m-15.5% r-511* SOXL S m-27.6% r-357*
+2025-11-07 -385.0    TQQQ S m-6.0% r-249 SOXL S m-13.4% r-521*
+2025-02-26 -375.0                          SOXL L m+6.3% r-375
+2025-01-10 -362.0      TQQQ S m-6.3% r-358 SOXL S m-8.9% r-367
+
+==================== P-0064 [main] commission main = 1bp ====================
+eligible cycles 794 (2023-08-30 .. 2026-11-06), ISO weeks 167 | |r|>40% excluded: SOXL 2025-04-09 +0.558 | half days in period 8
+  TQQQ: eligible 794, triggered 80 (10.1%), thr median 421 bp, unfillable trig 1 / all eligible 3 (missing 16:05 0, 19:55 3) | half-spread 16:05 1.06 19:55 1.26 bp
+  SOXL: eligible 793, triggered 87 (11.0%), thr median 771 bp, unfillable trig 0 / all eligible 3 (missing 16:05 0, 19:55 3) | half-spread 16:05 2.95 19:55 2.94 bp
+CL k 0.0: +38.44 [+20.59, +57.86] Bonf97.5 [+18.37, +60.36] p1 <1e-4 n 114
+CL k 0.5: +34.30 [+16.56, +53.59] Bonf97.5 [+14.33, +56.14] p1 <1e-4 n 114
+CL k 1.0: +32.16 [+14.52, +51.30] Bonf97.5 [+12.29, +53.92] p1 0.0001 n 114
+C3 Delta1 (k0.5, cond - every-day long) +33.54 [+14.39, +55.16] p1 <1e-4 | uncond k0.5 +0.75, k0 +4.85
+C4 trig - nontrig (k0.5) +35.85 [+15.62, +58.35] p1 <1e-4 | nontrig k0.5 -1.55 | k0 diff +35.91
+C5 years k0.5: {2023: (-3.31, 11), 2024: (26.83, 33), 2025: (38.61, 39), 2026: (50.17, 31)} -> positive 3 of 4
+C6 ex-COVID k0.5 +36.00
+C7 drop best 5 k0.5 +15.76
+C8 TQQQ k0.5 +22.34 [+4.66, +44.84] p1 0.0045 n 79 | k0 +25.50 k1 +21.18 | years {2023: (-5.68, 6), 2024: (22.34, 27), 2025: (47.11, 24), 2026: (2.96, 22)}
+C8 SOXL k0.5 +43.35 [+21.43, +65.59] p1 0.0002 n 87 | k0 +48.31 k1 +40.39 | years {2023: (1.35, 9), 2024: (35.81, 24), 2025: (33.21, 29), 2026: (77.49, 25)}
+conc CL k0.5: median +16.25 win 61.4% sd 124.0 | drop best 1 +28.31 | drop best 5 +15.76 | drop best 10 +7.60 | maxDD -276 total 3910
+
+--- P-0064 criteria ---
+  [PASS] 1 k0.5 >= +10 and Bonf97.5 excl 0 : +34.30 Bonf [+14.33, +56.14]
+  [PASS] 2 k1 > 0 : +32.16
+  [PASS] 3 Delta1 > 0, 95% excl 0 : +33.54 [+14.39, +55.16]
+  [PASS] 4 trig - nontrig > 0, 95% excl 0 : +35.85 [+15.62, +58.35]
+  [PASS] 5 >= 5 of 6 years positive : 3 of 4
+  [PASS] 6 ex-COVID > 0 : +36.00
+  [PASS] 7 drop best 1% (>=5) > 0 : +15.76 (dropped 5)
+  [PASS] 8 TQQQ and SOXL each > 0 : TQQQ +22.34 / SOXL +43.35
+
+--- P-0064 reports ---
+other commission (proto) CL k 0.5 +33.31 [+15.52, +52.48] Bonf97.5 [+13.28, +54.97] p1 0.0001 n 114
+other commission (proto) CL k 1.0 +31.17 [+13.48, +50.19] Bonf97.5 [+11.25, +52.70] p1 0.0002 n 114
+best 10: 2026-05-05 +710, 2025-04-22 +652, 2026-07-30 +371, 2024-06-12 +252, 2026-03-31 +207, 2026-10-26 +204, 2025-04-24 +204, 2026-01-21 +197, 2026-06-11 +167, 2024-02-01 +156
+worst 5: 2026-08-04 -235, 2025-06-16 -189, 2026-05-20 -180, 2024-07-22 -132, 2026-03-09 -132
+
+==================== sensitivity: FOMC_ALL_STATEMENT_DAYS (+ EMERGENCY_NEXT) ====================
+
+==================== P-0063 [FOMC_ALL] commission main = 1bp ====================
+tradeable cycles 747 (2023-09-29 .. 2026-11-06), ISO weeks 163
+  TQQQ: full days in period 834 | excluded (FOMC list) 28 | no signal/warm-up 61 | tradeable 747 | triggered 168 (22.5%; up 92 dn 76) | q median 371 bp | unfillable trig legs 0 / all tradeable 0 | SSR-flagged short legs 7 | half-spread 12:00 0.80 14:00 0.80 bp
+  SOXL: full days in period 834 | excluded (FOMC list) 28 | no signal/warm-up 61 | tradeable 747 | triggered 163 (21.8%; up 89 dn 74) | q median 682 bp | unfillable trig legs 0 / all tradeable 0 | SSR-flagged short legs 42 | half-spread 12:00 1.96 14:00 1.92 bp
+  SOXS legs needed 74, unfillable 0
+A k 0.0: +47.49 [+24.50, +71.46] Bonf97.5 [+21.26, +75.82] p1 <1e-4 n 220
+A k 0.5: +44.12 [+21.10, +68.09] Bonf97.5 [+17.90, +72.50] p1 <1e-4 n 220
+A k 1.0: +42.75 [+19.74, +66.82] Bonf97.5 [+16.39, +71.15] p1 <1e-4 n 220
+  triggered days 220 of 747 (29.5%); up-only 124 down-only 96 mixed 0 | U (every day long, k0) +2.06
+C3 D_A (k0) +47.23 [+23.26, +72.07] p1 <1e-4
+   report: literal mean(S|trig) - mean(U) (k0) +45.43 [+11.17, +78.60] p1 0.0054 | random-direction baseline (k0) mean +0.00, S - random +47.49 [+24.50, +71.46] p1 <1e-4
+C4 trig - non-trig (k0.5) +44.18 [+15.96, +72.88] p1 0.0017 | non-trig k0.5 -0.06 [-14.65, +15.58] p1 0.5101 n 636
+   report k0: trig - non-trig +44.19 [+15.98, +72.99] p1 0.0017 | non-trig k0 +3.29
+reading (b): every day follow morning direction (no threshold) k0.5 +7.68 [-4.53, +20.41] Bonf97.5 [-6.22, +22.24] p1 0.1118 n 747 | k0 +11.05
+C5 years k0.5: {2023: (53.17, 17), 2024: (60.04, 66), 2025: (25.76, 71), 2026: (45.6, 66)} -> positive 4 of 4
+C6 ex 2024-07-15..2024-09-30 k0.5 +35.21
+C7 drop best 5 trigger cycles k0.5 +34.99
+C8 TQQQ k0.5 +27.07 [+5.34, +48.78] p1 0.0070 n 168 | k0 +29.90 k1 +26.25 | years {2023: (30.53, 11), 2024: (30.73, 50), 2025: (11.88, 56), 2026: (39.42, 51)}
+C8 SOXL k0.5 +65.73 [+30.96, +103.27] p1 <1e-4 n 163 | k0 +69.73 k1 +63.72 | years {2023: (119.2, 13), 2024: (99.83, 48), 2025: (32.55, 55), 2026: (54.93, 47)}
+C9a X_long (k0) +20.47 [-17.04, +52.92] p1 0.1232 (n 124) | X_short (k0) +81.78 [+42.41, +118.97] p1 <1e-4 (n 96)
+   strategy k0.5: long leg +19.23 [-10.00, +47.22] p1 0.0952 n 124 | short leg +76.26 [+33.02, +118.45] p1 0.0003 n 96
+C9b Rule 201: short legs 150, flagged 49 on 42 days, flagged mean k0.5 +123.28, unflagged short +52.98 | flagged shorts flat k0.5 +36.34 [+14.47, +58.29] p1 0.0007 n 205
+conc A k0.5: median +42.20 win 61.4% sd 179.5 | drop best 1 +42.08 | drop best 5 +34.99 | drop best 10 +26.52 | maxDD -1208 total 9706
+
+==================== P-0064 [FOMC_ALL excluded] commission main = 1bp ====================
+eligible cycles 767 (2023-08-30 .. 2026-11-06), ISO weeks 167 | |r|>40% excluded: SOXL 2025-04-09 +0.558 | half days in period 8
+  TQQQ: eligible 767, triggered 76 (9.9%), thr median 421 bp, unfillable trig 1 / all eligible 3 (missing 16:05 0, 19:55 3) | half-spread 16:05 1.04 19:55 1.26 bp
+  SOXL: eligible 766, triggered 84 (11.0%), thr median 771 bp, unfillable trig 0 / all eligible 3 (missing 16:05 0, 19:55 3) | half-spread 16:05 2.95 19:55 2.97 bp
+CL k 0.0: +35.44 [+16.85, +55.24] Bonf97.5 [+14.55, +58.38] p1 0.0001 n 110
+CL k 0.5: +31.29 [+12.88, +50.98] Bonf97.5 [+10.53, +54.00] p1 0.0003 n 110
+CL k 1.0: +29.13 [+10.90, +48.67] Bonf97.5 [+8.45, +51.69] p1 0.0008 n 110
+C3 Delta1 (k0.5, cond - every-day long) +34.27 [+14.78, +56.11] p1 0.0001 | uncond k0.5 -2.98, k0 +1.10
+C4 trig - nontrig (k0.5) +36.29 [+15.66, +59.18] p1 0.0001 | nontrig k0.5 -5.00 | k0 diff +36.38
+C5 years k0.5: {2023: (-15.4, 10), 2024: (17.83, 30), 2025: (38.61, 39), 2026: (50.17, 31)} -> positive 3 of 4
+C6 ex-COVID k0.5 +33.67
+C7 drop best 5 k0.5 +12.35
+C8 TQQQ k0.5 +18.67 [+0.89, +42.00] p1 0.0186 n 75 | k0 +21.82 k1 +17.51 | years {2023: (-25.97, 5), 2024: (13.92, 24), 2025: (47.11, 24), 2026: (2.96, 22)}
+C8 SOXL k0.5 +37.87 [+14.10, +60.83] p1 0.0015 n 84 | k0 +42.84 k1 +34.90 | years {2023: (-15.93, 8), 2024: (18.56, 22), 2025: (33.21, 29), 2026: (77.49, 25)}
+conc CL k0.5: median +15.52 win 60.9% sd 123.8 | drop best 1 +25.06 | drop best 5 +12.35 | drop best 10 +4.27 | maxDD -301 total 3442
+
+==================== summary ====================
+P-0063 A: k0.5 +44.48, bootstrap p1 <1e-4, normal-approx p1 1.15e-04, BF bound 399.42, posterior bound 99.4% (prior 30%) [p floored at 1e-4]
+   all criteria pass: True
+P-0064 CL: k0.5 +34.30, bootstrap p1 <1e-4, normal-approx p1 1.30e-04, BF bound 399.42, posterior bound 98.6% (prior 15%) [p floored at 1e-4]
+   all criteria pass: True
+P-0063 B (long-only) all pass: True
+Holm m=2: P-0063 0.0002, P-0064 0.0001

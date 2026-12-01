@@ -1,0 +1,20 @@
+days where RTH volume after 13:00 < 10% of before:
+               ratio  bars
+ts                        
+2023-07-03  0.018328    78
+2023-11-24  0.015052    78
+2024-07-03  0.028875    78
+2024-11-29  0.025132    78
+2024-12-24  0.030038    78
+2025-07-03  0.022760    78
+2025-11-28  0.042018    78
+2025-12-24  0.038006    78
+2025-11-26 bars 78 pm/am 0.514
+2025-11-28 bars 78 pm/am 0.042
+2025-12-24 bars 78 pm/am 0.038
+2025-12-26 bars 78 pm/am 0.431
+2026-07-02 bars 78 pm/am 0.524
+2026-07-03 bars 0 pm/am nan
+2026-07-06 bars 78 pm/am 0.459
+2026-11-03 bars 78 pm/am 0.59
+weekdays without RTH bars: [datetime.date(2023, 8, 1), datetime.date(2023, 9, 4), datetime.date(2023, 11, 23), datetime.date(2023, 12, 25), datetime.date(2024, 1, 1), datetime.date(2024, 1, 15), datetime.date(2024, 2, 19), datetime.date(2024, 3, 29), datetime.date(2024, 5, 1), datetime.date(2024, 5, 27), datetime.date(2024, 6, 19), datetime.date(2024, 7, 1), datetime.date(2024, 7, 4), datetime.date(2024, 9, 2), datetime.date(2024, 10, 1), datetime.date(2024, 11, 28), datetime.date(2024, 12, 25), datetime.date(2025, 1, 1), datetime.date(2025, 1, 9), datetime.date(2025, 1, 20), datetime.date(2025, 2, 17), datetime.date(2025, 4, 18), datetime.date(2025, 5, 26), datetime.date(2025, 6, 19), datetime.date(2025, 7, 1), datetime.date(2025, 7, 4), datetime.date(2025, 9, 1), datetime.date(2025, 10, 1), datetime.date(2025, 11, 27), datetime.date(2025, 12, 1), datetime.date(2025, 12, 25), datetime.date(2026, 1, 1), datetime.date(2026, 1, 19), datetime.date(2026, 2, 16), datetime.date(2026, 4, 3), datetime.date(2026, 5, 25), datetime.date(2026, 6, 19), datetime.date(2026, 7, 1), datetime.date(2026, 7, 3), datetime.date(2026, 9, 7)]

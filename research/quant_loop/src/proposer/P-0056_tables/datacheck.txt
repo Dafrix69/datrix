@@ -1,0 +1,138 @@
+==== H04 ('03:45', '04:00', '04:05', '04:30')
+TQQQ: days a 573 b 582 sig_ok 572 bad 0 elig+thr 532 2023-09-14..2025-11-03 | |J| bp q50 12.6 q80 26.3 q90 36.5 q99 72.9 | thr80 med 25.1 | trig 94 (0.177) up 59 dn 35 | floor binds on 0.092 of days, kills 8 | unfillable among trig 0
+    trig: half bp mean/med  a 6.48/2.79  b 1.64/1.42  e 1.25/1.10  x 1.18/1.10
+    rest: half bp mean/med  a 7.67/2.51  b 1.31/1.23  e 1.07/1.01  x 1.05/0.99
+SOXL: days a 573 b 582 sig_ok 556 bad 0 elig+thr 516 2023-09-14..2025-11-03 | |J| bp q50 35.4 q80 69.3 q90 106.3 q99 197.4 | thr80 med 72.0 | trig 95 (0.184) up 50 dn 45 | floor binds on 0.089 of days, kills 15 | unfillable among trig 0
+    trig: half bp mean/med  a 25.21/9.22  b 4.38/4.42  e 2.65/2.43  x 2.63/2.29
+    rest: half bp mean/med  a 21.87/7.60  b 4.22/3.92  e 2.62/2.47  x 2.51/2.39
+TSLL: days a 573 b 582 sig_ok 572 bad 0 elig+thr 532 2023-09-13..2025-11-03 | |J| bp q50 30.3 q80 67.7 q90 95.1 q99 222.4 | thr80 med 57.7 | trig 107 (0.201) up 62 dn 45 | floor binds on 0.070 of days, kills 9 | unfillable among trig 0
+    trig: half bp mean/med  a 14.05/7.95  b 6.49/5.28  e 3.97/3.74  x 3.88/3.52
+    rest: half bp mean/med  a 14.73/7.59  b 7.02/5.82  e 4.29/4.02  x 4.17/3.90
+NVDL: days a 571 b 582 sig_ok 526 bad 0 elig+thr 486 2023-10-09..2025-11-03 | |J| bp q50 25.7 q80 60.5 q90 84.6 q99 224.4 | thr80 med 66.9 | trig 71 (0.146) up 34 dn 37 | floor binds on 0.198 of days, kills 24 | unfillable among trig 0
+    trig: half bp mean/med  a 11.29/6.53  b 10.59/9.57  e 7.22/5.67  x 6.01/5.19
+    rest: half bp mean/med  a 17.87/7.78  b 27.83/10.15  e 21.98/6.60  x 18.91/5.75
+BITX: days a 572 b 582 sig_ok 531 bad 0 elig+thr 491 2023-10-27..2025-11-03 | |J| bp q50 23.6 q80 52.7 q90 88.2 q99 229.5 | thr80 med 48.7 | trig 81 (0.165) up 41 dn 40 | floor binds on 0.132 of days, kills 13 | unfillable among trig 0
+    trig: half bp mean/med  a 23.45/10.95  b 12.62/7.54  e 10.09/6.40  x 10.68/7.12
+    rest: half bp mean/med  a 27.36/12.11  b 17.25/8.99  e 12.35/7.02  x 11.52/8.02
+CONL: days a 570 b 582 sig_ok 494 bad 0 elig+thr 454 2023-11-24..2025-11-03 | |J| bp q50 34.8 q80 85.6 q90 121.1 q99 299.1 | thr80 med 92.9 | trig 81 (0.178) up 46 dn 35 | floor binds on 0.167 of days, kills 12 | unfillable among trig 0
+    trig: half bp mean/med  a 22.81/15.43  b 32.65/23.14  e 22.05/14.81  x 19.89/13.87
+    rest: half bp mean/med  a 26.13/18.07  b 39.53/25.20  e 28.11/15.57  x 24.95/15.06
+SOXS: days a 572 b 582 sig_ok 567 bad 0 elig+thr 527 2023-09-14..2025-11-03 | |J| bp q50 31.8 q80 64.2 q90 92.9 q99 175.8 | thr80 med 62.5 | trig 106 (0.201) up 57 dn 49 | floor binds on 0.032 of days, kills 4 | unfillable among trig 0
+    trig: half bp mean/med  a 15.95/11.77  b 10.66/9.01  e 7.57/6.67  x 6.99/6.05
+    rest: half bp mean/med  a 11.93/10.45  b 9.55/8.52  e 7.28/6.09  x 6.84/5.73
+  ['TQQQ', 'SOXL']: eligible cycles 532 trig cycles 146 (0.274) member-days 189
+==== P04a ('02:45', '03:00', '03:05', '03:30')
+TQQQ: days a 573 b 573 sig_ok 573 bad 0 elig+thr 533 2023-09-13..2025-11-03 | |J| bp q50 9.6 q80 24.2 q90 32.2 q99 72.7 | thr80 med 22.9 | trig 108 (0.203) up 46 dn 62 | floor binds on 0.002 of days, kills 0 | unfillable among trig 0
+    trig: half bp mean/med  a 1.88/1.62  b 2.17/1.85  e 2.18/1.82  x 10.22/3.03
+    rest: half bp mean/med  a 1.70/1.52  b 1.85/1.67  e 1.86/1.63  x 7.40/2.29
+SOXL: days a 573 b 573 sig_ok 573 bad 0 elig+thr 533 2023-09-13..2025-11-03 | |J| bp q50 12.3 q80 28.4 q90 41.4 q99 102.4 | thr80 med 23.2 | trig 119 (0.223) up 55 dn 64 | floor binds on 0.118 of days, kills 5 | unfillable among trig 4
+    trig: half bp mean/med  a 7.42/6.65  b 8.59/7.90  e 9.22/7.39  x 36.55/9.10
+    rest: half bp mean/med  a 7.57/6.17  b 7.97/6.62  e 8.26/7.27  x 23.10/8.22
+TSLL: days a 573 b 573 sig_ok 571 bad 0 elig+thr 531 2023-09-13..2025-11-03 | |J| bp q50 10.6 q80 23.2 q90 33.0 q99 85.9 | thr80 med 21.6 | trig 101 (0.190) up 44 dn 57 | floor binds on 0.254 of days, kills 12 | unfillable among trig 1
+    trig: half bp mean/med  a 6.70/6.50  b 7.45/6.99  e 7.81/7.53  x 19.22/7.21
+    rest: half bp mean/med  a 8.61/6.57  b 8.98/7.13  e 9.29/7.32  x 12.76/7.33
+NVDL: days a 571 b 571 sig_ok 565 bad 0 elig+thr 525 2023-09-14..2025-11-03 | |J| bp q50 10.6 q80 27.0 q90 44.1 q99 96.0 | thr80 med 25.8 | trig 95 (0.181) up 41 dn 54 | floor binds on 0.204 of days, kills 22 | unfillable among trig 3
+    trig: half bp mean/med  a 7.08/6.05  b 7.37/6.50  e 8.13/7.13  x 56.66/8.32
+    rest: half bp mean/med  a 13.03/6.42  b 14.16/7.60  e 13.96/7.48  x 20.14/7.76
+BITX: days a 572 b 572 sig_ok 545 bad 0 elig+thr 505 2023-09-28..2025-11-03 | |J| bp q50 18.3 q80 41.6 q90 64.6 q99 146.4 | thr80 med 37.9 | trig 70 (0.139) up 36 dn 34 | floor binds on 0.309 of days, kills 43 | unfillable among trig 0
+    trig: half bp mean/med  a 14.50/9.79  b 15.37/9.54  e 14.84/8.96  x 21.57/9.91
+    rest: half bp mean/med  a 33.08/11.40  b 31.10/10.63  e 31.90/10.87  x 33.25/11.18
+CONL: days a 570 b 570 sig_ok 546 bad 0 elig+thr 506 2023-10-11..2025-11-03 | |J| bp q50 17.5 q80 40.9 q90 64.2 q99 157.7 | thr80 med 36.0 | trig 71 (0.140) up 32 dn 39 | floor binds on 0.559 of days, kills 38 | unfillable among trig 0
+    trig: half bp mean/med  a 20.19/16.11  b 23.05/21.06  e 25.32/23.69  x 24.11/16.16
+    rest: half bp mean/med  a 28.49/21.29  b 31.11/23.53  e 32.25/25.95  x 37.04/20.18
+SOXS: days a 572 b 572 sig_ok 572 bad 0 elig+thr 532 2023-09-13..2025-11-03 | |J| bp q50 11.8 q80 29.1 q90 42.6 q99 94.3 | thr80 med 26.9 | trig 113 (0.212) up 59 dn 54 | floor binds on 0.276 of days, kills 11 | unfillable among trig 1
+    trig: half bp mean/med  a 10.44/8.60  b 11.75/10.27  e 11.41/10.38  x 16.19/9.93
+    rest: half bp mean/med  a 10.21/9.75  b 10.93/10.09  e 10.78/10.10  x 12.70/10.47
+  ['TQQQ', 'SOXL']: eligible cycles 533 trig cycles 150 (0.281) member-days 227
+==== P04b ('04:45', '05:00', '05:05', '05:30')
+TQQQ: days a 582 b 582 sig_ok 582 bad 0 elig+thr 542 2023-08-30..2025-11-03 | |J| bp q50 10.5 q80 21.8 q90 32.9 q99 78.5 | thr80 med 20.9 | trig 112 (0.207) up 51 dn 61 | floor binds on 0.000 of days, kills 0 | unfillable among trig 0
+    trig: half bp mean/med  a 1.14/0.99  b 1.15/1.01  e 1.14/1.01  x 1.14/0.97
+    rest: half bp mean/med  a 1.03/0.99  b 1.02/0.97  e 1.02/0.98  x 1.01/0.97
+SOXL: days a 582 b 582 sig_ok 582 bad 0 elig+thr 542 2023-08-30..2025-11-03 | |J| bp q50 17.9 q80 39.8 q90 60.6 q99 119.6 | thr80 med 38.3 | trig 115 (0.212) up 50 dn 65 | floor binds on 0.000 of days, kills 0 | unfillable among trig 0
+    trig: half bp mean/med  a 2.59/2.19  b 2.57/2.33  e 2.67/2.37  x 2.70/2.41
+    rest: half bp mean/med  a 2.40/2.22  b 2.38/2.16  e 2.37/2.18  x 2.37/2.21
+TSLL: days a 582 b 582 sig_ok 582 bad 0 elig+thr 542 2023-08-30..2025-11-03 | |J| bp q50 19.0 q80 43.1 q90 64.3 q99 165.4 | thr80 med 43.7 | trig 118 (0.218) up 55 dn 63 | floor binds on 0.000 of days, kills 0 | unfillable among trig 0
+    trig: half bp mean/med  a 4.32/4.22  b 4.31/4.10  e 4.29/4.29  x 4.29/4.33
+    rest: half bp mean/med  a 3.97/3.79  b 3.99/3.77  e 3.98/3.76  x 3.98/3.78
+NVDL: days a 582 b 582 sig_ok 565 bad 0 elig+thr 525 2023-09-15..2025-11-03 | |J| bp q50 15.7 q80 40.7 q90 57.5 q99 138.2 | thr80 med 41.5 | trig 95 (0.181) up 40 dn 55 | floor binds on 0.210 of days, kills 24 | unfillable among trig 0
+    trig: half bp mean/med  a 7.98/5.79  b 8.13/6.08  e 8.27/5.85  x 7.88/5.90
+    rest: half bp mean/med  a 21.47/5.72  b 21.07/5.69  e 20.85/5.64  x 21.00/5.44
+BITX: days a 582 b 582 sig_ok 579 bad 0 elig+thr 539 2023-09-05..2025-11-03 | |J| bp q50 18.9 q80 38.5 q90 52.3 q99 134.4 | thr80 med 39.9 | trig 99 (0.184) up 36 dn 63 | floor binds on 0.109 of days, kills 10 | unfillable among trig 0
+    trig: half bp mean/med  a 9.33/8.56  b 10.06/8.53  e 9.45/8.33  x 9.47/8.52
+    rest: half bp mean/med  a 11.71/8.21  b 11.24/8.14  e 11.31/8.10  x 11.45/8.24
+CONL: days a 582 b 582 sig_ok 549 bad 0 elig+thr 509 2023-09-28..2025-11-03 | |J| bp q50 23.1 q80 49.7 q90 76.7 q99 181.8 | thr80 med 48.3 | trig 83 (0.163) up 37 dn 46 | floor binds on 0.283 of days, kills 27 | unfillable among trig 0
+    trig: half bp mean/med  a 16.23/14.56  b 19.50/16.47  e 20.11/16.10  x 19.67/13.73
+    rest: half bp mean/med  a 30.57/16.16  b 31.77/16.42  e 31.36/15.82  x 29.65/15.68
+SOXS: days a 582 b 582 sig_ok 582 bad 0 elig+thr 542 2023-08-30..2025-11-03 | |J| bp q50 18.6 q80 41.3 q90 60.2 q99 115.3 | thr80 med 40.1 | trig 112 (0.207) up 65 dn 47 | floor binds on 0.002 of days, kills 0 | unfillable among trig 0
+    trig: half bp mean/med  a 7.34/6.49  b 7.43/6.31  e 7.22/6.07  x 7.77/6.39
+    rest: half bp mean/med  a 6.46/5.35  b 6.42/5.44  e 6.37/5.39  x 6.53/5.41
+  ['TQQQ', 'SOXL']: eligible cycles 542 trig cycles 155 (0.286) member-days 227
+==== H20 ('19:55', '20:00', '20:05', '20:30')
+TQQQ: days a 574 b 573 sig_ok 439 bad 0 elig+thr 399 2023-09-28..2025-10-30 | |J| bp q50 6.3 q80 12.8 q90 19.6 q99 48.0 | thr80 med 12.1 | trig 87 (0.218) up 50 dn 37 | floor binds on 0.015 of days, kills 1 | unfillable among trig 0
+    trig: half bp mean/med  a 1.40/1.26  b 2.72/2.24  e 1.93/1.72  x 1.79/1.60
+    rest: half bp mean/med  a 1.16/1.13  b 2.22/1.66  e 1.57/1.45  x 1.53/1.41
+SOXL: days a 574 b 573 sig_ok 439 bad 0 elig+thr 399 2023-09-28..2025-10-30 | |J| bp q50 22.9 q80 46.7 q90 69.4 q99 141.7 | thr80 med 43.5 | trig 81 (0.203) up 48 dn 33 | floor binds on 0.058 of days, kills 8 | unfillable among trig 0
+    trig: half bp mean/med  a 3.30/3.19  b 16.66/11.62  e 8.32/6.64  x 8.58/6.11
+    rest: half bp mean/med  a 2.94/2.73  b 16.06/10.91  e 8.58/6.24  x 7.39/5.74
+TSLL: days a 574 b 573 sig_ok 438 bad 0 elig+thr 398 2023-09-28..2025-10-30 | |J| bp q50 11.9 q80 23.8 q90 35.4 q99 129.7 | thr80 med 22.0 | trig 73 (0.183) up 43 dn 30 | floor binds on 0.299 of days, kills 13 | unfillable among trig 0
+    trig: half bp mean/med  a 5.84/5.66  b 15.95/9.89  e 11.79/6.99  x 8.68/6.28
+    rest: half bp mean/med  a 5.86/5.30  b 15.73/11.68  e 10.26/7.20  x 8.21/6.11
+NVDL: days a 574 b 569 sig_ok 433 bad 0 elig+thr 393 2023-10-02..2025-10-30 | |J| bp q50 10.3 q80 25.1 q90 40.5 q99 108.2 | thr80 med 24.8 | trig 48 (0.122) up 24 dn 24 | floor binds on 0.387 of days, kills 31 | unfillable among trig 1
+    trig: half bp mean/med  a 7.58/5.55  b 19.70/10.84  e 19.41/7.79  x 20.44/5.85
+    rest: half bp mean/med  a 13.76/6.41  b 21.48/13.19  e 15.42/8.89  x 20.60/6.11
+BITX: days a 574 b 557 sig_ok 380 bad 0 elig+thr 340 2024-01-09..2025-10-30 | |J| bp q50 13.0 q80 30.4 q90 52.7 q99 206.9 | thr80 med 26.3 | trig 49 (0.144) up 16 dn 33 | floor binds on 0.274 of days, kills 5 | unfillable among trig 0
+    trig: half bp mean/med  a 8.78/8.33  b 14.94/11.18  e 12.06/9.50  x 11.82/8.59
+    rest: half bp mean/med  a 9.73/7.99  b 29.45/15.34  e 24.98/11.89  x 25.75/11.19
+CONL: days a 574 b 568 sig_ok 368 bad 0 elig+thr 328 2024-01-16..2025-10-30 | |J| bp q50 28.1 q80 62.7 q90 93.3 q99 185.8 | thr80 med 65.2 | trig 30 (0.091) up 11 dn 19 | floor binds on 0.363 of days, kills 22 | unfillable among trig 0
+    trig: half bp mean/med  a 16.54/14.07  b 38.13/34.34  e 21.13/17.48  x 20.42/13.31
+    rest: half bp mean/med  a 24.59/18.79  b 53.24/41.17  e 32.73/26.19  x 25.72/19.87
+SOXS: days a 574 b 571 sig_ok 439 bad 0 elig+thr 399 2023-09-28..2025-10-30 | |J| bp q50 25.7 q80 48.5 q90 65.3 q99 117.9 | thr80 med 47.4 | trig 81 (0.203) up 41 dn 40 | floor binds on 0.063 of days, kills 4 | unfillable among trig 0
+    trig: half bp mean/med  a 7.03/6.22  b 17.48/14.12  e 10.70/9.81  x 9.89/9.23
+    rest: half bp mean/med  a 6.90/6.21  b 17.84/14.12  e 10.86/9.26  x 10.31/8.46
+  ['TQQQ', 'SOXL']: eligible cycles 399 trig cycles 140 (0.351) member-days 168
+==== P20a ('18:55', '19:00', '19:05', '19:30')
+TQQQ: days a 576 b 574 sig_ok 574 bad 0 elig+thr 534 2023-08-31..2025-11-03 | |J| bp q50 3.3 q80 7.3 q90 11.3 q99 34.0 | thr80 med 6.8 | trig 105 (0.197) up 57 dn 48 | floor binds on 0.002 of days, kills 0 | unfillable among trig 0
+    trig: half bp mean/med  a 1.36/1.30  b 1.51/1.36  e 1.49/1.37  x 1.41/1.28
+    rest: half bp mean/med  a 1.30/1.23  b 1.40/1.33  e 1.35/1.29  x 1.30/1.26
+SOXL: days a 576 b 574 sig_ok 574 bad 0 elig+thr 534 2023-08-31..2025-11-03 | |J| bp q50 4.1 q80 9.3 q90 13.8 q99 32.7 | thr80 med 8.5 | trig 111 (0.208) up 59 dn 52 | floor binds on 0.182 of days, kills 7 | unfillable among trig 0
+    trig: half bp mean/med  a 3.14/2.77  b 3.70/3.53  e 3.86/3.56  x 3.37/2.99
+    rest: half bp mean/med  a 2.77/2.49  b 2.93/2.69  e 2.99/2.74  x 2.96/2.71
+TSLL: days a 576 b 574 sig_ok 574 bad 0 elig+thr 534 2023-08-31..2025-11-03 | |J| bp q50 4.1 q80 11.1 q90 17.8 q99 54.6 | thr80 med 9.9 | trig 76 (0.142) up 43 dn 33 | floor binds on 0.493 of days, kills 35 | unfillable among trig 0
+    trig: half bp mean/med  a 5.26/4.93  b 5.54/4.94  e 5.85/5.06  x 5.37/4.72
+    rest: half bp mean/med  a 6.05/5.18  b 6.46/5.37  e 6.35/5.47  x 6.26/5.31
+NVDL: days a 576 b 574 sig_ok 574 bad 0 elig+thr 534 2023-08-31..2025-11-03 | |J| bp q50 3.3 q80 10.1 q90 15.2 q99 43.6 | thr80 med 10.8 | trig 53 (0.099) up 24 dn 29 | floor binds on 0.646 of days, kills 55 | unfillable among trig 0
+    trig: half bp mean/med  a 5.07/4.93  b 5.90/5.57  e 6.72/6.30  x 5.68/5.14
+    rest: half bp mean/med  a 13.22/5.94  b 13.57/6.42  e 13.29/6.37  x 13.58/6.37
+BITX: days a 576 b 574 sig_ok 566 bad 0 elig+thr 526 2023-09-06..2025-11-03 | |J| bp q50 7.5 q80 20.2 q90 32.6 q99 68.0 | thr80 med 20.5 | trig 76 (0.144) up 32 dn 44 | floor binds on 0.433 of days, kills 32 | unfillable among trig 0
+    trig: half bp mean/med  a 8.03/6.73  b 10.97/8.30  e 10.36/7.81  x 9.41/8.40
+    rest: half bp mean/med  a 15.99/9.02  b 16.85/9.87  e 16.77/9.72  x 16.07/10.82
+CONL: days a 576 b 574 sig_ok 569 bad 0 elig+thr 529 2023-09-01..2025-11-03 | |J| bp q50 5.6 q80 16.1 q90 23.7 q99 79.4 | thr80 med 15.6 | trig 29 (0.055) up 16 dn 13 | floor binds on 0.856 of days, kills 83 | unfillable among trig 0
+    trig: half bp mean/med  a 11.24/8.35  b 14.13/11.19  e 16.27/11.41  x 15.69/12.27
+    rest: half bp mean/med  a 29.48/18.94  b 31.50/21.38  e 31.20/22.06  x 31.16/19.34
+SOXS: days a 576 b 574 sig_ok 574 bad 0 elig+thr 534 2023-08-31..2025-11-03 | |J| bp q50 3.3 q80 9.4 q90 14.7 q99 35.6 | thr80 med 8.7 | trig 52 (0.097) up 29 dn 23 | floor binds on 0.747 of days, kills 70 | unfillable among trig 0
+    trig: half bp mean/med  a 6.24/5.77  b 6.94/5.84  e 7.20/6.29  x 6.83/6.19
+    rest: half bp mean/med  a 7.09/6.40  b 7.55/6.81  e 7.36/6.73  x 7.30/6.70
+  ['TQQQ', 'SOXL']: eligible cycles 534 trig cycles 176 (0.330) member-days 216
+==== P20b ('20:55', '21:00', '21:05', '21:30')
+TQQQ: days a 573 b 573 sig_ok 573 bad 0 elig+thr 533 2023-09-12..2025-11-02 | |J| bp q50 3.7 q80 8.5 q90 13.2 q99 36.2 | thr80 med 7.5 | trig 110 (0.206) up 62 dn 48 | floor binds on 0.023 of days, kills 1 | unfillable among trig 0
+    trig: half bp mean/med  a 1.82/1.59  b 1.92/1.69  e 1.83/1.61  x 1.88/1.63
+    rest: half bp mean/med  a 1.54/1.41  b 1.54/1.44  e 1.55/1.43  x 1.54/1.43
+SOXL: days a 573 b 573 sig_ok 573 bad 0 elig+thr 533 2023-09-12..2025-11-02 | |J| bp q50 5.7 q80 13.9 q90 21.5 q99 76.5 | thr80 med 12.9 | trig 90 (0.169) up 44 dn 46 | floor binds on 0.356 of days, kills 20 | unfillable among trig 1
+    trig: half bp mean/med  a 6.07/5.47  b 6.44/5.80  e 7.37/5.71  x 9.48/6.62
+    rest: half bp mean/med  a 6.58/5.40  b 6.63/5.55  e 6.65/5.58  x 6.70/5.60
+TSLL: days a 573 b 573 sig_ok 573 bad 0 elig+thr 533 2023-09-12..2025-11-02 | |J| bp q50 5.7 q80 15.0 q90 23.9 q99 83.8 | thr80 med 13.1 | trig 83 (0.156) up 46 dn 37 | floor binds on 0.400 of days, kills 19 | unfillable among trig 0
+    trig: half bp mean/med  a 6.45/5.66  b 6.52/5.97  e 7.16/6.16  x 6.33/5.74
+    rest: half bp mean/med  a 7.28/6.12  b 7.35/6.03  e 7.19/5.94  x 7.14/5.99
+NVDL: days a 571 b 571 sig_ok 567 bad 0 elig+thr 527 2023-09-13..2025-11-02 | |J| bp q50 4.8 q80 13.5 q90 23.5 q99 97.9 | thr80 med 13.1 | trig 82 (0.156) up 39 dn 43 | floor binds on 0.410 of days, kills 34 | unfillable among trig 1
+    trig: half bp mean/med  a 5.79/4.80  b 6.72/4.99  e 8.43/4.73  x 9.97/4.78
+    rest: half bp mean/med  a 12.42/6.15  b 11.88/5.94  e 11.76/5.89  x 11.50/6.15
+BITX: days a 572 b 572 sig_ok 518 bad 0 elig+thr 478 2023-11-06..2025-11-02 | |J| bp q50 12.9 q80 32.4 q90 48.4 q99 131.3 | thr80 med 34.8 | trig 65 (0.136) up 30 dn 35 | floor binds on 0.341 of days, kills 32 | unfillable among trig 0
+    trig: half bp mean/med  a 14.67/9.36  b 14.00/9.15  e 14.67/8.81  x 15.61/9.11
+    rest: half bp mean/med  a 26.60/10.51  b 28.07/10.74  e 29.01/10.94  x 28.99/11.30
+CONL: days a 570 b 570 sig_ok 517 bad 0 elig+thr 477 2023-11-15..2025-11-02 | |J| bp q50 9.1 q80 25.8 q90 39.9 q99 104.9 | thr80 med 24.7 | trig 54 (0.113) up 24 dn 30 | floor binds on 0.698 of days, kills 57 | unfillable among trig 0
+    trig: half bp mean/med  a 13.51/10.62  b 16.82/12.06  e 15.86/12.55  x 16.75/11.97
+    rest: half bp mean/med  a 28.37/20.46  b 27.50/19.52  e 27.87/19.37  x 26.99/19.33
+SOXS: days a 572 b 572 sig_ok 572 bad 0 elig+thr 532 2023-09-12..2025-11-02 | |J| bp q50 6.0 q80 14.9 q90 21.2 q99 85.2 | thr80 med 14.1 | trig 70 (0.132) up 39 dn 31 | floor binds on 0.613 of days, kills 48 | unfillable among trig 0
+    trig: half bp mean/med  a 7.83/7.31  b 7.96/7.17  e 8.35/7.70  x 8.35/7.70
+    rest: half bp mean/med  a 9.62/8.84  b 10.00/9.09  e 10.33/8.91  x 10.56/8.55
+  ['TQQQ', 'SOXL']: eligible cycles 533 trig cycles 157 (0.295) member-days 200

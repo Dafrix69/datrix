@@ -1,0 +1,1 @@
+triggered k0.5 +46.06 (n 79) | below-threshold follow-m k0.5 +22.59 (n 202) | diff +23.47 [-4.92, +53.76] P(diff<=0) 0.0550

@@ -1,0 +1,4 @@
+dn shocks 29  of which TQQQ in P-0048 LD 12  | up shocks 53  of which in P-0048 HU 17
+C2 k0.5 all 35.6 (n 82);  without 2024-08-05 25.4
+dn side fade (long): in LD 179.6 (n 12)  not in LD -6.4 (n 17)
+up side fade (short): 16.5 (n 53)

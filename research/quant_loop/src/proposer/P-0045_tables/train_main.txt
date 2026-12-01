@@ -1,0 +1,65 @@
+=== P-0045 training evidence ===  T=20:00  thr 2.50 %  rows 386
+
+-- fillability and half-spread (bp), main members: triggered vs all valid --
+trig       E n 141 fillable 135  half median 15.8 mean 22.5 p90 43.9
+trig       X n 141 fillable 141  half median 9.1 mean 11.8 p90 22.4
+all valid  E n 271 fillable 259  half median 16.2 mean 27.6 p90 67.9
+all valid  X n 271 fillable 271  half median 9.6 mean 12.3 p90 24.0
+        hE    hX
+sym             
+BITX  18.1   4.9
+CONL  29.3  18.1
+MSTU  18.0  10.8
+
+-- report: unconditional long, entry bar -> 09:30 / 15:55, all valid weekends per member (bp) --
+BITX  n 101  k0    11.5 (se 46)  k0.5    -6.8  k1   -22.1  short k0.5   -29.9  sd   461   to 15:55 k0    64.4
+CONL  n 102  k0    -7.1 (se 37)  k0.5   -36.9  k1   -62.8  short k0.5   -22.8  sd   378   to 15:55 k0    53.5
+MSTU  n  56  k0    -2.5 (se 51)  k0.5   -20.2  k1   -35.8  short k0.5   -15.3  sd   384   to 15:55 k0    48.5
+BITU  n  80  k0   -13.1 (se 49)  k0.5   -27.3  k1   -38.8  short k0.5    -1.1  sd   437   to 15:55 k0    11.3
+
+-- main 2 cells: basket mean per triggered weekend, bp --
+cell  n  n_mem  n_long  unfill    k0   k0_lo  k0_hi    k05    lo95   hi95     loB    hiB   p1    se     k1   k1_lo  k1_hi   win     sd
+CONT 54    135      64       6  16.5  -89.18 139.50  -5.34 -111.97 115.35 -127.49 132.19 0.56 58.50 -24.39 -131.52  93.84 44.44 488.96
+ REV 54    135      71       6 -16.5 -139.50  89.18 -38.33 -163.44  67.52 -180.26  82.65 0.73 59.77 -57.34 -184.39  49.09 53.70 487.83
+
+-- conditional minus unconditional (k0.5; and k0 gross) --
+cell  uncond  delta    d_lo   d_hi  d_p1  k0_uncond  k0_delta  k0_dlo  k0_dhi  k0_dse
+CONT  -23.28  17.94  -87.09 137.74  0.40      -0.27     16.77  -89.27  137.95   58.43
+ REV  -22.74 -15.59 -137.88  91.22  0.58       0.27    -16.77 -137.95   89.27   58.43
+
+-- commission sensitivity: flat 1 USD per order (1 bp / side) --
+cell  flat_k05  flat_lo  flat_hi  flat_k1
+CONT     -4.54  -111.18   116.18   -23.59
+ REV    -37.53  -162.41    68.34   -56.54
+
+-- gates --
+cell    h1  n_h1    h2  n_h2  n_pos    G1    G2    G3    G4    G5  GATE
+CONT  33.0    19 -26.1    35      1 False  True False False False False
+ REV -99.5    19  -5.1    35      2 False False False False  True False
+
+-- by year / drop best 5 / by member (k0.5, bp) --
+cell  y2023  n2023  y2024  n2024  y2025  n2025  drop5  BITX  BITX_n   CONL  CONL_n  MSTU  MSTU_n
+CONT -562.5      2  115.8     27  -91.6     25 -101.1  66.4      51 -103.7      53 -50.5      31
+ REV  439.4      2 -167.2     27   62.6     25  -99.3 -94.1      51   49.4      53  17.7      31
+
+GATE passed cells: []
+
+-- reports (CONT shown; REV gross = -CONT gross) --
+CONT exit 15:55              n  54 (mem 135, long 64, unfill 6)  k0   106.0 [-104.2, 315.9]  k0 delta   108.2 [-98.2, 313.8] se 104.5  k0.5    87.0 [-121.9, 295.3] delta   109.3 [-97.3, 315.3]  k1    70.7
+REV exit 15:55               n  54 (mem 135, long 71, unfill 6)  k0  -106.0 [-315.9, 104.2]  k0 delta  -108.2 [-313.8, 98.2] se 104.5  k0.5  -125.1 [-335.5, 86.3] delta  -107.1 [-313.2, 99.1]  k1  -141.3
+CONT-L (up gap, long)        n  26 (mem 64, long 64, unfill 4)  k0    15.4 [-105.7, 126.6]  k0 delta    14.6 [-100.8, 118.0] se 55.6  k0.5    -3.9 [-128.3, 107.5] delta    18.4 [-98.7, 122.3]  k1   -20.7
+REV-L (down gap, long)       n  28 (mem 71, long 71, unfill 2)  k0   -17.5 [-243.8, 142.8]  k0 delta   -18.8 [-219.9, 128.2] se 89.8  k0.5   -41.5 [-270.9, 120.6] delta   -20.0 [-224.4, 128.2]  k1   -62.4
+CONT-S (down gap, short)     n  28 (mem 71, long 0, unfill 2)  k0    17.5 [-142.8, 243.8]  k0 delta    18.8 [-128.2, 219.9] se 89.8  k0.5    -6.6 [-166.5, 215.5] delta    17.5 [-128.2, 216.2]
+REV-S (up gap, short)        n  26 (mem 64, long 0, unfill 4)  k0   -15.4 [-126.6, 105.7]  k0 delta   -14.6 [-118.0, 100.8] se 55.6  k0.5   -34.9 [-146.2, 83.1] delta   -10.8 [-114.0, 102.4]
+CONT no threshold            n 105 (mem 259, long 144, unfill 12)  k0    32.4 [-40.6, 112.8]  k0 delta    32.3 [-40.5, 113.1] se 39.3  k0.5     6.8 [-64.4, 85.1] delta    29.6 [-42.8, 110.0]
+CONT top quartile            n  27 (mem 65, long 30, unfill 6)  k0    -3.6 [-202.6, 247.3]  k0 delta    -3.2 [-200.9, 244.5] se 114.3  k0.5   -28.5 [-229.1, 218.3] delta    -4.8 [-202.0, 238.4]
+CONT BITX only               n  51 (mem 51, long 24, unfill 3)  k0    80.3 [-29.0, 209.0]  k0 delta    81.0 [-29.2, 206.1] se 60.1  k0.5    66.4 [-41.6, 193.1] delta    85.5 [-23.4, 209.4]
+CONT CONL+MSTU               n  53 (mem 84, long 40, unfill 3)  k0   -67.7 [-147.0, 12.6]  k0 delta   -67.7 [-144.4, 15.2] se 40.7  k0.5   -93.5 [-175.3, -11.4] delta   -67.3 [-144.7, 16.5]
+CONT own-gap signal          n  68 (mem 130, long 71, unfill 4)  k0     4.7 [-95.9, 117.2]  k0 delta     8.1 [-90.5, 117.4] se 53.6  k0.5   -17.6 [-118.1, 93.5] delta     8.8 [-89.4, 118.0]
+REV no threshold             n 105 (mem 259, long 115, unfill 12)  k0   -32.4 [-112.8, 40.6]  k0 delta   -32.3 [-113.1, 40.5] se 39.3  k0.5   -58.0 [-141.9, 17.0] delta   -34.9 [-116.3, 38.2]
+REV top quartile             n  27 (mem 65, long 35, unfill 6)  k0     3.6 [-247.3, 202.6]  k0 delta     3.2 [-244.5, 200.9] se 114.3  k0.5   -21.2 [-275.5, 176.3] delta     1.5 [-249.8, 199.9]
+REV BITX only                n  51 (mem 51, long 27, unfill 3)  k0   -80.3 [-209.0, 29.0]  k0 delta   -81.0 [-206.1, 29.2] se 60.1  k0.5   -94.1 [-224.8, 16.6] delta   -76.4 [-202.0, 34.6]
+REV CONL+MSTU                n  53 (mem 84, long 44, unfill 3)  k0    67.7 [-12.6, 147.0]  k0 delta    67.7 [-15.2, 144.4] se 40.7  k0.5    41.8 [-37.0, 119.6] delta    68.1 [-13.5, 144.6]
+REV own-gap signal           n  68 (mem 130, long 59, unfill 4)  k0    -4.7 [-117.2, 95.9]  k0 delta    -8.1 [-117.4, 90.5] se 53.6  k0.5   -27.0 [-140.5, 73.2] delta    -7.4 [-117.1, 91.4]
+CONT basket + BITU           n  54 (mem 182, long 87, unfill 8)  k0    23.7 [-80.3, 141.3]  k0 delta    23.8 [-80.0, 139.8] se 56.5  k0.5     3.0 [-102.0, 119.1] delta    24.0 [-79.3, 139.3]
+CONT excl long weekends      n  50 (mem 124, long 59, unfill 6)  k0    31.9 [-82.8, 158.5]  k0 delta    32.0 [-82.7, 156.1] se 61.5  k0.5     9.8 [-105.4, 134.8] delta    32.9 [-81.5, 155.4]

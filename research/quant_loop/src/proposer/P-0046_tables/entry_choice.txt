@@ -1,0 +1,25 @@
+
+half-spread (bp) and fillability by candidate entry bar, warm eligible listed days (all, and triggered U|Dn)
+BITX  04:00 n  463 fillable 1.000 missing   0  half med    8.3 mean   14.6 p90   27.8 | trig n 100 fillable 1.000 mean   14.5
+BITX  07:00 n  463 fillable 1.000 missing   0  half med    6.0 mean    8.0 p90   14.3 | trig n 100 fillable 1.000 mean    8.0
+BITX  08:00 n  463 fillable 1.000 missing   0  half med    6.8 mean    8.1 p90   13.7 | trig n 100 fillable 1.000 mean    8.4
+BITX  09:00 n  463 fillable 1.000 missing   0  half med    6.6 mean    8.2 p90   15.2 | trig n 100 fillable 1.000 mean    8.2
+BITX  09:30 n  463 fillable 1.000 missing   0  half med    4.5 mean    5.1 p90    8.4 | trig n 100 fillable 1.000 mean    5.5
+BITX  15:55 n  463 fillable 1.000 missing   0  half med    2.4 mean    3.0 p90    5.2 | trig n 100 fillable 1.000 mean    3.3
+   rule (BITX): 09:30 mean 5.1 bp, bound 10.2 bp, earliest candidate with fillable >= 95% and mean <= bound -> 07:00
+CONL  04:00 n  463 fillable 0.974 missing   0  half med   24.8 mean   35.7 p90   71.2 | trig n 100 fillable 0.980 mean   33.9
+CONL  07:00 n  463 fillable 0.998 missing   0  half med   15.7 mean   21.9 p90   38.0 | trig n 100 fillable 1.000 mean   22.3
+CONL  08:00 n  463 fillable 1.000 missing   0  half med   15.6 mean   21.8 p90   37.7 | trig n 100 fillable 1.000 mean   20.9
+CONL  09:00 n  463 fillable 1.000 missing   0  half med   14.9 mean   19.1 p90   35.2 | trig n 100 fillable 1.000 mean   19.7
+CONL  09:30 n  463 fillable 1.000 missing   0  half med   18.0 mean   18.6 p90   25.1 | trig n 100 fillable 1.000 mean   20.1
+CONL  15:55 n  463 fillable 1.000 missing   0  half med    7.0 mean    7.6 p90   11.9 | trig n 100 fillable 1.000 mean    8.0
+   rule (CONL): 09:30 mean 18.6 bp, bound 37.1 bp, earliest candidate with fillable >= 95% and mean <= bound -> 04:00
+MSTU  04:00 n  277 fillable 0.989 missing   1  half med    8.9 mean   17.1 p90   37.7 | trig n  60 fillable 1.000 mean   15.2
+MSTU  07:00 n  277 fillable 0.996 missing   1  half med    7.6 mean   11.1 p90   19.2 | trig n  60 fillable 1.000 mean   10.3
+MSTU  08:00 n  277 fillable 0.996 missing   1  half med    8.3 mean   11.6 p90   22.6 | trig n  60 fillable 1.000 mean   11.0
+MSTU  09:00 n  277 fillable 0.996 missing   1  half med    8.1 mean   11.3 p90   20.7 | trig n  60 fillable 1.000 mean   10.1
+MSTU  09:30 n  277 fillable 1.000 missing   0  half med    9.4 mean   12.8 p90   26.2 | trig n  60 fillable 1.000 mean   12.3
+MSTU  15:55 n  277 fillable 1.000 missing   0  half med    8.1 mean    9.2 p90   14.5 | trig n  60 fillable 1.000 mean    9.5
+   rule (MSTU): 09:30 mean 12.8 bp, bound 25.6 bp, earliest candidate with fillable >= 95% and mean <= bound -> 04:00
+
+ENTRY CHOICE  T_B (BITX) = 07:00   T_X (judged on CONL) = 04:00   (MSTU alone would give 04:00, report only)

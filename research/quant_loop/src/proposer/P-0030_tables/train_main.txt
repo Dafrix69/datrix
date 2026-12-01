@@ -1,0 +1,116 @@
+/Users/dafrix/Developer/ibkr/work/datrix-qt/research/quant_loop/src/proposer/P-0030_analyze.py:104: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  wd = cyc.assign(wd=cyc['entry_ts'].dt.dayofweek, has=mem.assign(ok=ok(mem, 'entry')).groupby('cycle')['ok'].any())
+=== P-0030 training evidence (main) ===
+cycles 582 on 272 off 301 summer 412 winter 170
+
+-- fillable counts and half-spread (bp) at each point, members --
+point  member_cycles  fillable  missing  wide_or_bad  half_med  half_p90  half_mean
+entry           3492      3062      331           99       9.6      43.5       18.0
+bench           3492      2654      822           16       6.2      39.9       15.5
+   X1           3492      3385       60           47       6.8      39.4       16.4
+   X2           3492      3483        0            9       4.0      26.3       11.4
+   X3           3492      3492        0            0       3.9      17.5        6.3
+   X4           3492      3470        0           22       6.0      38.8       15.1
+entry fillable by season: {False: {'sum': 766, 'count': 1020}, True: {'sum': 2296, 'count': 2472}}
+entry half-spread bp by sym/season (median):
+summer  False  True 
+sym                 
+BITX      9.6   15.0
+CONL     28.3   35.8
+NVDL     10.0   12.0
+SOXL      3.0    9.6
+TQQQ      1.3    1.7
+TSLL      5.3   11.4
+cycles with no fillable member at entry, by entry weekday (0=Mon..6=Sun) and season:
+summer  wd
+False   0      6
+        2      2
+        3      3
+        6     31
+True    0      1
+        1      2
+        2      2
+        3      2
+        6      2
+
+members per cycle (X1 long, k0.5): {3: 4, 4: 39, 5: 62, 6: 426} cycles with 0: 51
+
+-- main: basket mean per cycle, bp (k0 gross mid-to-mid no commission; k0.5 primary; k1) --
+exit side   n     k0    k05   lo95   hi95     loB    hiB   p1     t     k1   k1_lo  k1_hi   win
+  X1    L 531  25.29   4.01  -6.44  14.55   -9.63  19.49 0.23  0.75 -11.83  -24.00   0.28 51.41
+  X1    S 531 -25.29 -46.65 -56.40 -37.06  -60.27 -33.61 1.00 -9.51 -62.71  -73.43 -52.05 32.39
+  X2    L 531  33.16  13.83  -0.57  28.94   -6.38  34.58 0.03  1.83  -0.08  -15.60  16.01 58.19
+  X2    S 531 -33.16 -52.55 -66.40 -39.36  -71.48 -34.79 1.00 -7.66 -66.66  -80.65 -53.24 33.52
+  X3    L 531  30.49  13.10  -6.20  32.85  -13.25  42.24 0.09  1.32   1.14  -18.67  21.76 54.99
+  X3    S 531 -30.49 -47.94 -66.34 -29.97  -74.35 -23.17 1.00 -5.16 -60.09  -78.21 -42.42 38.23
+  X4    L 531  30.14   8.81 -27.34  47.81  -41.87  61.37 0.32  0.46  -7.10  -43.85  32.14 51.60
+  X4    S 531 -30.14 -51.55 -89.63 -16.09 -102.46  -0.44 1.00 -2.76 -67.68 -105.53 -32.29 43.50
+
+-- gate inputs --
+exit side     on    off  n_on  n_off  pos_members  delta   d_lo  d_hi  n_delta    G1    G2    G3    G4    G5  GATE
+  X1    L -11.10  13.60   244    278            5  -9.95 -23.64  4.63      439 False False False  True False False
+  X1    S -44.00 -43.56   244    278            0   6.36  -7.81 19.42      439 False False False False  True False
+  X2    L  -5.43  27.71   244    278            6 -10.79 -25.36  4.51      439 False False False  True False False
+  X2    S -45.32 -54.55   244    278            0   7.41  -7.29 21.26      439 False False False False  True False
+  X3    L -12.22  30.14   244    278            6 -10.39 -25.08  5.03      439 False  True False  True False False
+  X3    S -30.00 -57.08   244    278            0   7.07  -7.74 21.08      439 False False False False  True False
+  X4    L -28.46  33.63   244    278            5 -11.45 -26.20  4.28      439 False False False  True False False
+  X4    S -26.59 -64.20   244    278            0   7.83  -7.38 22.10      439 False False False False  True False
+
+-- report: by year / season / sensitivity (k0.5, bp) --
+exit side  y2023  y2024  y2025  summer  winter  drop5  korea_fee  borrow10
+  X1    L    4.9   -1.8   10.3     0.8    14.1   -1.6      -40.6       4.0
+  X1    S  -60.4  -48.2  -37.3   -43.3   -57.3  -52.3      -91.3     -47.3
+  X2    L   -0.8   17.0   18.1     7.8    32.7    7.0      -30.8      13.8
+  X2    S  -56.1  -58.9  -43.3   -47.4   -68.9  -60.9      -97.2     -53.2
+  X3    L    9.5   10.6   18.0     4.2    41.2    4.8      -31.5      13.1
+  X3    S  -51.3  -50.2  -43.5   -40.3   -72.1  -57.1      -92.6     -48.6
+  X4    L    0.8   -8.6   33.4     3.0    27.0  -11.7      -35.8       8.8
+  X4    S  -59.9  -38.4  -62.3   -46.4   -67.8  -64.9      -96.2     -52.2
+
+-- by member (k0.5, bp) --
+exit side  TQQQ  SOXL  TSLL  NVDL  BITX   CONL
+  X1    L   3.0   5.6   5.2   8.2 -11.3   20.0
+  X1    S -13.8 -32.2 -44.2 -55.6 -45.7  -99.2
+  X2    L   9.5  19.8   7.7  21.4   8.4   32.6
+  X2    S -19.5 -41.4 -42.4 -73.6 -45.6 -109.9
+  X3    L  12.0  12.9   5.6  30.4  13.0   22.9
+  X3    S -21.9 -34.5 -41.0 -71.4 -46.4  -92.3
+  X4    L  16.7  11.4  10.1  31.0  -6.7    4.1
+  X4    S -26.9 -34.4 -46.3 -87.7 -36.6  -94.1
+
+GATE passed cells: []
+
+-- on minus off, long k0 gross (bp), simple two-sample bootstrap of weekly blocks --
+X1 on 16.4 off 28.6 diff -12.2 [-31.3, 6.5]
+X2 on 19.9 off 41.1 diff -21.2 [-49.0, 7.3]
+X3 on 8.8 off 43.6 diff -34.7 [-71.9, 2.5]
+X4 on -1.0 off 48.9 diff -49.9 [-124.3, 21.9]
+
+-- X4 using the 15:55 bar instead of 16:00 (k0.5, bp) --
+L {'n': 531, 'mean': np.float64(15.093676617713843), 'lo95': np.float64(-20.940807094356707), 'hi95': np.float64(53.817190808948844), 'loB': np.float64(-35.486852189627825), 'hiB': np.float64(66.98776680428891), 'p1': np.float64(0.2152), 'sd_boot': np.float64(18.953965793851257), 'win': np.float64(52.91902071563088)}
+S {'n': 531, 'mean': np.float64(-47.457001049031966), 'lo95': np.float64(-85.71511589878568), 'hi95': np.float64(-11.766852904203631), 'loB': np.float64(-99.11838388315712), 'hiB': np.float64(2.8683139158082005), 'p1': np.float64(0.995), 'sd_boot': np.float64(18.69106261858634), 'win': np.float64(43.314500941619585)}
+
+-- report-only symbols (k0 / k0.5 long / k0.5 short, bp) --
+KORU X1 n 247 k0 -31.4  L -131.0 [-182.2, -87.9]  S -69.1
+KORU X2 n 289 k0 -31.0  L -124.4 [-175.9, -81.5]  S -63.1
+KORU X3 n 289 k0 -32.9  L -112.0 [-166.9, -62.5]  S -46.9
+KORU X4 n 286 k0 -17.9  L -120.1 [-176.4, -71.1]  S -85.1
+MSTU X1 n 249 k0 60.9  L 35.3 [-12.1, 94.4]  S -86.6
+MSTU X2 n 250 k0 55.2  L 33.9 [-18.7, 93.8]  S -76.6
+MSTU X3 n 250 k0 34.3  L 12.3 [-59.4, 93.8]  S -56.4
+MSTU X4 n 250 k0 12.4  L -10.3 [-120.8, 105.0]  S -35.2
+SOXS X1 n 529 k0 -15.9  L -31.0 [-43.2, -18.9]  S 0.7
+SOXS X2 n 529 k0 -24.7  L -37.8 [-54.5, -20.2]  S 11.7
+SOXS X3 n 529 k0 -19.5  L -32.2 [-58.0, -5.8]  S 6.8
+SOXS X4 n 529 k0 -26.8  L -40.6 [-87.8, 7.5]  S 13.0
+
+-- mechanism: ETF mid-to-mid return minus L x underlying same-window TRADES return (bp) --
+TSLL estimated L (20-day trailing slope, rounded 0.5) change points: [('2023-08-02', 1.5), ('2024-04-16', 2.0)] | raw slope median before/after 2024-04-02: 1.51 / 1.99
+NVDL estimated L (20-day trailing slope, rounded 0.5) change points: [('2023-08-02', 1.5), ('2024-02-07', 2.0)] | raw slope median before/after 2024-04-02: 1.52 / 1.99
+CONL estimated L (20-day trailing slope, rounded 0.5) change points: [('2023-08-02', 1.5), ('2024-02-08', 2.0), ('2024-08-19', 2.5), ('2024-09-04', 2.0)] | raw slope median before/after 2024-04-02: 1.51 / 1.98
+exit  TQQQ  SOXL  TSLL  NVDL  BITX  CONL  basket   lo  hi   n   on  off  med  und_L_ret
+  X1  -1.6  -1.5   5.3  -4.1   3.7  10.1     3.3 -1.0 7.9 530  8.2 -0.8  1.1       18.9
+  X2   0.4   0.2  -5.6   2.5  -2.5  14.5     1.8 -2.8 6.4 530  2.9  0.9  3.1       30.1
+  X3  -2.0  -0.8   1.2  -0.5  -9.3   5.7    -0.6 -6.3 5.1 530 -0.7 -0.7 -0.1       29.2
+  X4  -2.8  -3.8   2.0  -1.5  -7.8  13.2     0.3 -4.2 5.4 530  2.9 -2.5 -1.4       27.7
