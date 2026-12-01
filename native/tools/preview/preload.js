@@ -219,6 +219,7 @@ contextBridge.exposeInMainWorld('dafri', {
   reviewPerformance: (spec) => ipcRenderer.invoke('rpc', { method: 'review.performance', params: { ...spec } }),
   reviewSignals: (spec) => ipcRenderer.invoke('rpc', { method: 'review.signals', params: { ...spec } }),
   macroBoard: (force) => ipcRenderer.invoke('rpc', { method: 'macro.board', params: { force } }),
+  macroExtras: (force) => ipcRenderer.invoke('rpc', { method: 'macro.extras', params: { force } }),
 
   // ---- 持仓追踪(tracker.add / update / close_now 会真的发单)--------------
   listPositions: () => ipcRenderer.invoke('rpc', { method: 'positions.list', params: {} }),

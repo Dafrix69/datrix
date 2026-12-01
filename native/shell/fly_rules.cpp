@@ -756,6 +756,7 @@ QJsonObject playbookModel(const PlaybookInput& in) {
         {u"alertOn"_s, jsTruthy(pb.value("alertOn"_L1))},
         {u"lines"_s, lines},
         {u"rearm"_s, rearm},
+        {u"moved"_s, playbook::movedInfo(snap)},
         {u"bands"_s, bands},
         {u"wall"_s, wall},
         {u"notes"_s, notes},
@@ -775,6 +776,7 @@ QStringList playbookTexts(const QJsonObject& m) {
         if (l[u"gap"].isString()) out << l[u"gap"].toString();
     }
     if (m.value("rearm"_L1).isString()) out << m.value("rearm"_L1).toString();
+    if (m.value("moved"_L1).isObject()) out << m.value("moved"_L1)[u"text"].toString();
     out << u"口径"_s << u"取价"_s << u"锚"_s << u"跨式(涨 + 跌)"_s << u"预期波动"_s << u"区间"_s;
     for (const QJsonValue& b : m.value("bands"_L1).toArray()) {
         out << b[u"label"].toString() << b[u"when"].toString();

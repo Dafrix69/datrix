@@ -30,6 +30,8 @@ public:
     bool hidden() const { return hidden_; }
     void start();
     Q_INVOKABLE void load(bool force = false);
+    /// 补充格(macro.extras:罗素 2000 / VIX 9 日 / VIX 1 日,只走公开源):一分钟一读,连没连券商都一样
+    void loadExtras(bool force = false);
     /// 一拍(定时器在跑;测试直接调)
     void tick();
 
@@ -43,12 +45,18 @@ signals:
 
 private:
     void apply(const QJsonArray& raw);
+    void applyExtras(const QJsonArray& raw);
+    void rebuild();
 
     Bridge* bridge_;
     StatusStore* status_;
     QTimer timer_;
     bool inFlight_ = false;
     double last_ = 0;
+    bool extrasInFlight_ = false;
+    double lastExtras_ = 0;
+    QJsonArray board_;
+    QJsonArray extras_;
     QHash<QString, QList<double>> trails_;
     QJsonArray view_;
     bool hidden_ = true;

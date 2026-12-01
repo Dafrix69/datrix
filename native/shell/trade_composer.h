@@ -46,7 +46,7 @@ struct ComposerDeps {
 class TradeComposer : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString text READ text WRITE setText NOTIFY changed)
-    /// 右栏摆的是哪一样:result / fly / playbook
+    /// 右栏摆的是哪一样:result / fly / playbook / checklist
     Q_PROPERTY(QString pane READ pane WRITE setPane NOTIFY changed)
     /// 正在跑的是哪一个按钮:parse / execute;空 = 空闲
     Q_PROPERTY(QString busy READ busy NOTIFY changed)

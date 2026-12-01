@@ -28,6 +28,7 @@
 #include "shell/update_store.h"
 #include "shell/tracker_controller.h"
 #include "shell/llm_store.h"
+#include "shell/checklist_store.h"
 #include "shell/trade_composer.h"
 #include "shell/trade_controller.h"
 #include "shell/fly_controller.h"
@@ -447,6 +448,8 @@ int main(int argc, char* argv[]) {
     // 右栏的蝴蝶测算:表单与结果在 store 里,切页回来还在
     shell::FlyStore flyStore(&bridge);
     shell::WallStore wallStore(&bridge);
+    // 盘前清单:只在界面进程里,不问引擎;勾选记在本机
+    shell::ChecklistStore checklist(QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // SPX 走到 25 的整数倍时提醒:两秒一轮,不看当前在哪一页(store/spot.ts 的 startSpotLoop)
     shell::SpotStore spot(&bridge, &store, &alerter, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // 三路引擎推来的提醒(日内剧本、异动、情报),同样不看当前在哪一页
@@ -605,6 +608,7 @@ int main(int argc, char* argv[]) {
                               {u"devCharts"_s, QVariant::fromValue<QObject*>(&devCharts)},
                               {u"flyStore"_s, QVariant::fromValue<QObject*>(withEngine ? &flyStore : nullptr)},
                               {u"wallStore"_s, QVariant::fromValue<QObject*>(withEngine ? &wallStore : nullptr)},
+                              {u"checklist"_s, QVariant::fromValue<QObject*>(withEngine ? &checklist : nullptr)},
                               {u"spot"_s, QVariant::fromValue<QObject*>(withEngine ? &spot : nullptr)},
                               {u"playbook"_s, QVariant::fromValue<QObject*>(withEngine ? &playbook : nullptr)},
                               {u"quality"_s, QVariant::fromValue<QObject*>(withEngine ? &quality : nullptr)},

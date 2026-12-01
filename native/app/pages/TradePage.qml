@@ -16,6 +16,8 @@ ScrollPage {
     property var flyStore: null
     /// 右栏最上面的 SPX / QQQ 期权墙(shell/wall_store)
     property var wallStore: null
+    /// 右栏的盘前清单(shell/checklist_store)
+    property var checklist: null
     readonly property var m: controller ? controller.model : ({})
     readonly property bool stacked: width < 980 + 56
     Component.onCompleted: editor.forceActiveFocus()
@@ -229,7 +231,7 @@ ScrollPage {
             x: page.stacked ? 0 : split.barX + 16
             y: page.stacked ? editorCol.implicitHeight + 20 : 0
             width: page.stacked ? parent.width : parent.width - x
-            // SPX / QQQ 期权墙:三面(解析结果、蝴蝶测算、日内剧本)都看得见
+            // SPX / QQQ 期权墙:四面(解析结果、蝴蝶测算、日内剧本、盘前清单)都看得见
             Loader {
                 active: !!page.wallStore
                 visible: active
@@ -299,6 +301,12 @@ ScrollPage {
                 visible: active
                 width: parent.width
                 sourceComponent: PlaybookPanel { controller: page.fly }
+            }
+            Loader {
+                active: page.m.pane === "checklist" && !!page.checklist
+                visible: active
+                width: parent.width
+                sourceComponent: ChecklistPanel { store: page.checklist }
             }
         }
     }

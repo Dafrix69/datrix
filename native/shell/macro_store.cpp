@@ -34,8 +34,27 @@ QString tipOf(const QJsonObject& row) {
         if (row.value("key"_L1).toString() == u"^TNX") return u"TWS 实时流式,读的是 Cboe 的 TNX 指数本身;它按 10 倍报价,这里显示除以 10 之后的收益率"_s;
         return u"TWS 实时流式,读的是标的本身(%1)"_s.arg(instrument);
     }
+    if (row.value("public_only"_L1).toBool()) return u"公开数据源(Yahoo),一分钟一读,可能是延迟行情;这一格没有接 TWS,读的是指数本身"_s;
     if (instrument == u"Cboe") return u"Yahoo 取不到,改读 Cboe 官方的延迟行情(15 分钟),读的同样是指数本身"_s;
     return u"公开数据源(Yahoo),分钟级:没连 TWS、或 TWS 这一格没有报价时走这条"_s;
+}
+
+/// 七格 + 补充格:补充格排在它的 after 那一格后面(那一格不在就排到最后);同一个 key 只留七格里的那一份
+QJsonArray merged(const QJsonArray& board, const QJsonArray& extras) {
+    QJsonArray out = board;
+    for (const QJsonValue& ev : extras) {
+        const QJsonObject extra = ev.toObject();
+        const QString key = extra.value("key"_L1).toString(), after = extra.value("after"_L1).toString();
+        qsizetype at = out.size();
+        bool dup = false;
+        for (qsizetype i = 0; i < out.size(); ++i) {
+            const QString k = out.at(i).toObject().value("key"_L1).toString();
+            if (k == key) dup = true;
+            if (k == after) at = i + 1;
+        }
+        if (!dup) out.insert(at, extra);
+    }
+    return out;
 }
 
 }  // namespace
@@ -47,6 +66,7 @@ MacroStore::MacroStore(Bridge* bridge, StatusStore* status, QObject* parent)
 
 void MacroStore::start() {
     load();
+    loadExtras();
     timer_.start(tickMs);
 }
 
@@ -54,6 +74,23 @@ void MacroStore::tick() {
     const bool connected = status_ && status_->status().value("broker_connected"_L1).toBool();
     const double every = connected ? 2'000 : 60'000;
     if (now() - last_ >= every) load();
+    if (now() - lastExtras_ >= 60'000) loadExtras();
+}
+
+void MacroStore::loadExtras(bool force) {
+    if (extrasInFlight_) return;
+    extrasInFlight_ = true;
+    bridge_->rpc(this, u"macro.extras"_s, force ? QJsonObject{{u"force"_s, true}} : QJsonObject{}, [this](const EngineReply& r) {
+        // 取不到就没有这几格(老引擎没有这个方法也走这里):七格照常
+        if (r.ok) applyExtras(r.result.toObject().value("rows"_L1).toArray());
+        extrasInFlight_ = false;
+        lastExtras_ = now();
+    });
+}
+
+void MacroStore::applyExtras(const QJsonArray& raw) {
+    extras_ = raw;
+    rebuild();
 }
 
 void MacroStore::load(bool force) {
@@ -69,6 +106,12 @@ void MacroStore::load(bool force) {
 }
 
 void MacroStore::apply(const QJsonArray& raw) {
+    board_ = raw;
+    rebuild();
+}
+
+void MacroStore::rebuild() {
+    const QJsonArray raw = merged(board_, extras_);
     QJsonArray view;
     bool any = false;
     for (const QJsonValue& v : raw) {
@@ -93,7 +136,7 @@ void MacroStore::apply(const QJsonArray& raw) {
         view.append(QJsonObject{
             {u"key"_s, key},
             {u"label"_s, row.value("label"_L1).toString()},
-            {u"inst"_s, row.value("instrument"_L1).toString()},
+            {u"inst"_s, row.value("public_only"_L1).toBool() ? u"公开源"_s : row.value("instrument"_L1).toString()},
             {u"stale"_s, stale},
             {u"value"_s, fmtValue(row)},
             {u"live"_s, row.value("source"_L1).toString() == u"tws"},

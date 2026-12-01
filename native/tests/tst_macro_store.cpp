@@ -155,6 +155,58 @@ private slots:
         }
     }
 
+    // ---- 补充格(macro.extras)
+    void extrasSlotInAfterTheirAnchors() {
+        Rig rig(true);
+        const QJsonArray extras{
+            obj(R"({"key":"^RUT","label":"罗素2000","fmt":"price","last":2704.06,"change_pct":-0.38,"instrument":null,"source":"public","public_only":true,"after":"^NDX"})"),
+            obj(R"({"key":"^VIX9D","label":"VIX 9日","fmt":"plain","last":13.85,"change_pct":null,"instrument":null,"source":"public","public_only":true,"after":"^VIX"})"),
+            obj(R"({"key":"^VIX1D","label":"VIX 1日","fmt":"plain","last":11.4,"change_pct":6.5,"instrument":null,"source":"public","public_only":true,"after":"^VIX9D"})"),
+        };
+        {
+            QFile f(rig.resultsPath);
+            QVERIFY(f.open(QIODevice::WriteOnly));
+            f.write(QJsonDocument(QJsonObject{{u"macro.board"_s, QJsonObject{{u"rows"_s, rows(7667.84)}, {u"at"_s, 1}, {u"live_count"_s, 1}}},
+                                              {u"macro.extras"_s, QJsonObject{{u"rows"_s, extras}, {u"at"_s, 1}}}})
+                        .toJson());
+        }
+        rig.status.refresh();
+        QTRY_COMPARE(rig.status.engineOk(), 1);
+        rig.macro.load();
+        rig.macro.loadExtras();
+        QTRY_COMPARE(rig.macro.rows().size(), 8);
+        QStringList keys;
+        for (const QJsonValue& v : rig.macro.rows()) keys << v.toObject()[u"key"].toString();
+        // 七格的次序不变;VIX 9 日、1 日跟在 VIX 后面;罗素的锚(^NDX)这一轮不在,排到最后
+        QCOMPARE(keys, (QStringList{u"^GSPC"_s, u"^TNX"_s, u"^VIX"_s, u"^VIX9D"_s, u"^VIX1D"_s, u"BTC-USD"_s, u"BZ=F"_s, u"^RUT"_s}));
+        const QJsonObject nine = rig.cell(3);
+        QCOMPARE(nine[u"label"].toString(), u"VIX 9日"_s);
+        QCOMPARE(nine[u"inst"].toString(), u"公开源"_s);
+        QCOMPARE(nine[u"live"].toBool(), false);
+        QCOMPARE(nine[u"value"].toString(), u"13.85"_s);
+        // 补充格不给涨跌幅:没有箭头、没有百分数
+        QCOMPARE(nine[u"dir"].toString(), QString());
+        QCOMPARE(nine[u"chg"].toString(), QString());
+        QVERIFY(nine[u"tip"].toString().contains(u"没有接 TWS"_s));
+        // 七格里原来的那几格不受影响
+        QCOMPARE(rig.cell(0)[u"inst"].toString(), u"SPX"_s);
+        QCOMPARE(rig.cell(0)[u"live"].toBool(), true);
+    }
+
+    void extrasMissingLeavesTheBoardAlone() {
+        // 引擎没有这个方法(或这一轮取不到):七格照常,不多不少
+        Rig rig(true);
+        rig.board(rows(7667.84));
+        rig.status.refresh();
+        QTRY_COMPARE(rig.status.engineOk(), 1);
+        rig.macro.load();
+        rig.macro.loadExtras();
+        QTRY_COMPARE(rig.macro.rows().size(), 5);
+        QTest::qWait(150);
+        QCOMPARE(rig.macro.rows().size(), 5);
+        QVERIFY(!rig.macro.hidden());
+    }
+
 private:
     static QString formatTwo(double v) { return shell::formatEnUs(v, 2); }
 };

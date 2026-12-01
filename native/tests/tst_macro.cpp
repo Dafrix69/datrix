@@ -98,6 +98,132 @@ private slots:
     }
     void cleanupTestCase() { util::setDateNowForTests({}); }
 
+    // ---- 补充格(macroExtras):原模块没有这一段,期望值是手写的
+    static OJson yahoo(double price, double prev) {
+        return js::object({{u"json"_s, js::object({{u"chart"_s, js::object({{u"result"_s, js::array({js::object({{u"meta"_s, js::object({{u"regularMarketPrice"_s, js::N(price)},
+                                                                                                                                         {u"chartPreviousClose"_s, js::N(prev)}})}})})}})}})}});
+    }
+    static QString yahooUrl(const QString& enc) { return u"https://query1.finance.yahoo.com/v8/finance/chart/%1?interval=1d&range=5d"_s.arg(enc); }
+    static QString s(const OJson& row, const QString& k) { return js::str(row.get(k)); }
+
+    void extrasRowsOrderAndFlags() {
+        mc::clearMacroCache();
+        clockSec = 5'000;
+        FakeNet net;
+        net.routes.insert(yahooUrl(u"%5ERUT"_s), yahoo(2700, 2000));
+        net.routes.insert(yahooUrl(u"%5EVIX9D"_s), yahoo(15, 20));
+        // ^VIX1D 没有路由:这一格取不到
+        mc::ExtrasOptions o;
+        o.fetcher = net.fetcher();
+        const auto t = mc::macroExtras(o);
+        QVERIFY(t.done());
+        const OJson out = t.result();
+        const QList<OJson>& rows = out.get(u"rows"_s)->items;
+        QCOMPARE(rows.size(), 3);
+        QCOMPARE(s(rows[0], u"key"_s), u"^RUT"_s);
+        QCOMPARE(s(rows[0], u"label"_s), u"罗素2000"_s);
+        QCOMPARE(s(rows[0], u"fmt"_s), u"price"_s);
+        QCOMPARE(s(rows[0], u"after"_s), u"^NDX"_s);
+        QCOMPARE(js::num(rows[0].get(u"last"_s)), 2700.0);
+        // 取数那一路算出了涨跌幅(2700 对 2000),这里不往外给:它的基准不是昨收
+        QVERIFY(js::nullish(rows[0].get(u"change_pct"_s)));
+        QCOMPARE(s(rows[1], u"key"_s), u"^VIX9D"_s);
+        QCOMPARE(s(rows[1], u"after"_s), u"^VIX"_s);
+        QVERIFY(js::nullish(rows[1].get(u"change_pct"_s)));
+        QCOMPARE(s(rows[2], u"key"_s), u"^VIX1D"_s);
+        QCOMPARE(s(rows[2], u"after"_s), u"^VIX9D"_s);
+        QVERIFY(js::nullish(rows[2].get(u"last"_s)));
+        QVERIFY(!s(rows[2], u"error"_s).isEmpty());
+        for (const OJson& row : rows) {
+            QCOMPARE(s(row, u"source"_s), u"public"_s);
+            QVERIFY(js::nullish(row.get(u"instrument"_s)));
+            QVERIFY(js::truthy(row.get(u"public_only"_s)));
+        }
+        QCOMPARE(js::num(out.get(u"at"_s)), 5'000.0);
+        // 只碰公开源那一个端点,一格一次
+        QCOMPARE(net.log.items.size(), 3);
+        for (const OJson& call : net.log.items) QVERIFY(call.items[0].s.startsWith(u"https://query1.finance.yahoo.com/"_s));
+    }
+
+    void extrasCacheOneMinuteAndForce() {
+        mc::clearMacroCache();
+        clockSec = 9'000;
+        FakeNet net;
+        for (const QString& k : {u"%5ERUT"_s, u"%5EVIX9D"_s, u"%5EVIX1D"_s}) net.routes.insert(yahooUrl(k), yahoo(10, 10));
+        mc::ExtrasOptions o;
+        o.fetcher = net.fetcher();
+        mc::macroExtras(o);
+        QCOMPARE(net.log.items.size(), 3);
+        clockSec += 59;
+        const OJson again = mc::macroExtras(o).result();
+        QCOMPARE(net.log.items.size(), 3);  // 一分钟之内吃缓存
+        QVERIFY(js::truthy(again.get(u"rows"_s)->items[0].get(u"cached"_s)));
+        o.force = true;
+        mc::macroExtras(o);
+        QCOMPARE(net.log.items.size(), 6);  // 强制刷新:三格都重取
+    }
+
+    void extrasLabelNotTakenFromSharedCache() {
+        // 别的路(跨市场报价)先把 ^RUT 存进了共享缓存,那一份的名字是代码;补充格的名字与格式以自己的清单为准,也不往共享的那一格上写
+        mc::clearMacroCache();
+        clockSec = 12'000;
+        FakeNet net;
+        for (const QString& k : {u"%5ERUT"_s, u"%5EVIX9D"_s, u"%5EVIX1D"_s}) net.routes.insert(yahooUrl(k), yahoo(10, 10));
+        mc::publicQuotes({u"^RUT"_s}, 4, net.fetcher());
+        mc::ExtrasOptions o;
+        o.fetcher = net.fetcher();
+        const OJson out = mc::macroExtras(o).result();
+        QCOMPARE(s(out.get(u"rows"_s)->items[0], u"label"_s), u"罗素2000"_s);
+        const OJson quotes = mc::publicQuotes({u"^RUT"_s}, 4, net.fetcher()).result();
+        QVERIFY(js::nullish(js::prop(quotes.get(u"^RUT"_s), u"public_only"_s)));
+    }
+
+    void extrasAllFailStillThreeRows() {
+        mc::clearMacroCache();
+        clockSec = 15'000;
+        FakeNet net;  // 一条路由都没有:三格都取不到
+        mc::ExtrasOptions o;
+        o.fetcher = net.fetcher();
+        const auto t = mc::macroExtras(o);
+        QVERIFY(t.done());
+        QVERIFY(!t.error());
+        const OJson out = t.result();
+        const QList<OJson>& rows = out.get(u"rows"_s)->items;
+        QCOMPARE(rows.size(), 3);
+        for (const OJson& row : rows) {
+            QVERIFY(js::nullish(row.get(u"last"_s)));
+            QVERIFY(!s(row, u"error"_s).isEmpty());
+            QVERIFY(js::truthy(row.get(u"public_only"_s)));
+        }
+    }
+
+    void extrasStartTogether() {
+        // 三格先全部发起再等:第一格还挂着时,另外两格的请求已经发出去了
+        mc::clearMacroCache();
+        clockSec = 18'000;
+        FakeNet net;
+        net.routes.insert(yahooUrl(u"%5ERUT"_s), js::object({{u"pending"_s, js::S(u"rut"_s)}}));
+        net.routes.insert(yahooUrl(u"%5EVIX9D"_s), yahoo(15, 20));
+        net.routes.insert(yahooUrl(u"%5EVIX1D"_s), yahoo(12, 20));
+        mc::ExtrasOptions o;
+        o.fetcher = net.fetcher();
+        const auto t = mc::macroExtras(o);
+        QVERIFY(!t.done());
+        QCOMPARE(net.log.items.size(), 3);
+        for (auto& d : net.pend[u"rut"_s]) d.reject(util::JsError(u"超时"_s));
+        QVERIFY(t.done());
+        const OJson out = t.result();
+        QCOMPARE(js::num(out.get(u"rows"_s)->items[1].get(u"last"_s)), 15.0);
+        QVERIFY(js::nullish(out.get(u"rows"_s)->items[0].get(u"last"_s)));
+    }
+
+    void extrasNeedFetcher() {
+        mc::clearMacroCache();
+        const auto t = mc::macroExtras({});
+        QVERIFY(t.done());
+        QVERIFY(bool(t.error()));
+    }
+
     void tables() {
         OJson syms = js::array(mc::macroSymbols());
         QCOMPARE(js::stringify(syms), js::stringify(*fx_.get(u"symbols"_s)));

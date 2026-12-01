@@ -68,6 +68,7 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "llm.test": LlmTestParamsSchema,
 
   "macro.board": MacroBoardParamsSchema,
+  "macro.extras": MacroBoardParamsSchema,
 
   "events.list": EventsListParamsSchema,
   "events.set_config": EventsSetConfigParamsSchema,

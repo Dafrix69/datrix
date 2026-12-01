@@ -23,7 +23,7 @@ import type {
 import type { FollowSetTokenParams, FollowStatus } from "./follow.js";
 import type { IntelDossier, IntelDossierParams, IntelFeed, IntelFeedParams } from "./intel.js";
 import type { LlmCatalog, LlmPatchParams, LlmTestParams, LlmTestResult } from "./llm.js";
-import type { MacroBoard, MacroBoardParams } from "./macro.js";
+import type { MacroBoard, MacroBoardParams, MacroExtras } from "./macro.js";
 import type {
   BacktestParseRulesParams, BacktestRunParams, BacktestRunResult, BacktestStrategy, BacktestSweepParams,
   BacktestSweepResult, CustomRules,
@@ -121,6 +121,8 @@ export interface RpcMethods {
   "llm.test": { params: LlmTestParams; result: LlmTestResult };
 
   "macro.board": { params: MacroBoardParams; result: MacroBoard };
+  /** 行情带的补充格:只走公开源,一分钟缓存;只读 */
+  "macro.extras": { params: MacroBoardParams; result: MacroExtras };
 
   /** 重要事件:内置日程 + 公开日历 + 自定义(docs/features/events.md)。只读;口径与自定义事件存本地偏好表 */
   "events.list": { params: EventsListParams; result: EventsList };

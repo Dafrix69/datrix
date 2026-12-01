@@ -29,7 +29,7 @@ const LaneTable& defaultLaneTable() {
         // 界面每几秒自动打一次的周期轮询(对应 Python _LOW_PRIORITY_METHODS)。
         // 引擎仍是顺序执行,这里只做"插队":用户亲手发的请求先于轮询处理,
         // 否则「解析并校验」会排在 macro.board / tracker.reconcile 后面。
-        t.low = {u"system.status"_s, u"macro.board"_s, u"alerts.poll"_s, u"pending.poll"_s, u"positions.list"_s, u"sectors.quotes"_s, u"pa.analyze"_s, u"book.snapshot"_s};
+        t.low = {u"system.status"_s, u"macro.board"_s, u"alerts.poll"_s, u"pending.poll"_s, u"positions.list"_s, u"sectors.quotes"_s, u"pa.analyze"_s, u"book.snapshot"_s, u"macro.extras"_s};
         // 本地道:同步的本地库 / 配置读写,来了就答,不排队——删一行成分股是一次 SQLite 写,没道理排在等网络的行情请求后面。
         t.local = {
             u"system.status"_s,
@@ -78,6 +78,8 @@ const LaneTable& defaultLaneTable() {
             u"options.spot"_s,
             // 蝶式入场助手:读剧本快照、日线缓存与两条期权墙(60 秒缓存),只给建议;面板看得见时一分钟一次
             u"options.entry_assist"_s,
+            // 行情带的补充格:只取公开源(一分钟缓存),不碰券商;界面一分钟一次
+            u"macro.extras"_s,
             // 重要事件的清单:从没拉到过日历源时同步等它(最多 8 秒),不该挡下单
             u"events.list"_s,
             // 信息链路:读本地库合成时间线,消息上"此刻的价"按批读已订着的行情;档案多读一次持仓(常驻缓存)

@@ -47,6 +47,25 @@ export interface MacroBoard {
   live_count: number;
 }
 
+/**
+ * macro.extras:行情带的补充格(罗素 2000 / VIX 9 日 / VIX 1 日)。只走公开源,不订 TWS 行情;和 macro.board 的七格分开取、分开缓存。
+ * 口径见 docs/features/macro-board.md「补充格」。
+ */
+export interface MacroExtraRow extends MacroRow {
+  /** 恒为 null:公开源给的基准(chartPreviousClose)在 5 天窗口的请求里不是昨收,不拿它算涨跌幅 */
+  change_pct: null;
+  /** 恒为 true:这一格没有接 TWS,界面据此写「公开源」 */
+  public_only: boolean;
+  /** 界面上排在哪一格后面(七格或另一格补充格的 key);那一格不在时排到最后 */
+  after: string;
+}
+
+export interface MacroExtras {
+  rows: MacroExtraRow[];
+  /** 生成时刻(**秒**) */
+  at: number;
+}
+
 export interface MacroBoardParams {
   /** 用户点了强制刷新:这一轮同步等新值,不吃缓存 */
   force?: boolean;

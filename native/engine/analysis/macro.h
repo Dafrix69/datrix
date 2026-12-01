@@ -37,6 +37,20 @@ struct BoardOptions {
 };
 util::Task<util::OJson> macroBoard(BoardOptions options);
 
+/// 行情带的补充格(VIX 9 日 / VIX 1 日 / 罗素 2000):只走公开源,不订 TWS 行情;和 MACRO_SYMBOLS 那七格分开,那七格的口径与基线不动。
+/// 每项 { key, label, fmt, after }:after = 界面上排在哪一格(七格里的 key)后面
+const QList<util::OJson>& extraSymbols();
+struct ExtrasOptions {
+    std::optional<double> timeout;  // 秒,缺省 6
+    bool force = false;
+    Fetcher fetcher;
+    /// 秒;空 = Date.now() / 1000
+    std::function<double()> now;
+};
+/// change_pct 恒为 null(公开源给的基准不是昨收,见 docs/features/macro-board.md)。
+/// { rows: [{ key, label, fmt, last, change_pct, source: "public", instrument: null, public_only: true, after, cached?, refreshing?, stale?, error? }], at }
+util::Task<util::OJson> macroExtras(ExtrasOptions options);
+
 util::Task<std::optional<double>> publicIndexPrice(QString symbol, double timeout, Fetcher fetcher);
 /// {代码: {last, change_pct, error?}}。TS 是 Promise.all 并发取,回包的键按各只取完的先后(微任务的拍数)排;这里按给的先后。
 /// 同一个代码给两遍时 TS 两遍都去取(都没命中缓存),这里第二遍可能命中第一遍刚存的——调用方的清单是写死的、不重复
