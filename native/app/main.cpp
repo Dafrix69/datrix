@@ -40,7 +40,6 @@
 #include "util/run_marker.h"
 #include "shell/review_controller.h"
 #include "shell/performance_controller.h"
-#include "shell/intel_controller.h"
 #include "shell/access_controller.h"
 #include "shell/settings_controller.h"
 #include "shell/about_controller.h"
@@ -450,12 +449,8 @@ int main(int argc, char* argv[]) {
     shell::TerrainController terrainPage(&bridge);
     shell::FlyController flyPage(&flyStore, &spot, &store, &events, &playbook, &composer);
     shell::QualityStore quality(&bridge, &store, &alerter);
-    shell::IntelStore intel(&bridge, &alerter, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &playbook, [&playbook](const QString& name, const QJsonValue& data) { playbook.onEngineEvent(name, data); });
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &quality, [&quality](const QString& name, const QJsonValue& data) { quality.onEngineEvent(name, data); });
-    QObject::connect(&engine, &shell::EngineClient::engineEvent, &intel, [&intel](const QString& name, const QJsonValue& data) { intel.onEngineEvent(name, data); });
-    // 情报页、档案抽屉、⌘K 查标的:状态都在上面那份 IntelStore,这里只摆成模型(页面自己的只有关键字)
-    shell::IntelController intelPage(&intel, &store);
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &alerts, [&alerts](const QString& name, const QJsonValue& data) { alerts.onEngineEvent(name, data); });
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &events, [&events](const QString& name, const QJsonValue&) { events.onEngineEvent(name); });
     // 条款文本:开发时读仓库里的 docs/legal/,打包后读 .app 里的 Resources/legal
@@ -583,7 +578,6 @@ int main(int argc, char* argv[]) {
                               {u"recordsPage"_s, QVariant::fromValue<QObject*>(withEngine ? &recordsPage : nullptr)},
                               {u"reviewPage"_s, QVariant::fromValue<QObject*>(withEngine ? &reviewPage : nullptr)},
                               {u"performancePage"_s, QVariant::fromValue<QObject*>(withEngine ? &performancePage : nullptr)},
-                              {u"intelPage"_s, QVariant::fromValue<QObject*>(withEngine ? &intelPage : nullptr)},
                               {u"accessPage"_s, QVariant::fromValue<QObject*>(withEngine ? &accessPage : nullptr)},
                               {u"desktopShell"_s, QVariant::fromValue<QObject*>(&desktop)},
                               {u"settingsPage"_s, QVariant::fromValue<QObject*>(withEngine ? &settingsPage : nullptr)},
@@ -596,7 +590,6 @@ int main(int argc, char* argv[]) {
                               {u"spot"_s, QVariant::fromValue<QObject*>(withEngine ? &spot : nullptr)},
                               {u"playbook"_s, QVariant::fromValue<QObject*>(withEngine ? &playbook : nullptr)},
                               {u"quality"_s, QVariant::fromValue<QObject*>(withEngine ? &quality : nullptr)},
-                              {u"intel"_s, QVariant::fromValue<QObject*>(withEngine ? &intel : nullptr)},
                               {u"updates"_s, QVariant::fromValue<QObject*>(&updates)},
                               // 自检不读不写同意记录:没有引擎就没有钱路径,也不该把同意页挡在第一帧上
                               {u"consent"_s, QVariant::fromValue<QObject*>(withEngine ? &consentModel : nullptr)},
@@ -622,13 +615,9 @@ int main(int argc, char* argv[]) {
         quality.seeing = seeing;
         // 原版挂在主窗口上(document.hasFocus() / window 'focus'):确认框、提醒小窗拿到焦点不算
         sectorsPage.windowActive = [window = QPointer<QQuickWindow>(mainWindow)] { return window && window->isActive(); };
-        QObject::connect(qApp, &QGuiApplication::focusWindowChanged, &sectorsPage, [&sectorsPage, &intelPage, window = QPointer<QQuickWindow>(mainWindow)](QWindow* w) {
-            if (w && w == window) {
-                sectorsPage.windowFocused();
-                intelPage.windowFocused();
-            }
+        QObject::connect(qApp, &QGuiApplication::focusWindowChanged, &sectorsPage, [&sectorsPage, window = QPointer<QQuickWindow>(mainWindow)](QWindow* w) {
+            if (w && w == window) sectorsPage.windowFocused();
         });
-        intel.seeing = seeing;
         desktop.attach(mainWindow);
     }
 
@@ -644,7 +633,6 @@ int main(int argc, char* argv[]) {
         spot.start();
         playbook.start();
         quality.start();
-        intel.start();
         llm.load();
         records.load();
         pendingList.load();
@@ -668,8 +656,7 @@ int main(int argc, char* argv[]) {
             spot.start();
             playbook.start();
             quality.start();
-            intel.start();
-        llm.load();
+            llm.load();
         records.load();
         pendingList.load();
             updates.start(support.appInfo().value(u"dev"_s).toBool());

@@ -27,7 +27,6 @@ const QSet<QString>& allowedRpc() {
         u"keychain.set"_s, u"data.export"_s, u"data.backups"_s, u"data.backup"_s,
         u"follow.status"_s, u"follow.set_token"_s, u"follow.reconnect"_s,
         u"events.list"_s, u"events.set_config"_s, u"events.add"_s, u"events.remove"_s,
-        u"intel.feed"_s, u"intel.dossier"_s,
     };
     return set;
 }

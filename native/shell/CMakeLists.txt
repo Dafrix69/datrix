@@ -37,7 +37,6 @@ qt_add_library(ibkr_shell STATIC
     spot_store.h spot_store.cpp
     playbook_format.h playbook_format.cpp
     checklist_rules.h checklist_rules.cpp checklist_store.h checklist_store.cpp
-    intel_rules.h intel_rules.cpp
     feed_stores.h feed_stores.cpp
     update_store.h update_store.cpp
     track_rules.h track_rules.cpp
@@ -68,8 +67,6 @@ qt_add_library(ibkr_shell STATIC
     review_controller.h review_controller.cpp
     performance_rules.h performance_rules.cpp
     performance_controller.h performance_controller.cpp
-    intel_page_rules.h intel_page_rules.cpp
-    intel_controller.h intel_controller.cpp
     access_rules.h access_rules.cpp
     settings_rules.h settings_rules.cpp
     settings_controller.h settings_controller.cpp

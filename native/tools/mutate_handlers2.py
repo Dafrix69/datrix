@@ -24,7 +24,7 @@ from collections import Counter
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # IBKR-Assistant
 DOMAINS = {
-    "small": (["events.cpp", "intel.cpp", "follow.cpp"], ["tst_h2_small"]),
+    "small": (["events.cpp", "follow.cpp"], ["tst_h2_small"]),
     "quality": (["quality.cpp", "alerts.cpp"], ["tst_h2_quality"]),
     "sectors": (["sectors.cpp"], ["tst_h2_sectors"]),
     "review": (["review.cpp"], ["tst_h2_review"]),

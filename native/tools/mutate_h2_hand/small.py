@@ -7,8 +7,6 @@ H = [
     ("events.cpp", "{u\"deleted\"_s, js::S(id)}", "{u\"deleted\"_s, js::S(QString())}"),
     ("events.cpp", "{u\"event\"_s, ports_.events().add(params)}", "{u\"event\"_s, js::Null()}"),
     ("events.cpp", "{u\"config\"_s, ports_.events().setConfig(js::copyOrNull(js::prop(&params, u\"config\"_s)))}", "{u\"config\"_s, js::Null()}"),
-    ("intel.cpp", "ports_.intel().feed(std::move(p))", "ports_.intel().dossier(std::move(p))"),
-    ("intel.cpp", "ports_.intel().dossier(std::move(p))", "ports_.intel().feed(std::move(p))"),
     ("follow.cpp", "parts.size() == 3 &&", "parts.size() >= 3 &&"),
     ("follow.cpp", "tokenPart(parts[0], 20)", "tokenPart(parts[0], 19)"),
     ("follow.cpp", "tokenPart(parts[1], 4)", "tokenPart(parts[1], 3)"),

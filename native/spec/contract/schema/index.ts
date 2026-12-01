@@ -17,7 +17,6 @@ import {
 } from "./connection.js";
 import { EventsAddParamsSchema, EventsListParamsSchema, EventsRemoveParamsSchema, EventsSetConfigParamsSchema } from "./events.js";
 import { FollowSetTokenParamsSchema } from "./follow.js";
-import { IntelDossierParamsSchema, IntelFeedParamsSchema } from "./intel.js";
 import { InstructionSubmitParamsSchema } from "./instruction.js";
 import { EarningsParamsSchema } from "./sectors.js";
 import { NoParamsSchema } from "./kit.js";
@@ -63,9 +62,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "events.set_config": EventsSetConfigParamsSchema,
   "events.add": EventsAddParamsSchema,
   "events.remove": EventsRemoveParamsSchema,
-
-  "intel.feed": IntelFeedParamsSchema,
-  "intel.dossier": IntelDossierParamsSchema,
 
   "broker.catalog": NoParamsSchema,
   "broker.select": BrokerSelectParamsSchema,

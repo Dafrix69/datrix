@@ -201,8 +201,6 @@ ScrollPage {
                 SymBadge {
                     small: true; symbol: row.r.symbol || ""
                     anchors.verticalCenter: parent.verticalCenter
-                    Tip { text: row.r.symbolLink ? "打开 " + row.r.symbolLink + " 的档案" : "" }
-                    TapHandler { enabled: !!row.r.symbolLink; onTapped: if (page.controller) page.controller.dossier(row.r.symbolLink) }
                 }
                 Pill {
                     visible: !!row.r.side

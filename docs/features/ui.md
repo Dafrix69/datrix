@@ -19,7 +19,6 @@
 - 「接入」一页四个子页:TWS、富途 OpenD、账户、大模型;上次看的子页记在 `store/nav.ts`。
   旧页名(`pa` `book` `alerts` `quality` `tws` `futu` `accounts` `llm`)经 `PARENT_OF` 跳到所在的页。
 - 页面与子页清单登记在 `pages/index.ts`,共 19 个叶子页。
-- 全站共用的标的档案抽屉与 ⌘K 查标的挂在壳上(`shell/DossierHost.tsx`),见 [情报](intel.md)。
 
 | 页 | 内容 |
 |---|---|

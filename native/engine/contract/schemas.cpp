@@ -95,19 +95,6 @@ ParamsSchema instructionSubmit() {
     })->strict();
 }
 
-// ---------------------------------------------------------------- intel.ts
-ParamsSchema intelFeed() {
-    const auto kinds = zod::array(zod::enumOf({u"message"_s, u"signal"_s, u"event"_s, u"order"_s, u"idea"_s}));
-    return obj({
-        {u"symbol"_s, optional(str())},
-        {u"kinds"_s, optional(kinds)},
-        {u"held_only"_s, optional(truthyOf())},
-        {u"limit"_s, optional(num())},
-        {u"since"_s, optional(num())},
-    });
-}
-ParamsSchema intelDossier() { return obj({{u"symbol"_s, str()}, {u"limit"_s, optional(num())}}); }
-
 // ---------------------------------------------------------------- llm.ts
 zod::SchemaPtr llmInput() { return optional(recordUnknown()); }
 ParamsSchema llmPatch() { return obj({{u"llm"_s, llmInput()}})->strict(); }
@@ -342,9 +329,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"events.set_config"_s, eventsSetConfig()},
             {u"events.add"_s, eventsAdd()},
             {u"events.remove"_s, eventsRemove()},
-
-            {u"intel.feed"_s, intelFeed()},
-            {u"intel.dossier"_s, intelDossier()},
 
 
             {u"broker.catalog"_s, none},

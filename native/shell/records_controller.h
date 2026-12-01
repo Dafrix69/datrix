@@ -51,8 +51,6 @@ public:
     Q_INVOKABLE void exportAll();
     /// 蝴蝶单的「分析这笔交易」:壳去交易分析页
     Q_INVOKABLE void review(const QString& id) { emit reviewRequested(id); }
-    /// 点代码徽章:壳打开那只标的的档案
-    Q_INVOKABLE void dossier(const QString& symbol) { emit dossierRequested(symbol); }
 
     std::function<double()> now;
     QTimeZone zone = QTimeZone::systemTimeZone();
@@ -66,7 +64,6 @@ signals:
     void pageChanged();
     void detailChanged();
     void reviewRequested(const QString& id);
-    void dossierRequested(const QString& symbol);
 
 private:
     void rebuild();
