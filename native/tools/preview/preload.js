@@ -57,11 +57,6 @@ contextBridge.exposeInMainWorld('dafri', {
   setPoolWatch: (symbol, patch) =>
     ipcRenderer.invoke('rpc', { method: 'pool.set_watch', params: { symbol, ...patch } }),
 
-  // ---- 扫描器:RS 强度 / 拐点筛选 / 极值偏离(纯计算,只读)-------------------
-  screenerRs: (spec) => ipcRenderer.invoke('rpc', { method: 'screener.rs', params: spec }),
-  screenerInflection: (spec) => ipcRenderer.invoke('rpc', { method: 'screener.inflection', params: spec }),
-  screenerDeviation: (spec) => ipcRenderer.invoke('rpc', { method: 'screener.deviation', params: spec }),
-  screenerLeaders: (spec) => ipcRenderer.invoke('rpc', { method: 'screener.leaders', params: spec }),
   appInfo: () => ipcRenderer.invoke('app-info'),
   // 新版本检查:主进程去 GitHub 读公开的发布信息(见 update-check.js),这里只转一个 force 布尔
   checkUpdate: (force) => ipcRenderer.invoke('update-check', { force: Boolean(force) }),

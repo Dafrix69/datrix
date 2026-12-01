@@ -1,4 +1,4 @@
-// market 组(maTouch / alerts / macro / leaders / market / signalOutcomes / anomaly)共用的几样 JS 行为。
+// market 组(maTouch / alerts / macro / market / signalOutcomes / anomaly)共用的几样 JS 行为。
 //   · jsSort:Array.prototype.sort(comparefn)。V8 是 TimSort;比较函数前后一致时任何稳定排序结果都一样,
 //     不一致时(比较函数回 NaN:`a.price - b.price` 里有 NaN 的价,V8 当 0 用)结果看算法。这里不到 64 个的照 V8 那一套走
 //     (不到 8 个只做 BinaryInsertionSort,8 个起 CountAndMakeRun + BinaryInsertionSort,third_party/v8/builtins/array-sort.tq),64 个起用 std::stable_sort

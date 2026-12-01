@@ -195,33 +195,6 @@ private slots:
         }
     }
 
-    // 扫描页接上了:点「扫描」后标签卡、表、榜首那只的极值偏离都出来了,再筛一遍强势股;QML 没报警告
-    void screenerScans() {
-        if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");
-        QTemporaryDir userData;
-        QFile consent(userData.filePath(QStringLiteral("consent.json")));
-        QVERIFY(consent.open(QIODevice::WriteOnly));
-        consent.write(QStringLiteral(R"({"accepted":[{"version":"%1","at":"2026-10-18T05:00:00.000Z","app_version":"test"}]})").arg(QLatin1StringView(ibkr::shell::kTermsVersion)).toUtf8());
-        consent.close();
-        const QString dump = userData.filePath(QStringLiteral("screener.json"));
-        QProcess app;
-        app.setProcessEnvironment(safeEnv(userData.path()));
-        app.start(QStringLiteral(IBKR_APP_PATH), {QStringLiteral("--engine"), QStringLiteral("preview"), QStringLiteral("--open"), QStringLiteral("page:screener@500#form:scan-leaders"),
-                                                  QStringLiteral("--screenshot"), userData.filePath(QStringLiteral("screener.png")), QStringLiteral("--dump-texts"), dump});
-        QVERIFY2(app.waitForStarted(5000), qPrintable(app.errorString()));
-        QVERIFY(app.waitForFinished(40000));
-        const QByteArray err = app.readAllStandardError();
-        QVERIFY2(app.exitCode() == 0, err.constData());
-        QVERIFY2(!err.contains("QML 报了"), err.constData());
-        QFile texts(dump);
-        QVERIFY(texts.open(QIODevice::ReadOnly));
-        const QString all = QString::fromUtf8(texts.readAll());
-        QVERIFY2(all.contains(QStringLiteral("仅供研究,不构成投资建议")), err.constData());
-        QVERIFY(all.contains(QStringLiteral("大盘:承压")));
-        QVERIFY(all.contains(QStringLiteral("趋势模板 8/8 · 第二阶段 · VCP 放量突破枢轴 95.57")));
-        QVERIFY(all.contains(QStringLiteral("第 1 / 5 只")));
-    }
-
     // 回测页接上了:读回策略目录,填 NVDA 跑一次,结果卡片与成交明细出来;QML 没报警告
     void backtestRuns() {
         if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");

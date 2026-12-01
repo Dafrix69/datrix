@@ -60,8 +60,6 @@ Window {
     property var ideasPage: null
     /// 板块页(shell/sectors_controller)
     property var sectorsPage: null
-    /// 扫描页(shell/screener_controller)
-    property var screenerPage: null
     /// 回测页(shell/backtest_controller)
     property var backtestPage: null
     /// 交易分析页(shell/review_controller)
@@ -125,13 +123,6 @@ Window {
             // page:records#form:<记录 id>:打开那一条的单据(截图对比详情用)
             if (spec[0] === "records" && form !== "" && root.recordsPage) { Nav.navigate("records"); root.recordsPage.open(form); if (spec.length > 1) devScrollTo = Number(spec[1]); return }
             // page:board#form:feed:往通知流里推两条(看板的通知那一块接没接上,tests/tst_shell 的 boardShowsTheFeed 用)
-            // page:screener#form:scan:点「扫描」(预览引擎回 mock 的 RS 与背离,出结果后复盘榜首那只);scan-leaders 再加「筛选强势股」
-            if ((form === "scan" || form === "scan-leaders") && root.screenerPage) {
-                Nav.navigate("screener")
-                Qt.callLater(function () { root.screenerPage.run(); if (form === "scan-leaders") root.screenerPage.runLeaders() })
-                if (spec.length > 1) devScrollTo = Number(spec[1])
-                return
-            }
             // page:backtest#form:run|sweep|custom|option:填 NVDA 跑一次 / 换均线交叉扫参数 / 换自定义策略 / 换买入蝴蝶(截图对比用,同在浏览器里点一遍)
             if ((form === "run" || form === "sweep" || form === "custom" || form === "option") && spec[0] === "backtest" && root.backtestPage) {
                 Nav.navigate("backtest")
@@ -407,7 +398,6 @@ Window {
                            : Nav.current === "market" && root.marketPage ? marketPageComp
                            : Nav.current === "ideas" && root.ideasPage ? ideasPageComp
                            : Nav.current === "sectors" && root.sectorsPage ? sectorsPageComp
-                           : Nav.current === "screener" && root.screenerPage ? screenerPageComp
                            : Nav.current === "backtest" && root.backtestPage ? backtestPageComp
                            : Nav.current === "review" && root.reviewPage ? reviewPageComp
                            : Nav.current === "performance" && root.performancePage ? performancePageComp
@@ -427,10 +417,6 @@ Window {
         Component {
             id: sectorsPageComp
             SectorsPage { controller: root.sectorsPage }
-        }
-        Component {
-            id: screenerPageComp
-            ScreenerPage { controller: root.screenerPage }
         }
         Component {
             id: backtestPageComp

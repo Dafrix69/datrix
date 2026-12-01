@@ -107,7 +107,7 @@ def line_mutants(code):
     res += sub_each(code, r"numOrStr\(\)", "num()", 2)
     # 类型放宽:schema 树的每一个叶子(基本类型 / 数字串联合 / 别名)各换成 unknown(),与再各加一次 nullable
     for tok in [r"(?<![\w:])str\(\)", r"(?<![\w:])num\(\)", r"(?<![\w:])boolean\(\)", r"numberField\(\)", r"numOrStr\(\)", r"numStrNull\(\)",
-                r"ideasLimit\(\)", r"screenerNumberField\(\)", r"zod::string\(\)", r"zod::number\(\)", r"zod::boolean\(\)"]:
+                r"ideasLimit\(\)", r"zod::string\(\)", r"zod::number\(\)", r"zod::boolean\(\)"]:
         res += [(c, f"放宽 {w}") for c, w in sub_each(code, tok, "zod::unknown()", 30)]
     for tok in [r"(?<![\w:])str\(\)", r"(?<![\w:])num\(\)", r"(?<![\w:])boolean\(\)"]:
         res += [(c, f"可空 {w}") for c, w in sub_each(code, tok, "optional(zod::unknown()->nullable())" if False else "zod::unknown()->nullable()", 30)]

@@ -36,7 +36,7 @@
 
 | 想换的东西 | 现在 | 不换的原因 |
 |---|---|---|
-| 技术指标库(`trading-signals` / `technicalindicators`) | `backtest.ts` / `priceaction.ts` / `screener.ts` 里自己写的 EMA / SMA / RSI / MACD / ATR / z 分数 | 各家的平滑方式(Wilder 与 SMA 起始值)、初值、空值处理都不同,换库就是换数;这些数被黄金基线逐字节固定,还直接决定扫描页的信号 |
+| 技术指标库(`trading-signals` / `technicalindicators`) | `backtest.ts` / `priceaction.ts` 里自己写的 EMA / SMA / RSI / MACD / ATR / z 分数 | 各家的平滑方式(Wilder 与 SMA 起始值)、初值、空值处理都不同,换库就是换数;这些数被黄金基线逐字节固定 |
 | 期权定价库 | `bsPrice` / `bsGamma` / `bachelierCall` | 本来就只有十几行,erf 已经用 `@stdlib` |
 | 时区库(`luxon` / `date-fns-tz` / Temporal) | `tz.ts`(Intl 查表 + 墙钟迭代校正)与 `marketCalendar.ts` | 墙钟与时刻的换算按夏令时边界写清楚并有测试,换库只多一个依赖 |
 | 配置校验用 zod | `config.ts` 手写校验 | 每一条错误文案都进了黄金基线,换成 zod 的报错就是换掉用户看到的话 |

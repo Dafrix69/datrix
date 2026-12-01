@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""handlers2 簇(transport/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market / screener)的变异检验。
+"""handlers2 簇(transport/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market)的变异检验。
 普通模块的轻量版(提速规则):手挑的关键判断(每个文件 ~20 个,写在 tools/mutate_h2_hand/<DOMAIN>.py 的 H 里)+ 一轮机械变异的抽样;幸存者不逐个写理由,
 跑完把幸存者列出来一行带过,明显的测试缺口补用例。
 
@@ -11,7 +11,7 @@
   DOMAIN=ideas python3 native/tools/mutate_handlers2.py      # 跑
   CHECK=1 DOMAIN=ideas python3 …                             # 只核对手选锚点(原文在项目文件里恰好出现 nth 次),不编不跑
   LIST=1 …    MAX=…(机械抽样的总数,缺省 120)  ONLY='子串|子串'  OUT=结果.json  RESUME=1  SURVIVORS_FROM=a.json
-DOMAIN:small(events intel follow)quality(quality alerts)sectors ideas review market screener backtest
+DOMAIN:small(events intel follow)quality(quality alerts)sectors ideas review market backtest
 """
 import json
 import os
@@ -30,7 +30,6 @@ DOMAINS = {
     "ideas": (["ideas.cpp"], ["tst_h2_ideas"]),
     "review": (["review.cpp"], ["tst_h2_review"]),
     "market": (["market.cpp"], ["tst_h2_market"]),
-    "screener": (["screener.cpp"], ["tst_h2_screener"]),
     "backtest": (["backtest.cpp"], ["tst_h2_backtest"]),
 }
 WORK = "/Users/dafrix/Developer/ibkr/work/mut-handlers2"

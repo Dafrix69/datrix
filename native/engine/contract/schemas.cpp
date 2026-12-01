@@ -289,31 +289,6 @@ ParamsSchema reviewPerformance() {
 }
 ParamsSchema reviewSignals() { return obj({{u"days"_s, optional(num())}}); }
 
-// ---------------------------------------------------------------- screener.ts
-// 老 handler 一律过 optInt / optFloat:数字串照收,所以不写死 z.number()
-zod::SchemaPtr screenerNumberField() { return optional(numOrStr()); }
-
-ParamsSchema screenerRs() { return obj({{u"sector"_s, optional(str())}, {u"benchmark"_s, optional(str())}}); }
-ParamsSchema screenerLeaders() { return obj({{u"sector"_s, optional(str())}, {u"benchmark"_s, optional(str())}}); }
-ParamsSchema screenerInflection() {
-    return obj({
-        {u"sector"_s, optional(str())},
-        // 不是数组、空数组,都由 handler 报「timeframes 要是非空数组」,所以这里收 unknown
-        {u"timeframes"_s, unknown()},
-        {u"ma_period"_s, screenerNumberField()},
-    });
-}
-ParamsSchema screenerDeviation() {
-    return obj({
-        {u"symbol"_s, str()},
-        {u"timeframe"_s, optional(str())},
-        {u"period"_s, screenerNumberField()},
-        {u"lookback"_s, screenerNumberField()},
-        {u"smooth"_s, screenerNumberField()},
-        {u"z_extreme"_s, screenerNumberField()},
-    });
-}
-
 // ---------------------------------------------------------------- sectors.ts
 ParamsSchema sectorsAdd() { return obj({{u"name"_s, str()}}); }
 ParamsSchema sectorsId() { return obj({{u"id"_s, str()}}); }
@@ -529,11 +504,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"review.analyze"_s, reviewAnalyze()},
             {u"review.performance"_s, reviewPerformance()},
             {u"review.signals"_s, reviewSignals()},
-
-            {u"screener.rs"_s, screenerRs()},
-            {u"screener.inflection"_s, screenerInflection()},
-            {u"screener.deviation"_s, screenerDeviation()},
-            {u"screener.leaders"_s, screenerLeaders()},
 
             {u"sectors.list"_s, none},
             {u"sectors.add"_s, sectorsAdd()},

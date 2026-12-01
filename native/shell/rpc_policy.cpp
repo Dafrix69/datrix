@@ -18,7 +18,6 @@ const QSet<QString>& allowedRpc() {
         u"ideas.search"_s, u"ideas.similar_trades"_s,
         u"sectors.earnings"_s, u"sectors.list"_s, u"sectors.add"_s, u"sectors.delete"_s, u"sectors.pick"_s, u"sectors.quotes"_s,
         u"sectors.add_stock"_s, u"sectors.remove_stock"_s, u"sectors.set_tag"_s, u"pool.set_watch"_s,
-        u"screener.rs"_s, u"screener.inflection"_s, u"screener.deviation"_s, u"screener.leaders"_s,
         u"backtest.strategies"_s, u"backtest.run"_s, u"backtest.sweep"_s, u"backtest.parse_rules"_s,
         u"book.snapshot"_s, u"options.wall"_s, u"options.entry_context"_s, u"options.fly_plan"_s, u"options.iv_recorder"_s, u"options.iv_recorder_set"_s,
         u"options.spot"_s, u"options.terrain"_s, u"options.playbook"_s, u"options.playbook_set"_s, u"options.entry_assist"_s,

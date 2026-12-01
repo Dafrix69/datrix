@@ -61,7 +61,7 @@ const LaneTable& defaultLaneTable() {
         // 读道:只读的行情 / 探测 / 纯计算,最多 kReadConcurrency 个并发;彼此独立,也不碰下单状态
         t.read = {
             u"positions.list"_s, u"options.entry_context"_s, u"sectors.earnings"_s, u"sectors.quotes"_s, u"pa.analyze"_s, u"book.snapshot"_s, u"options.wall"_s, u"macro.board"_s,
-            u"screener.rs"_s, u"screener.inflection"_s, u"screener.deviation"_s, u"backtest.run"_s, u"backtest.strategies"_s, u"backtest.sweep"_s,
+            u"backtest.run"_s, u"backtest.strategies"_s, u"backtest.sweep"_s,
             u"pa.timeframes"_s, u"tws.scan"_s, u"tws.diagnose"_s, u"futu.scan"_s, u"futu.diagnose"_s,
             u"tracker.target_preview"_s,
             // 下单页的历史相似交易:读本地库,过期蝴蝶的结算价可能要取一次日线,放读道不挡下单
@@ -70,8 +70,6 @@ const LaneTable& defaultLaneTable() {
             u"review.performance"_s,
             // 信号成绩单:读本地库的信号日志,逐只取日线(10 分钟缓存),纯计算
             u"review.signals"_s,
-            // 强势股筛选:和 screener.rs 一样逐只拉日线(10 分钟缓存),纯计算
-            u"screener.leaders"_s,
             // 蝴蝶测算:取现价与三条腿的盘口 / IV(自己的行情流,不碰盯盘的),纯计算。开着自动刷新时十秒一次,不该排在交易道上
             u"options.fly_plan"_s,
             // 测算面板上的实时现价:读常驻行情流里的那一笔,界面两秒一次

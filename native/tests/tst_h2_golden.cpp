@@ -1,4 +1,4 @@
-// handlers2 簇对 golden-rpc 的进度:engine-ts/baseline/rpc 的 96 步里属于本簇的方法(ideas / sectors / screener / backtest / market / alerts 的那几十步),
+// handlers2 簇对 golden-rpc 的进度:engine-ts/baseline/rpc 的步里属于本簇的方法(ideas / sectors / backtest / market / alerts 的那几十步),
 // 在**进程内**回放——真的 RpcServer(信封、错误映射都是它的)+ makeHandlers2 + makeConcretePorts + 真的 service(PoolService / AlertsService / AnomalyService /
 // MarketDataService …,没连券商)+ 真的交易库;假大模型就是 golden-rpc.spec.ts 里那份(按 schema 的键挑回话),时钟固定在 2026-08-14 10:32 ET。
 // 归一化与比较照 tst_golden_rpc.cpp(同 golden-rpc.spec.ts)。别的域的步(settings / tracker / trading …)不在这里,除了 llm.patch 要把模型名带到配置里

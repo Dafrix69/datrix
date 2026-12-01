@@ -48,7 +48,6 @@
 #include "shell/settings_controller.h"
 #include "shell/about_controller.h"
 #include "shell/ordered_json.h"
-#include "shell/screener_controller.h"
 #include "shell/sectors_controller.h"
 #include "shell/sectors_store.h"
 #include "escape_watcher.h"
@@ -473,8 +472,6 @@ int main(int argc, char* argv[]) {
     shell::SectorsStore sectors(&bridge, &store, &alerts, &quality);
     shell::SectorsController sectorsPage(&sectors, &alerts, &quality, &store, &alerter);
     sectorsPage.measure = trackerPage.measure;
-    // 扫描页:板块读同一份 store/sectors;选中的股票池记在本机
-    shell::ScreenerController screenerPage(&bridge, &sectors, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // 回测页:策略目录、跑一次、扫参数(只碰 backtest.*)
     shell::BacktestController backtestPage(&bridge, &store);
     // 交易分析页:选中、周期、EM、类型记在本机;交易记录详情里的「分析这笔交易」交给它(页面挂上再办)
@@ -595,7 +592,6 @@ int main(int argc, char* argv[]) {
                               {u"recordsPage"_s, QVariant::fromValue<QObject*>(withEngine ? &recordsPage : nullptr)},
                               {u"marketPage"_s, QVariant::fromValue<QObject*>(withEngine ? &marketPage : nullptr)},
                               {u"ideasPage"_s, QVariant::fromValue<QObject*>(withEngine ? &ideasPage : nullptr)},
-                              {u"screenerPage"_s, QVariant::fromValue<QObject*>(withEngine ? &screenerPage : nullptr)},
                               {u"backtestPage"_s, QVariant::fromValue<QObject*>(withEngine ? &backtestPage : nullptr)},
                               {u"reviewPage"_s, QVariant::fromValue<QObject*>(withEngine ? &reviewPage : nullptr)},
                               {u"performancePage"_s, QVariant::fromValue<QObject*>(withEngine ? &performancePage : nullptr)},

@@ -38,9 +38,6 @@ import {
 import { RecordsGetParamsSchema, RecordsListParamsSchema } from "./records.js";
 import { ReviewAnalyzeParamsSchema, ReviewCandidatesParamsSchema, ReviewPerformanceParamsSchema, ReviewSignalsParamsSchema } from "./review.js";
 import {
-  ScreenerDeviationParamsSchema, ScreenerInflectionParamsSchema, ScreenerLeadersParamsSchema, ScreenerRsParamsSchema,
-} from "./screener.js";
-import {
   SectorsAddParamsSchema, SectorsAddStockParamsSchema, SectorsIdParamsSchema, SectorsRemoveStockParamsSchema,
   SectorsSetTagParamsSchema,
 } from "./sectors.js";
@@ -140,11 +137,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "review.analyze": ReviewAnalyzeParamsSchema,
   "review.performance": ReviewPerformanceParamsSchema,
   "review.signals": ReviewSignalsParamsSchema,
-
-  "screener.rs": ScreenerRsParamsSchema,
-  "screener.inflection": ScreenerInflectionParamsSchema,
-  "screener.deviation": ScreenerDeviationParamsSchema,
-  "screener.leaders": ScreenerLeadersParamsSchema,
 
   "sectors.list": NoParamsSchema,
   "sectors.add": SectorsAddParamsSchema,
