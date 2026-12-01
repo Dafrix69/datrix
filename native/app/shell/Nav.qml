@@ -14,7 +14,6 @@ QtObject {
             { key: "tracker", icon: "sf-target", label: "持仓追踪", badge: "" } ] },
         { key: "research", title: "研究", bottom: false, items: [
             { key: "sectors", icon: "sf-squares", label: "板块", badge: "anomaly" },
-            { key: "backtest", icon: "sf-chart", label: "回测", badge: "" },
             { key: "review", icon: "sf-review", label: "交易分析", badge: "" },
             { key: "performance", icon: "sf-gauge", label: "绩效体检", badge: "" },
             // 放在研究组末尾:⌘1…9 按侧栏顺序切页,前九项不动

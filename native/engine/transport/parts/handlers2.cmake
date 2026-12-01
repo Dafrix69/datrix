@@ -12,7 +12,6 @@ target_sources(ibkr_transport PRIVATE
     transport/handlers/events.h transport/handlers/events.cpp
     transport/handlers/intel.h transport/handlers/intel.cpp
     transport/handlers/alerts.h transport/handlers/alerts.cpp
-    transport/handlers/backtest.h transport/handlers/backtest.cpp
     transport/handlers/follow.h transport/handlers/follow.cpp
     transport/handlers/market.h transport/handlers/market.cpp
 )

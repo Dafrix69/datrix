@@ -81,7 +81,7 @@ qt_add_library(ibkr_analysis STATIC
 target_link_libraries(ibkr_analysis PUBLIC ibkr_domain)
 # analysis 层分几组同时搬:每组的源文件列在 analysis/parts/<组>.cmake 里(target_sources),各改各的,不碰这个文件
 if(NOT IBKR_SKIP_PARTS)  # 分组还在搬的时候,主构建可以先不带它们(-DIBKR_SKIP_PARTS=ON)
-    foreach(part review backtest market intel sweep)
+    foreach(part review market intel sweep)
         include(${CMAKE_CURRENT_SOURCE_DIR}/analysis/parts/${part}.cmake OPTIONAL)
     endforeach()
 endif()

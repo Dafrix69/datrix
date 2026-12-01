@@ -25,10 +25,6 @@ const z::Schema& schemaByName(const QString& n) {
     if (n == u"RejectionSchema") return rejectionSchema();
     if (n == u"StockPickSchema") return stockPickSchema();
     if (n == u"SectorPicksSchema") return sectorPicksSchema();
-    if (n == u"RuleOperandSchema") return ruleOperandSchema();
-    if (n == u"RuleConditionSchema") return ruleConditionSchema();
-    if (n == u"CustomRulesSchema") return customRulesSchema();
-    if (n == u"BacktestInstrumentSchema") return backtestInstrumentSchema();
     if (n == u"ParseResultSchema") return parseResultSchema();
     throw std::logic_error("unknown schema");
 }
@@ -67,8 +63,8 @@ private slots:
             ++n;
             failed += r.success ? 0 : 1;
         }
-        QCOMPARE(n, 6612);
-        QCOMPARE(failed, 5805);
+        QCOMPARE(n, 5581);
+        QCOMPARE(failed, 4851);
     }
 
     void llmPayloads() {

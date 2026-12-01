@@ -24,10 +24,6 @@ import type { IntelDossier, IntelDossierParams, IntelFeed, IntelFeedParams } fro
 import type { LlmCatalog, LlmPatchParams, LlmTestParams, LlmTestResult } from "./llm.js";
 import type { MacroBoard, MacroBoardParams, MacroExtras } from "./macro.js";
 import type {
-  BacktestParseRulesParams, BacktestRunParams, BacktestRunResult, BacktestStrategy, BacktestSweepParams,
-  BacktestSweepResult, CustomRules,
-} from "./backtest.js";
-import type {
   FlyPlanParams, FlyPlanResult, IvRecorderSetParams, IvRecorderStatus, OptionWall, OptionsSpot, OptionsSpotParams,
   OptionsWallParams, PlaybookSetParams, PlaybookSnapshot, FlyEntryAssist,
 } from "./options.js";
@@ -65,7 +61,6 @@ import type {
 } from "./trackerloop.js";
 
 export type * from "./alerts.js";
-export type * from "./backtest.js";
 export type * from "./connection.js";
 export type * from "./events.js";
 export type * from "./intel.js";
@@ -118,13 +113,6 @@ export interface RpcMethods {
   "intel.feed": { params: IntelFeedParams; result: IntelFeed };
   /** 一只标的的档案:现价、持仓、追踪、在途单、价位、异动、板块、想法、接下来的事件、信号条数、时间线 */
   "intel.dossier": { params: IntelDossierParams; result: IntelDossier };
-
-  "backtest.strategies": { params: NoParams; result: { strategies: BacktestStrategy[] } };
-  "backtest.run": { params: BacktestRunParams; result: BacktestRunResult };
-  /** 参数网格 × 样本内 / 样本外 × 滚动前推;纯计算,不经过模型 */
-  "backtest.sweep": { params: BacktestSweepParams; result: BacktestSweepResult };
-  /** 一句话 → 条件:模型的回答过了 CustomRulesSchema 复验才回来 */
-  "backtest.parse_rules": { params: BacktestParseRulesParams; result: { rules: CustomRules } };
 
   "broker.catalog": { params: NoParams; result: BrokerCatalog };
   "broker.select": { params: BrokerSelectParams; result: BrokerSelectResult };

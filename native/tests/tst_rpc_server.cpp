@@ -8,6 +8,7 @@
 // 每个场景一个新的 RpcServer;一批行同步喂进 handleLine(= TS 里同一个 chunk 在 readline 里同步派发),再让事件循环转到 serve 收尾。
 #include "js_fixture.h"
 #include "contract/registry.h"
+#include "contract/kit.h"
 #include "transport/contract_methods.h"
 #include "transport/rpc_server.h"
 #include "util/jsvalue.h"
@@ -61,6 +62,7 @@ void registerStubs(RpcServer& s) {
     s.lanes().read.insert(u"pa.analyze"_s);
     s.lanes().read.insert(u"book.snapshot"_s);
     later(u"pa.analyze"_s, 800, lane(u"read"_s, {{u"n"_s, js::N(1)}}));
+    s.lanes().read.insert(u"backtest.strategies"_s);
     later(u"backtest.strategies"_s, 150, lane(u"read"_s, {{u"n"_s, js::N(2)}}));
     later(u"book.snapshot"_s, 160, lane(u"read"_s, {{u"n"_s, js::N(3)}}));
     later(u"options.wall"_s, 170, lane(u"read"_s, {{u"n"_s, js::N(4)}}));
@@ -107,6 +109,14 @@ void registerStubs(RpcServer& s) {
 void registerContract(RpcServer& s) {
     for (const contract::MethodSpec& spec : contract::methodSpecs())
         rpc::addContractMethod(s, spec.name, [name = spec.name](const OJson&) -> OJson { throw util::JsError(u"不该走到 handler:%1"_s.arg(name)); });
+    // wire 场景用 backtest.sweep 测试契约参数校验(-32602):真方法表已删 backtest.*,这里合成登记
+    s.lanes().read.insert(u"backtest.sweep"_s);
+    const contract::ParamsSchema btSweep = contract::obj({{u"symbols"_s, contract::zod::array(contract::zod::string())}});
+    s.addOJson(u"backtest.sweep"_s, [btSweep](const OJson& params) -> OJson {
+        const contract::zod::SafeParse parsed = contract::zod::safeParse(*btSweep, &params);
+        if (!parsed.success) throw util::RpcError(-32602, u"backtest.sweep 的参数不对:%1"_s.arg(contract::describeIssue(parsed.issues)));
+        throw util::JsError(u"不该走到 handler:backtest.sweep"_s);
+    });
 }
 
 QByteArray fromBase64(const QString& b64) { return QByteArray::fromBase64(b64.toLatin1()); }

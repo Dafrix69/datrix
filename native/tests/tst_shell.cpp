@@ -137,32 +137,6 @@ private slots:
         }
     }
 
-    // 回测页接上了:读回策略目录,填 NVDA 跑一次,结果卡片与成交明细出来;QML 没报警告
-    void backtestRuns() {
-        if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");
-        QTemporaryDir userData;
-        QFile consent(userData.filePath(QStringLiteral("consent.json")));
-        QVERIFY(consent.open(QIODevice::WriteOnly));
-        consent.write(QStringLiteral(R"({"accepted":[{"version":"%1","at":"2026-10-18T05:00:00.000Z","app_version":"test"}]})").arg(QLatin1StringView(ibkr::shell::kTermsVersion)).toUtf8());
-        consent.close();
-        const QString dump = userData.filePath(QStringLiteral("backtest.json"));
-        QProcess app;
-        app.setProcessEnvironment(safeEnv(userData.path()));
-        app.start(QStringLiteral(IBKR_APP_PATH), {QStringLiteral("--engine"), QStringLiteral("preview"), QStringLiteral("--open"), QStringLiteral("page:backtest@600#form:run"),
-                                                  QStringLiteral("--screenshot"), userData.filePath(QStringLiteral("backtest.png")), QStringLiteral("--dump-texts"), dump});
-        QVERIFY2(app.waitForStarted(5000), qPrintable(app.errorString()));
-        QVERIFY(app.waitForFinished(40000));
-        const QByteArray err = app.readAllStandardError();
-        QVERIFY2(app.exitCode() == 0, err.constData());
-        QVERIFY2(!err.contains("QML 报了"), err.constData());
-        QFile texts(dump);
-        QVERIFY(texts.open(QIODevice::ReadOnly));
-        const QString all = QString::fromUtf8(texts.readAll());
-        QVERIFY2(all.contains(QStringLiteral("交易统计(已平仓 4 笔 / 共 4 笔)")), err.constData());
-        QVERIFY(all.contains(QStringLiteral("净值曲线(起点 = 1.0)")));
-        QVERIFY(all.contains(QStringLiteral("Sharpe / Sortino 按逐日净值算,无风险利率按 0、一年 252 个交易日")));
-    }
-
     // 交易分析页接上了:读回候选,点「分析」,蝶的复盘出来;QML 没报警告
     void reviewAnalyzes() {
         if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");
