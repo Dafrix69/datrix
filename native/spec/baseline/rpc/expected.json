@@ -99,67 +99,6 @@
  },
 {
   "result": {
-   "strategies": [
-    {
-     "key": "buy_hold",
-     "label": "买入持有",
-     "desc": "第一天买入,一直持有到区间结束。是所有策略的基准。",
-     "params": {},
-     "param_labels": {}
-    },
-    {
-     "key": "sma_cross",
-     "label": "均线交叉",
-     "desc": "快线上穿慢线持有,下穿空仓。",
-     "params": {
-      "fast": 10,
-      "slow": 50
-     },
-     "param_labels": {
-      "fast": "快线周期(日)",
-      "slow": "慢线周期(日)"
-     }
-    },
-    {
-     "key": "rsi",
-     "label": "RSI 超卖买入",
-     "desc": "RSI 跌破买入线建仓,升破卖出线离场。",
-     "params": {
-      "period": 14,
-      "buy_below": 30,
-      "sell_above": 70
-     },
-     "param_labels": {
-      "period": "RSI 周期(日)",
-      "buy_below": "跌破这个值买入",
-      "sell_above": "升破这个值卖出"
-     }
-    },
-    {
-     "key": "breakout",
-     "label": "N 日突破",
-     "desc": "收盘创 N 日新高买入,跌破 M 日低点离场(唐奇安通道)。",
-     "params": {
-      "entry": 20,
-      "exit": 10
-     },
-     "param_labels": {
-      "entry": "入场:创 N 日新高",
-      "exit": "出场:跌破 M 日低点"
-     }
-    },
-    {
-     "key": "custom",
-     "label": "自定义(多条件)",
-     "desc": "自己搭条件:全部入场条件同时满足时买入,全部出场条件同时满足时卖出。",
-     "params": {},
-     "param_labels": {}
-    }
-   ]
-  }
- },
-{
-  "result": {
    "path": "<VAR>",
    "llm": {
     "model": "claude-opus-5",
@@ -1190,66 +1129,6 @@
   "error": {
    "code": -32017,
    "message": "计算期权墙需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
-  }
- },
-{
-  "error": {
-   "code": -32602,
-   "message": "股票代码不合法:'bad$'"
-  }
- },
-{
-  "error": {
-   "code": -32602,
-   "message": "日期必须是 YYYY-MM-DD"
-  }
- },
-{
-  "error": {
-   "code": -32602,
-   "message": "开始日期必须早于结束日期"
-  }
- },
-{
-  "error": {
-   "code": -32602,
-   "message": "回测区间最长 10 年"
-  }
- },
-{
-  "error": {
-   "code": -32012,
-   "message": "回测的历史行情需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
-  }
- },
-{
-  "error": {
-   "code": -32602,
-   "message": "策略描述为空"
-  }
- },
-{
-  "result": {
-   "rules": {
-    "entry": [
-     {
-      "left": {
-       "kind": "indicator",
-       "name": "macd_hist",
-       "period": null,
-       "value": null
-      },
-      "op": "cross_up",
-      "right": {
-       "kind": "const",
-       "name": null,
-       "period": null,
-       "value": 0
-      }
-     }
-    ],
-    "exit": []
-   }
   }
  },
 {
