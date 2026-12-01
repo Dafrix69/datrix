@@ -1,5 +1,5 @@
 [
- {
+{
   "result": {
    "prompt_version": "v1.8.0",
    "prompt_fingerprint": "5a368bc6d0919d8e",
@@ -30,7 +30,7 @@
    ]
   }
  },
- {
+{
   "result": {
    "protocol": "1.0",
    "now_et": "<VAR>",
@@ -97,7 +97,7 @@
    }
   }
  },
- {
+{
   "result": {
    "strategies": [
     {
@@ -158,7 +158,7 @@
    ]
   }
  },
- {
+{
   "result": {
    "timeframes": [
     {
@@ -207,7 +207,7 @@
    "min_interval": 15
   }
  },
- {
+{
   "result": {
    "path": "<VAR>",
    "llm": {
@@ -314,19 +314,19 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32006,
    "message": "账户与连接配置不允许从界面修改:accounts"
   }
  },
- {
+{
   "error": {
    "code": -32007,
    "message": "配置校验失败,已回滚:limits.max_order_notional 不能小于 0.01(收到 -1.0)"
   }
  },
- {
+{
   "result": {
    "path": "<VAR>",
    "llm": {
@@ -433,13 +433,13 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "不允许修改的字段:bogus"
   }
  },
- {
+{
   "result": {
    "providers": [
     {
@@ -492,7 +492,7 @@
    "key_configured": "<VAR>"
   }
  },
- {
+{
   "result": {
    "providers": [
     {
@@ -545,44 +545,44 @@
    "key_configured": "<VAR>"
   }
  },
- {
+{
   "result": {
    "engaged": false,
    "reason": "",
    "at": "<VAR>"
   }
  },
- {
+{
   "result": {
    "engaged": true,
    "cancelled": 0
   }
  },
- {
+{
   "result": {
    "engaged": true,
    "reason": "契约测试",
    "at": "<VAR>"
   }
  },
- {
+{
   "result": {
    "engaged": false
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "指令为空"
   }
  },
- {
+{
   "error": {
    "code": -32004,
    "message": "尚未连接TWS / IB Gateway,拒绝执行。"
   }
  },
- {
+{
   "result": {
    "submitted": [],
    "queued": [],
@@ -635,7 +635,7 @@
    "executed": false
   }
  },
- {
+{
   "result": {
    "executed": false,
    "llm": {
@@ -715,19 +715,19 @@
    ]
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "账户别名 '长线' 不在别名表中(可用:模拟、主账户)。"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "accounts 必须是账户别名数组"
   }
  },
- {
+{
   "result": {
    "records": [
     {
@@ -851,18 +851,18 @@
    ]
   }
  },
- {
+{
   "error": {
    "code": -32005,
    "message": "记录不存在"
   }
  },
- {
+{
   "result": {
    "pending": []
   }
  },
- {
+{
   "result": {
    "idea": {
     "id": "<ID>",
@@ -877,7 +877,7 @@
    }
   }
  },
- {
+{
   "result": {
    "idea": {
     "id": "<ID>",
@@ -906,7 +906,7 @@
    }
   }
  },
- {
+{
   "result": {
    "ideas": [
     {
@@ -937,37 +937,37 @@
    ]
   }
  },
- {
+{
   "result": {
    "id": "<ID>",
    "status": "done"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "未知想法状态:nope"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "缺少想法 id"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "没有可总结的想法。先把几条想法归档或标记完成,再来总结。"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "未知总结范围:nope(可选:archived、done、all)"
   }
  },
- {
+{
   "result": {
    "digest": {
     "id": "<ID>",
@@ -996,7 +996,7 @@
    }
   }
  },
- {
+{
   "result": {
    "digests": [
     {
@@ -1027,7 +1027,7 @@
    ]
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1038,19 +1038,19 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "板块已存在:AI 算力"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "股票代码不合法:bad$"
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1074,7 +1074,7 @@
    }
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1088,13 +1088,13 @@
    ]
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "NVDA 不在该板块中"
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1120,7 +1120,7 @@
    "dropped": []
   }
  },
- {
+{
   "result": {
    "sectors": [
     {
@@ -1146,13 +1146,13 @@
    ]
   }
  },
- {
+{
   "result": {
    "connected": "<MACHINE>",
    "quotes": {}
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1188,7 +1188,7 @@
    }
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1218,13 +1218,13 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "TSLA 不在该板块中"
   }
  },
- {
+{
   "result": {
    "sector": {
     "id": "<ID>",
@@ -1254,85 +1254,7 @@
    }
   }
  },
- {
-  "error": {
-   "code": -32602,
-   "message": "基准只能是 SPY / QQQ"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "板块不存在:nope"
-  }
- },
- {
-  "error": {
-   "code": -32018,
-   "message": "RS 强度扫描需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "未知周期:3m(可选:1w、1d、1h、30m、15m)"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "timeframes 要是非空数组"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "确认均线周期要在 2~250 之间"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "整数参数不合法:'abc'"
-  }
- },
- {
-  "error": {
-   "code": -32018,
-   "message": "拐点筛选需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "标的代码不合法:'bad$'"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "未知周期:5m(可选:1w、1d、1h、30m、15m)"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "参数越界:均线 2~250、历史 10~500、平滑 1~50"
-  }
- },
- {
-  "error": {
-   "code": -32602,
-   "message": "极值阈值要在 0.5~5 个标准差之间"
-  }
- },
- {
-  "error": {
-   "code": -32018,
-   "message": "极值偏离需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
-  }
- },
- {
+{
   "result": {
    "deleted": "<ID>",
    "dropped": [
@@ -1342,19 +1264,19 @@
    ]
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "板块不存在:<ID>"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "标的代码不合法:'bad$'"
   }
  },
- {
+{
   "result": {
    "watch": {
     "id": "<ID>",
@@ -1375,13 +1297,13 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "已经在盯 IREN 了"
   }
  },
- {
+{
   "result": {
    "watches": [
     {
@@ -1417,41 +1339,41 @@
    "cross_confirm": "immediate"
   }
  },
- {
+{
   "result": {
    "fired": [],
    "checked": []
   }
  },
- {
+{
   "result": {
    "deleted": "<ID>"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "没有这个警告:<ID>"
   }
  },
- {
+{
   "result": {
    "tracks": []
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "没有这个追踪"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "没有这个追踪"
   }
  },
- {
+{
   "result": {
    "hosted": [],
    "blocked": [],
@@ -1472,79 +1394,79 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32018,
    "message": "读取持仓需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
   }
  },
- {
+{
   "error": {
    "code": -32014,
    "message": "读取盘口需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "股票代码不合法:'bad$'"
   }
  },
- {
+{
   "error": {
    "code": -32017,
    "message": "计算期权墙需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
   }
  },
- {
+{
   "error": {
    "code": -32015,
    "message": "实时 K 线需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "未知 K 线周期:7m(可选:1m、2m、5m、15m、30m、1h、1d)"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "股票代码不合法:'bad$'"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "日期必须是 YYYY-MM-DD"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "开始日期必须早于结束日期"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "回测区间最长 10 年"
   }
  },
- {
+{
   "error": {
    "code": -32012,
    "message": "回测的历史行情需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "策略描述为空"
   }
  },
- {
+{
   "result": {
    "rules": {
     "entry": [
@@ -1568,37 +1490,37 @@
    }
   }
  },
- {
+{
   "error": {
    "code": -32010,
    "message": "当前券商接入不是富途,无需解锁。"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "勾了「已经是 md5」,但填的不是 32 位十六进制字符串"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "只支持 ibkr、futu"
   }
  },
- {
+{
   "error": {
    "code": -32006,
    "message": "配置里还没有 富途证券(OpenD) 的连接和账户。请在 config/settings.json 里加上,再回来切换:\n{\n  \"connections\": {\n    \"futu\": {\n      \"broker\": \"futu\",\n      \"host\": \"127.0.0.1\",\n      \"port\": 11111\n    }\n  },\n  \"accounts\": [\n    {\n      \"alias\": \"富途模拟\",\n      \"account_id\": \"8801234(富途账号,一串数字)\",\n      \"is_paper\": true,\n      \"connection\": \"futu\"\n    }\n  ]\n}"
   }
  },
- {
+{
   "error": {
    "code": -32602,
    "message": "未定义的连接:nope"
   }
  },
- {
+{
   "result": {
    "current": "ibkr",
    "connected": "<MACHINE>",
@@ -1654,7 +1576,7 @@
    }
   }
  },
- {
+{
   "result": {
    "ports": "<MACHINE>",
    "apps": "<MACHINE>",
@@ -1706,7 +1628,7 @@
    "sdk_installed": "<MACHINE>"
   }
  },
- {
+{
   "result": {
    "ports": "<MACHINE>",
    "apps": "<MACHINE>",
@@ -1757,14 +1679,14 @@
    "connected": "<MACHINE>"
   }
  },
- {
+{
   "result": {
    "fired": [],
    "prices": {},
    "synced": 0
   }
  },
- {
+{
   "result": {
    "path": "<VAR>",
    "records": 5
