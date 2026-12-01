@@ -37,7 +37,6 @@
 #include "shell/wall_store.h"
 #include "shell/board_controller.h"
 #include "shell/records_controller.h"
-#include "shell/ideas_controller.h"
 #include "util/run_marker.h"
 #include "shell/backtest_controller.h"
 #include "shell/review_controller.h"
@@ -422,8 +421,6 @@ int main(int argc, char* argv[]) {
     shell::LlmStore llm(&bridge, &store);
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &llm, [&llm](const QString& name, const QJsonValue& data) { llm.onEngineEvent(name, data); });
     shell::TradeComposer composer(&bridge, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
-    // 想法页:「发到解析」把原文放进上面这个输入框
-    shell::IdeasController ideasPage(&bridge, &store, &composer);
     composer.reloadOthers = [&records, &pendingList](std::function<void()> done) {
         auto left = std::make_shared<int>(2);
         const auto one = [left, done] {
@@ -587,7 +584,6 @@ int main(int argc, char* argv[]) {
                               {u"fly"_s, QVariant::fromValue<QObject*>(withEngine ? &flyPage : nullptr)},
                               {u"board"_s, QVariant::fromValue<QObject*>(withEngine ? &boardPage : nullptr)},
                               {u"recordsPage"_s, QVariant::fromValue<QObject*>(withEngine ? &recordsPage : nullptr)},
-                              {u"ideasPage"_s, QVariant::fromValue<QObject*>(withEngine ? &ideasPage : nullptr)},
                               {u"backtestPage"_s, QVariant::fromValue<QObject*>(withEngine ? &backtestPage : nullptr)},
                               {u"reviewPage"_s, QVariant::fromValue<QObject*>(withEngine ? &reviewPage : nullptr)},
                               {u"performancePage"_s, QVariant::fromValue<QObject*>(withEngine ? &performancePage : nullptr)},

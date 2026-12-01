@@ -7,7 +7,7 @@
 import type { AnomalyEvent } from "./quality.js";
 import type { EconEvent } from "./events.js";
 import type { FollowOutcome } from "./follow.js";
-import type { Idea } from "./ideas.js";
+type Idea = Record<string, unknown>;
 import type { PositionRow } from "./positions.js";
 import type { SignalSource } from "./signals.js";
 import type { Track } from "./tracker.js";

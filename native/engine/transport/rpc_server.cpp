@@ -34,7 +34,6 @@ const LaneTable& defaultLaneTable() {
         t.local = {
             u"system.status"_s,
             u"sectors.list"_s, u"sectors.add"_s, u"sectors.delete"_s, u"sectors.add_stock"_s, u"sectors.remove_stock"_s, u"sectors.set_tag"_s,
-            u"ideas.list"_s, u"ideas.add"_s, u"ideas.update"_s, u"ideas.digests"_s, u"ideas.search"_s,
             u"records.list"_s, u"records.get"_s, u"settings.get"_s, u"breaker.state"_s, u"alerts.list"_s, u"tracker.list"_s,
             // 碰均线的设置:一次 app_prefs 写,底账按新口径重算是 tickTouch 的事
             u"alerts.set_touch_config"_s,
@@ -64,8 +63,6 @@ const LaneTable& defaultLaneTable() {
             u"backtest.run"_s, u"backtest.strategies"_s, u"backtest.sweep"_s,
             u"tws.scan"_s, u"tws.diagnose"_s, u"futu.scan"_s, u"futu.diagnose"_s,
             u"tracker.target_preview"_s,
-            // 下单页的历史相似交易:读本地库,过期蝴蝶的结算价可能要取一次日线,放读道不挡下单
-            u"ideas.similar_trades"_s,
             // 绩效体检:读本地库算账,过期蝴蝶的结算价可能要取一次日线,同上
             u"review.performance"_s,
             // 信号成绩单:读本地库的信号日志,逐只取日线(10 分钟缓存),纯计算

@@ -28,10 +28,6 @@ import type {
   BacktestSweepResult, CustomRules,
 } from "./backtest.js";
 import type {
-  Idea, IdeaDigestRow, IdeaHit, IdeasAddParams, IdeasAnalyzeParams, IdeasDigestParams, IdeasDigestsParams,
-  IdeasListParams, IdeasSearchParams, IdeasSimilarTradesParams, IdeasSimilarTradesResult, IdeasUpdateParams,
-} from "./ideas.js";
-import type {
   FlyPlanParams, FlyPlanResult, IvRecorderSetParams, IvRecorderStatus, OptionWall, OptionsSpot, OptionsSpotParams,
   OptionsWallParams, PlaybookSetParams, PlaybookSnapshot, FlyEntryAssist,
 } from "./options.js";
@@ -75,7 +71,6 @@ export type * from "./events.js";
 export type * from "./intel.js";
 export type * from "./follow.js";
 export type * from "./macro.js";
-export type * from "./ideas.js";
 export type * from "./instruction.js";
 export type * from "./llm.js";
 export type * from "./options.js";
@@ -152,16 +147,6 @@ export interface RpcMethods {
   "follow.set_token": { params: FollowSetTokenParams; result: FollowStatus };
   /** 丢掉现在的 Discord 连接重来;回执是之后的 follow.status */
   "follow.reconnect": { params: NoParams; result: FollowStatus };
-
-  "ideas.add": { params: IdeasAddParams; result: { idea: Idea } };
-  "ideas.list": { params: IdeasListParams; result: { ideas: Idea[] } };
-  "ideas.update": { params: IdeasUpdateParams; result: { id: string; status: string } };
-  /** 回执是分析写回之后的那一行 */
-  "ideas.analyze": { params: IdeasAnalyzeParams; result: { idea: Idea } };
-  "ideas.digest": { params: IdeasDigestParams; result: { digest: IdeaDigestRow } };
-  "ideas.digests": { params: IdeasDigestsParams; result: { digests: IdeaDigestRow[] } };
-  "ideas.search": { params: IdeasSearchParams; result: { hits: IdeaHit[] } };
-  "ideas.similar_trades": { params: IdeasSimilarTradesParams; result: IdeasSimilarTradesResult };
 
   "options.wall": { params: OptionsWallParams; result: OptionWall };
   /** 蝴蝶测算:开仓之前估「标的在某个时刻走到某个点位」时这只蝶值多少、赚多少。只算不下单 */

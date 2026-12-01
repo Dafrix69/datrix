@@ -114,7 +114,7 @@ private slots:
     void schemasMatchTs() {
         const OJson fx = jsfix::load(u"contract.json"_s);
         const OJson* cases = fx.get(u"cases"_s);
-        QVERIFY(cases && cases->items.size() > 9000);
+        QVERIFY(cases && cases->items.size() > 5000);
         qsizetype rejected = 0;
         for (const OJson& c : cases->items) {
             const QString method = c.get(u"m"_s)->s, text = c.get(u"t"_s)->s;

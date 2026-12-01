@@ -11,7 +11,6 @@
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
 #include "orchestrate/services/follow_service.h"
-#include "orchestrate/services/idea_semantic.h"
 #include "orchestrate/services/intel.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/market_data.h"
@@ -273,7 +272,6 @@ private slots:
         orch::FillSyncService fillSync(host);
         orch::TradeHistoryService tradeHistory(host, market, stockTrips);
         orch::SimilarContextService similarContext(host, market);
-        orch::IdeaSemanticService ideaSemantic(host);
         orch::FlyPlannerService flyPlanner(host);
         orch::IvRecorderService ivRecorder(host, flyPlanner.marks);
         orch::PlaybookService playbook(host, *flyPlanner.marks, market);
@@ -296,7 +294,6 @@ private slots:
         services.similarContext = &similarContext;
         services.stockTrips = &stockTrips;
         services.fillSync = &fillSync;
-        services.ideaSemantic = &ideaSemantic;
         services.flyPlanner = &flyPlanner;
         services.ivRecorder = &ivRecorder;
         services.playbook = &playbook;

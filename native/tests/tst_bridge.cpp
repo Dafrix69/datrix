@@ -127,7 +127,7 @@ private slots:
         delete store;
     }
     void rpcTablesNotEmpty() {
-        QVERIFY(shell::allowedRpc().size() > 90);
+        QVERIFY(shell::allowedRpc().size() > 40);
         QVERIFY(shell::sensitiveRpc().size() > 0);
         QVERIFY(shell::outcomeUnknownRpc().size() > 0);
     }

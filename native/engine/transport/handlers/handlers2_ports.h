@@ -21,7 +21,6 @@
 #include "analysis/performance.h"
 #include "contract/config_types.h"
 #include "domain/store.h"
-#include "orchestrate/services/idea_semantic.h"
 #include "orchestrate/services/market_data.h"
 #include "orchestrate/services/pool.h"
 #include "orchestrate/services/similar_context.h"
@@ -156,12 +155,6 @@ public:
     virtual bool available() = 0;
 };
 
-class IdeaSemanticOps {
-public:
-    virtual ~IdeaSemanticOps() = default;
-    virtual util::Task<std::optional<orchestrate::RankMap>> rank(QString query, QList<util::OJson> pool, orchestrate::LlmJson llm) = 0;
-};
-
 class FlyPlannerOps {
 public:
     virtual ~FlyPlannerOps() = default;
@@ -205,7 +198,6 @@ public:
     virtual SimilarContextOps& similarContext() = 0;
     virtual StockTripsOps& stockTrips() = 0;
     virtual FillSyncOps& fillSync() = 0;
-    virtual IdeaSemanticOps& ideaSemantic() = 0;
     virtual FlyPlannerOps& flyPlanner() = 0;
     virtual IvRecorderOps& ivRecorder() = 0;
     virtual PlaybookOps& playbook() = 0;

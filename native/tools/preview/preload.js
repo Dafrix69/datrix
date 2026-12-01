@@ -28,18 +28,6 @@ contextBridge.exposeInMainWorld('dafri', {
   getSettings: () => ipcRenderer.invoke('rpc', { method: 'settings.get', params: {} }),
   breakerState: () => ipcRenderer.invoke('rpc', { method: 'breaker.state', params: {} }),
 
-  // ---- 想法备忘(纯本地记录,不解析、不下单)------------------------------
-  addIdea: (text) => ipcRenderer.invoke('rpc', { method: 'ideas.add', params: { text } }),
-  listIdeas: (status) => ipcRenderer.invoke('rpc', { method: 'ideas.list', params: { status } }),
-  updateIdea: (id, status) =>
-    ipcRenderer.invoke('rpc', { method: 'ideas.update', params: { id, status } }),
-  analyzeIdea: (id) => ipcRenderer.invoke('rpc', { method: 'ideas.analyze', params: { id } }),
-  digestIdeas: (scope, focus, trades) =>
-    ipcRenderer.invoke('rpc', { method: 'ideas.digest', params: { scope, focus, trades } }),
-  listIdeaDigests: () => ipcRenderer.invoke('rpc', { method: 'ideas.digests', params: {} }),
-  searchIdeas: (filter) => ipcRenderer.invoke('rpc', { method: 'ideas.search', params: { ...filter } }),
-  similarTrades: (ticket) => ipcRenderer.invoke('rpc', { method: 'ideas.similar_trades', params: { ...ticket } }),
-
   // ---- 自定义板块 + AI 选股(展示用数据,不进下单链路)--------------------
   listSectors: () => ipcRenderer.invoke('rpc', { method: 'sectors.list', params: {} }),
   addSector: (name) => ipcRenderer.invoke('rpc', { method: 'sectors.add', params: { name } }),

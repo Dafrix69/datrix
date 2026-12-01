@@ -20,5 +20,4 @@ target_sources(ibkr_orchestrate PRIVATE
     orchestrate/services/guard_push.h orchestrate/services/guard_push.cpp
     orchestrate/services/fly_planner.h orchestrate/services/fly_planner.cpp
     orchestrate/services/iv_recorder.h orchestrate/services/iv_recorder.cpp
-    orchestrate/services/flow_recorder.h orchestrate/services/flow_recorder.cpp
-    orchestrate/services/idea_semantic.h orchestrate/services/idea_semantic.cpp)
+    orchestrate/services/flow_recorder.h orchestrate/services/flow_recorder.cpp)

@@ -5,7 +5,6 @@ target_sources(ibkr_analysis PRIVATE
     analysis/econ_calendar.h analysis/econ_calendar.cpp
     analysis/cross_market.h analysis/cross_market.cpp
     analysis/intel_items.h analysis/intel_items.cpp
-    analysis/idea_retrieval.h analysis/idea_retrieval.cpp
     analysis/open_risk.h analysis/open_risk.cpp
     analysis/assignment_risk.h analysis/assignment_risk.cpp
     analysis/guard_rules.h analysis/guard_rules.cpp

@@ -91,32 +91,6 @@ private slots:
         QVERIFY(!all.contains(QStringLiteral("暂无通知")));
     }
 
-    // 想法页接上了:进页即读(预览台的两条想法),QML 没报警告
-    void ideasListsTheMock() {
-        if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");
-        QTemporaryDir userData;
-        QFile consent(userData.filePath(QStringLiteral("consent.json")));
-        QVERIFY(consent.open(QIODevice::WriteOnly));
-        consent.write(QStringLiteral(R"({"accepted":[{"version":"%1","at":"2026-10-18T05:00:00.000Z","app_version":"test"}]})").arg(QLatin1StringView(ibkr::shell::kTermsVersion)).toUtf8());
-        consent.close();
-        const QString dump = userData.filePath(QStringLiteral("ideas.json"));
-        QProcess app;
-        app.setProcessEnvironment(safeEnv(userData.path()));
-        app.start(QStringLiteral(IBKR_APP_PATH), {QStringLiteral("--engine"), QStringLiteral("preview"), QStringLiteral("--open"), QStringLiteral("page:ideas"),
-                                                  QStringLiteral("--screenshot"), userData.filePath(QStringLiteral("ideas.png")), QStringLiteral("--dump-texts"), dump});
-        QVERIFY2(app.waitForStarted(5000), qPrintable(app.errorString()));
-        QVERIFY(app.waitForFinished(40000));
-        const QByteArray err = app.readAllStandardError();
-        QVERIFY2(app.exitCode() == 0, err.constData());
-        QVERIFY2(!err.contains("QML 报了"), err.constData());
-        QFile texts(dump);
-        QVERIFY(texts.open(QIODevice::ReadOnly));
-        const QString all = QString::fromUtf8(texts.readAll());
-        QVERIFY2(all.contains(QStringLiteral("AXTI 周五尾盘买入,量能起来了")), err.constData());
-        QVERIFY(all.contains(QStringLiteral("随手记,不解析、不下单")));
-        QVERIFY(!all.contains(QStringLiteral("还没有进行中的想法")));
-    }
-
     // 板块页:折叠时保留行情空间,展开时读得到纪律与样本范围;QML 没报警告。
     void sectorsShowsThePool_data() {
         QTest::addColumn<bool>("expanded");

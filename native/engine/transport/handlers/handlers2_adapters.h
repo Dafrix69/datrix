@@ -9,7 +9,6 @@
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
 #include "orchestrate/services/follow_service.h"
-#include "orchestrate/services/idea_semantic.h"
 #include "orchestrate/services/intel.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/market_data.h"
@@ -46,7 +45,6 @@ struct ConcreteServices {
     orchestrate::SimilarContextService* similarContext = nullptr;
     orchestrate::StockTripsService* stockTrips = nullptr;
     orchestrate::FillSyncService* fillSync = nullptr;
-    orchestrate::IdeaSemanticService* ideaSemantic = nullptr;
     orchestrate::FlyPlannerService* flyPlanner = nullptr;
     orchestrate::IvRecorderService* ivRecorder = nullptr;
     orchestrate::PlaybookService* playbook = nullptr;

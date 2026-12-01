@@ -23,7 +23,6 @@ public:
     ibkr::rpc::SimilarContextOps& similarContext() override { qFatal("NullPorts"); }
     ibkr::rpc::StockTripsOps& stockTrips() override { qFatal("NullPorts"); }
     ibkr::rpc::FillSyncOps& fillSync() override { qFatal("NullPorts"); }
-    ibkr::rpc::IdeaSemanticOps& ideaSemantic() override { qFatal("NullPorts"); }
     ibkr::rpc::FlyPlannerOps& flyPlanner() override { qFatal("NullPorts"); }
     ibkr::rpc::IvRecorderOps& ivRecorder() override { qFatal("NullPorts"); }
     ibkr::rpc::PlaybookOps& playbook() override { qFatal("NullPorts"); }

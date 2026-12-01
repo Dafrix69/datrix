@@ -6,7 +6,6 @@ target_sources(ibkr_transport PRIVATE
     transport/handlers/handlers2_support.h transport/handlers/handlers2_support.cpp
     transport/handlers/handlers2.h transport/handlers/handlers2.cpp
     transport/handlers/handlers2_adapters.h transport/handlers/handlers2_adapters.cpp
-    transport/handlers/ideas.h transport/handlers/ideas.cpp
     transport/handlers/review.h transport/handlers/review.cpp
     transport/handlers/sectors.h transport/handlers/sectors.cpp
     transport/handlers/quality.h transport/handlers/quality.cpp

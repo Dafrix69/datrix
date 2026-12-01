@@ -173,17 +173,6 @@ private:
     orchestrate::FillSyncService* s_;
 };
 
-class IdeaSemanticAdapter : public IdeaSemanticOps {
-public:
-    explicit IdeaSemanticAdapter(orchestrate::IdeaSemanticService* s) : s_(s) {}
-    Task<std::optional<orchestrate::RankMap>> rank(QString query, QList<OJson> pool, orchestrate::LlmJson llm) override {
-        return s_->rank(std::move(query), std::move(pool), std::move(llm));
-    }
-
-private:
-    orchestrate::IdeaSemanticService* s_;
-};
-
 class FlyPlannerAdapter : public FlyPlannerOps {
 public:
     explicit FlyPlannerAdapter(orchestrate::FlyPlannerService* s) : s_(s) {}
@@ -218,7 +207,7 @@ class ConcretePorts : public Handlers2Ports {
 public:
     explicit ConcretePorts(ConcreteServices s)
         : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), anomaly_(s_.anomaly), events_(s_.events), intel_(s_.intel), follow_(s_.follow), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
-          tradeHistory_(s_.tradeHistory), similar_(s_.similarContext), stockTrips_(s_.stockTrips), fillSync_(s_.fillSync), ideaSemantic_(s_.ideaSemantic),
+          tradeHistory_(s_.tradeHistory), similar_(s_.similarContext), stockTrips_(s_.stockTrips), fillSync_(s_.fillSync),
           flyPlanner_(s_.flyPlanner), ivRecorder_(s_.ivRecorder), playbook_(s_.playbook) {}
 
     domain::TradeStore& store() override { return s_.store(); }
@@ -238,7 +227,6 @@ public:
     SimilarContextOps& similarContext() override { return similar_; }
     StockTripsOps& stockTrips() override { return stockTrips_; }
     FillSyncOps& fillSync() override { return fillSync_; }
-    IdeaSemanticOps& ideaSemantic() override { return ideaSemantic_; }
     FlyPlannerOps& flyPlanner() override { return flyPlanner_; }
     IvRecorderOps& ivRecorder() override { return ivRecorder_; }
     PlaybookOps& playbook() override { return playbook_; }
@@ -256,7 +244,6 @@ private:
     SimilarContextAdapter similar_;
     StockTripsAdapter stockTrips_;
     FillSyncAdapter fillSync_;
-    IdeaSemanticAdapter ideaSemantic_;
     FlyPlannerAdapter flyPlanner_;
     IvRecorderAdapter ivRecorder_;
     PlaybookAdapter playbook_;
