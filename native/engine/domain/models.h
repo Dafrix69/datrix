@@ -44,7 +44,6 @@ const util::zod::Schema& customRulesSchema();
 const util::zod::Schema& backtestInstrumentSchema();
 const util::zod::Schema& ideaAnalysisSchema();
 const util::zod::Schema& ideaDigestSchema();
-const util::zod::Schema& paCommentSchema();
 const util::zod::Schema& parseResultSchema();
 
 /// 乘数的数值:非有限、零或负数一律按 100(乘数只会让敞口变大)

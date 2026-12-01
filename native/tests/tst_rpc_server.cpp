@@ -57,11 +57,13 @@ void registerStubs(RpcServer& s) {
     later(u"sectors.add"_s, 30, lane(u"local"_s, {{u"slow"_s, js::B(true)}}));
     sync(u"settings.get"_s, [](const OJson&) -> OJson { throw util::RpcError(-32001, u"本地道上的拒绝"_s); });
     sync(u"system.status"_s, [](const OJson&) { return js::object({{u"ok"_s, js::B(true)}}); });
+    // stub 场景借这几个名字测读道 4 并发;真方法表已删 screener.* / pa.analyze / book.snapshot,这里挂在合成 server 的道表上
+    s.lanes().read.insert(u"pa.analyze"_s);
+    s.lanes().read.insert(u"book.snapshot"_s);
     later(u"pa.analyze"_s, 800, lane(u"read"_s, {{u"n"_s, js::N(1)}}));
     later(u"backtest.strategies"_s, 150, lane(u"read"_s, {{u"n"_s, js::N(2)}}));
     later(u"book.snapshot"_s, 160, lane(u"read"_s, {{u"n"_s, js::N(3)}}));
     later(u"options.wall"_s, 170, lane(u"read"_s, {{u"n"_s, js::N(4)}}));
-    // stub 场景借这几个名字测读道 4 并发;真方法表已删 screener.*,这里挂在合成 server 的道表上
     s.lanes().read.insert(u"screener.rs"_s);
     s.lanes().read.insert(u"screener.inflection"_s);
     s.lanes().read.insert(u"screener.deviation"_s);

@@ -91,38 +91,6 @@ private slots:
         QVERIFY(!all.contains(QStringLiteral("暂无通知")));
     }
 
-    // 行情页接上了:带着标的跳过来(标的档案的「K 线」)→ 分析 → 结论卡片、图、同一只的盘口;QML 没报警告
-    void marketAnalyzesTheFocus() {
-        if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");
-        QTemporaryDir userData;
-        QFile consent(userData.filePath(QStringLiteral("consent.json")));
-        QVERIFY(consent.open(QIODevice::WriteOnly));
-        consent.write(QStringLiteral(R"({"accepted":[{"version":"%1","at":"2026-10-18T05:00:00.000Z","app_version":"test"}]})").arg(QLatin1StringView(ibkr::shell::kTermsVersion)).toUtf8());
-        consent.close();
-        const QString dump = userData.filePath(QStringLiteral("market.json"));
-        QProcess app;
-        app.setProcessEnvironment(safeEnv(userData.path()));
-        app.start(QStringLiteral(IBKR_APP_PATH), {QStringLiteral("--engine"), QStringLiteral("preview"), QStringLiteral("--open"), QStringLiteral("page:market@600#focus:nvda"),
-                                                  QStringLiteral("--screenshot"), userData.filePath(QStringLiteral("market.png")), QStringLiteral("--dump-texts"), dump});
-        QVERIFY2(app.waitForStarted(5000), qPrintable(app.errorString()));
-        QVERIFY(app.waitForFinished(40000));
-        const QByteArray err = app.readAllStandardError();
-        QVERIFY2(app.exitCode() == 0, err.constData());
-        QVERIFY2(!err.contains("QML 报了"), err.constData());
-        QFile texts(dump);
-        QVERIFY(texts.open(QIODevice::ReadOnly));
-        const QString all = QString::fromUtf8(texts.readAll());
-        // 滚到 600:结论卡片的下半、整张图、同一只盘口的头都在视线里
-        QVERIFY2(all.contains(QStringLiteral("K 线(5 分钟)")), err.constData());
-        QVERIFY(all.contains(QStringLiteral("盘口 · NVDA")));
-        // 图画出来了(不是「窗口太窄」/「数据不足」)、顶部是均线读数
-        QVERIFY(!all.contains(QStringLiteral("窗口太窄")));
-        QVERIFY(!all.contains(QStringLiteral("数据不足")));
-        QVERIFY(all.contains(QStringLiteral("MA20 ")));
-        // 标的记在本机:下次打开还是它
-        QCOMPARE(QSettings(userData.filePath(QStringLiteral("qt-settings.ini")), QSettings::IniFormat).value(QStringLiteral("market/symbol")).toString(), QStringLiteral("NVDA"));
-    }
-
     // 想法页接上了:进页即读(预览台的两条想法),QML 没报警告
     void ideasListsTheMock() {
         if (ibkr::shell::findNode().isEmpty()) QSKIP("没有 node");

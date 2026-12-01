@@ -23,7 +23,7 @@ struct NamedSchema {
     ParamsSchema schema;
 };
 
-/// PARAMS_SCHEMAS 的全部条目,次序同 schema/index.ts 里的写法(别名一样共用同一个 schema 对象:pa.comment = pa.analyze)
+/// PARAMS_SCHEMAS 的全部条目,次序同 schema/index.ts 里的写法(别名一样共用同一个 schema 对象)
 const std::vector<NamedSchema>& paramsSchemas();
 
 }  // namespace ibkr::contract

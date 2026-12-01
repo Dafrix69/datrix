@@ -37,7 +37,6 @@
 #include "shell/wall_store.h"
 #include "shell/board_controller.h"
 #include "shell/records_controller.h"
-#include "shell/market_controller.h"
 #include "shell/ideas_controller.h"
 #include "util/run_marker.h"
 #include "shell/backtest_controller.h"
@@ -409,8 +408,6 @@ int main(int argc, char* argv[]) {
     shell::RecordsController recordsPage(&bridge, &records, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     recordsPage.pickSavePath = [](const QString& title, const QString& defaultPath, const QString& filter) { return QFileDialog::getSaveFileName(nullptr, title, defaultPath, filter); };
     recordsPage.downloadsDir = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
-    // 行情页:K 线读盘与盘口(标的、周期、关注表记在同一份 ini)
-    shell::MarketController marketPage(&bridge, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // 开发与截图对比:--open chart:<n> 把 tests/fixtures/chart_scale_cases.json 的第 n 个场景放进一张图
     app::DevCharts devCharts(QDir(repo).filePath(u"native/tests/fixtures/chart_scale_cases.json"_s));
     // Esc:同原版在 window 上听 keydown,只看不拦(抽屉、对话框照样收到)
@@ -590,7 +587,6 @@ int main(int argc, char* argv[]) {
                               {u"fly"_s, QVariant::fromValue<QObject*>(withEngine ? &flyPage : nullptr)},
                               {u"board"_s, QVariant::fromValue<QObject*>(withEngine ? &boardPage : nullptr)},
                               {u"recordsPage"_s, QVariant::fromValue<QObject*>(withEngine ? &recordsPage : nullptr)},
-                              {u"marketPage"_s, QVariant::fromValue<QObject*>(withEngine ? &marketPage : nullptr)},
                               {u"ideasPage"_s, QVariant::fromValue<QObject*>(withEngine ? &ideasPage : nullptr)},
                               {u"backtestPage"_s, QVariant::fromValue<QObject*>(withEngine ? &backtestPage : nullptr)},
                               {u"reviewPage"_s, QVariant::fromValue<QObject*>(withEngine ? &reviewPage : nullptr)},

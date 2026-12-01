@@ -179,9 +179,7 @@ contextBridge.exposeInMainWorld('dafri', {
   sweepBacktest: (spec) => ipcRenderer.invoke('rpc', { method: 'backtest.sweep', params: spec }),
   parseBacktestRules: (text) =>
     ipcRenderer.invoke('rpc', { method: 'backtest.parse_rules', params: { text } }),
-  orderBook: (symbol) => ipcRenderer.invoke('rpc', { method: 'book.snapshot', params: { symbol } }),
 
-  // ---- 实时 K 线 + 价格行为分析(只读:不下单、不定价、不写配置)----------
   // ---- 期权墙 + 价位警告(只读:只算、只通知,不下单)--------------------
   optionWall: (spec) => ipcRenderer.invoke('rpc', { method: 'options.wall', params: spec }),
   // 蝴蝶测算:开仓之前估「标的在某个时刻走到某个点位」时这只蝶值多少(只算,不下单)
@@ -206,9 +204,6 @@ contextBridge.exposeInMainWorld('dafri', {
   setCrossConfirm: (mode) =>
     ipcRenderer.invoke('rpc', { method: 'alerts.set_touch_config', params: { config: {}, cross_confirm: mode } }),
 
-  paTimeframes: () => ipcRenderer.invoke('rpc', { method: 'pa.timeframes', params: {} }),
-  paAnalyze: (spec) => ipcRenderer.invoke('rpc', { method: 'pa.analyze', params: spec }),
-  paComment: (spec) => ipcRenderer.invoke('rpc', { method: 'pa.comment', params: spec }),
   reviewCandidates: (limit, includeLocal) => ipcRenderer.invoke('rpc', { method: 'review.candidates', params: { limit, include_local: Boolean(includeLocal) } }),
   reviewAnalyze: (spec) => ipcRenderer.invoke('rpc', { method: 'review.analyze', params: spec }),
   reviewPerformance: (spec) => ipcRenderer.invoke('rpc', { method: 'review.performance', params: { ...spec } }),

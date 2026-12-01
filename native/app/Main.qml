@@ -54,8 +54,6 @@ Window {
     property var fly: null
     property var board: null
     property var recordsPage: null
-    /// 行情页(K 线读盘 + 盘口,shell/market_controller)
-    property var marketPage: null
     /// 想法页(shell/ideas_controller)
     property var ideasPage: null
     /// 板块页(shell/sectors_controller)
@@ -286,7 +284,6 @@ Window {
         // 标的档案的「K 线」:换成它来分析(页面挂上之后)
         // 价位穿越、异动弹窗的「查看」:那一只的行滚到眼前、闪一下
         if (page === "sectors" && symbol && root.sectorsPage) Qt.callLater(function () { root.sectorsPage.focus(symbol) })
-        if (page === "market" && symbol && root.marketPage) Qt.callLater(function () { root.marketPage.pick(symbol) })
         // 「持仓的票被提到」的「查看」:直接打开它的档案(pages/Intel.tsx 的 useNavFocus)
         if (page === "intel" && symbol && root.intelPage) root.intelPage.openDossier(symbol)
     }
@@ -395,7 +392,6 @@ Window {
                            : Nav.current === "trade" && root.tradePage ? tradePageComp
                            : Nav.current === "board" && root.board ? boardPageComp
                            : Nav.current === "records" && root.recordsPage ? recordsPageComp
-                           : Nav.current === "market" && root.marketPage ? marketPageComp
                            : Nav.current === "ideas" && root.ideasPage ? ideasPageComp
                            : Nav.current === "sectors" && root.sectorsPage ? sectorsPageComp
                            : Nav.current === "backtest" && root.backtestPage ? backtestPageComp
@@ -451,10 +447,6 @@ Window {
             IdeasPage { controller: root.ideasPage }
         }
         Component {
-            id: marketPageComp
-            MarketPage { controller: root.marketPage }
-        }
-        Component {
             id: boardPageComp
             BoardPage { controller: root.board }
         }
@@ -494,7 +486,6 @@ Window {
     DossierDrawer {
         id: dossierDrawer
         controller: root.intelPage
-        onMarket: function (s) { root.navigateTo("market", s) }
         // 「写指令」:指令框换成「代码 」开头,翻到解析结果,切过去(不说话)
         onWrite: function (t) { if (root.composer) { root.composer.text = t; root.composer.pane = "result" } Nav.navigate("trade") }
         onWriteTimeline: function (t) { root.writeInstruction(t) }
