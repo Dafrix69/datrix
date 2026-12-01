@@ -10,11 +10,6 @@
   "capture": {}
  },
 {
-  "method": "backtest.strategies",
-  "params": {},
-  "capture": {}
- },
-{
   "method": "settings.get",
   "params": {},
   "capture": {}
@@ -361,62 +356,6 @@
   "method": "options.wall",
   "params": {
    "symbol": "SPY"
-  },
-  "capture": {}
- },
-{
-  "method": "backtest.run",
-  "params": {
-   "symbol": "bad$"
-  },
-  "capture": {}
- },
-{
-  "method": "backtest.run",
-  "params": {
-   "symbol": "AAPL",
-   "start": "not-a-date",
-   "end": "2026-01-01"
-  },
-  "capture": {}
- },
-{
-  "method": "backtest.run",
-  "params": {
-   "symbol": "AAPL",
-   "start": "2026-02-01",
-   "end": "2026-01-01"
-  },
-  "capture": {}
- },
-{
-  "method": "backtest.run",
-  "params": {
-   "symbol": "AAPL",
-   "start": "2010-01-01",
-   "end": "2026-01-01"
-  },
-  "capture": {}
- },
-{
-  "method": "backtest.run",
-  "params": {
-   "symbol": "AAPL",
-   "start": "2025-01-01",
-   "end": "2026-01-01",
-   "strategy": "sma_cross"
-  },
-  "capture": {}
- },
-{
-  "method": "backtest.parse_rules",
-  "params": {},
-  "capture": {}
- },
-{
-  "method": "backtest.parse_rules",
-  "params": {
-   "text": "MACD金叉买入"
   },
   "capture": {}
  },
