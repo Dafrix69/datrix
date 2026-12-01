@@ -17,7 +17,7 @@ const QSet<QString>& allowedRpc() {
         u"sectors.earnings"_s, u"sectors.list"_s, u"sectors.add"_s, u"sectors.delete"_s, u"sectors.pick"_s, u"sectors.quotes"_s,
         u"sectors.add_stock"_s, u"sectors.remove_stock"_s, u"sectors.set_tag"_s, u"pool.set_watch"_s,
         u"options.wall"_s, u"options.entry_context"_s, u"options.fly_plan"_s, u"options.iv_recorder"_s, u"options.iv_recorder_set"_s,
-        u"options.spot"_s, u"options.terrain"_s, u"options.playbook"_s, u"options.playbook_set"_s, u"options.entry_assist"_s,
+        u"options.spot"_s, u"options.playbook"_s, u"options.playbook_set"_s, u"options.entry_assist"_s,
         u"alerts.list"_s, u"alerts.create"_s, u"alerts.delete"_s, u"alerts.refresh"_s, u"alerts.poll"_s, u"alerts.set_touch_config"_s,
         u"macro.board"_s, u"macro.extras"_s, u"positions.list"_s,
         u"review.performance"_s,

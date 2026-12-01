@@ -200,16 +200,6 @@ target_link_libraries(tst_terrain_log PRIVATE ibkr_domain Qt6::Test)
 target_compile_definitions(tst_terrain_log PRIVATE TERRAIN_REPLAY_PATH="$<TARGET_FILE:terrain-replay>")
 add_dependencies(tst_terrain_log terrain-replay)
 
-ibkr_test(tst_terrain_controller)
-target_link_libraries(tst_terrain_controller PRIVATE ibkr_shell Qt6::Test)
-
-if(IBKR_BUILD_UI)
-    ibkr_test(tst_terrain_ui)
-    target_link_libraries(tst_terrain_ui PRIVATE ibkr_shell ibkr_kit ibkr_kitplugin Qt6::Quick Qt6::Qml Qt6::Test)
-    target_compile_definitions(tst_terrain_ui PRIVATE TERRAIN_QML_PATH="${CMAKE_SOURCE_DIR}/app/pages/TerrainReplay.qml")
-    set_tests_properties(tst_terrain_ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
-
 ibkr_test(tst_fly_entry)
 target_link_libraries(tst_fly_entry PRIVATE ibkr_shell Qt6::Test)
 target_compile_definitions(tst_fly_entry PRIVATE IBKR_FIXTURES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
@@ -232,15 +222,3 @@ if(IBKR_BUILD_UI)
     set_tests_properties(tst_earnings_ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
-# fly-exit-sweep 命令行:读合成的 fly-iv 目录出报告(坏行跳过),以及写错的参数名当场拒。只读,不连券商
-if(TARGET fly-exit-sweep)
-    add_test(NAME fly_exit_sweep_cli_report
-             COMMAND fly-exit-sweep --dir ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/fly-iv-smoke --arm 50,100 --draws 200)
-    set_tests_properties(fly_exit_sweep_cli_report PROPERTIES PASS_REGULAR_EXPRESSION "样本目录:.*fly-iv-smoke" FAIL_REGULAR_EXPRESSION "扫描没做")
-    add_test(NAME fly_exit_sweep_cli_rejects_unknown_flag
-             COMMAND fly-exit-sweep --dir ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/fly-iv-smoke --wing 25)
-    set_tests_properties(fly_exit_sweep_cli_rejects_unknown_flag PROPERTIES PASS_REGULAR_EXPRESSION "没有 --wing 这个参数")
-    add_test(NAME fly_exit_sweep_cli_out_not_in_repo
-             COMMAND fly-exit-sweep --dir ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/fly-iv-smoke --out ${CMAKE_CURRENT_SOURCE_DIR}/sweep.json)
-    set_tests_properties(fly_exit_sweep_cli_out_not_in_repo PROPERTIES PASS_REGULAR_EXPRESSION "--out 不能指到仓库里")
-endif()

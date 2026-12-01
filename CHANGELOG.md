@@ -8,6 +8,8 @@
 
 ## [未发布]
 
+- **去掉蝶式出场参数扫描工具与地形回放界面(`fly-exit-sweep`、`options.terrain`,R7)**:删掉离线蝶式出场参数扫描算法、命令行工具与测试，以及交易指令页的「地形回放」弹窗、`TerrainController` 与 `options.terrain` 接口（后台期权成交、地形、IV 记盘本身与磁盘底账保留不动）。
+
 - **去掉「交易分析」页、信号成绩单与分享卡片(`review.candidates` / `review.analyze` / `review.signals`,R6)**:删掉交易分析页面、控制器与处理函数，移除绩效体检页的信号成绩单与分享卡片以及交易记录详情里的「分析这笔交易」入口（绩效体检本体 `review.performance` 暂留待定；本地交易库与历史成交表保留不动）。
 
 - **去掉「情报」页、标的档案抽屉与 ⌘K 查标的(`intel.*`,R5)**:删掉情报时间线、全站共用的标的档案抽屉、⌘K 查标的弹窗、「持仓被提到」提醒及 `intel.*` 接口(`spec/baseline/rpc` 原先即无 `intel.*` 步骤);本地交易库 `message_log` 历史表保留不动。

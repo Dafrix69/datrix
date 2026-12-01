@@ -85,18 +85,6 @@ function main() {
     if (req.method === 'options.entry_context') {
       write({jsonrpc:'2.0',id,result:{at:Date.now(),SPX:{error:'演示：实时分钟线缺失'},SPY:{error:'演示：实时分钟线缺失'}}}); return;
     }
-    if (req.method === 'options.terrain') {
-      const date = req.params?.date || '2026-10-22';
-      const t = Date.parse(date + 'T14:00:00Z');
-      const records = [0, 300000, 900000].map((offset, n) => ({
-        received_at: t + offset, status: 'observed',
-        wall: { spot: 6000 + n * 7, net_gex: -2e9 + n * 1e9,
-          strikes: Array.from({length: 21}, (_, i) => ({ strike: 5950 + i * 5,
-            net_gex: Math.sin(i / 3 + n * 0.7) * 4e9 })), coverage: { lower: 5950, upper: 6050, thinned: false } }
-      }));
-      write({jsonrpc:'2.0',id,result:{dates:['2026-10-21','2026-10-22'],records:req.params?.date ? records : [],rejected_records:0,demo:true}});
-      return;
-    }
     const fn = table[String(req.method ?? '')];
     if (!fn || typeof dafri[fn] !== 'function') {
       write({ jsonrpc: '2.0', id, error: { code: -32601, message: `预览引擎没有这个方法的假数据:${req.method}` } });
