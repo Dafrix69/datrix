@@ -19,13 +19,7 @@ using namespace Qt::StringLiterals;
 
 TradeController::TradeController(Bridge* bridge, StatusStore* status, LlmStore* llm, TradeComposer* composer, QObject* parent)
     : QObject(parent), bridge_(bridge), status_(status), llm_(llm), composer_(composer), cards_(new KeyedListModel(u"key"_s, this)) {
-    connect(composer_, &TradeComposer::changed, this, [this] {
-        if (composer_->payload() != lastPayload_) {
-            lastPayload_ = composer_->payload();
-            fetchSimilar();
-        }
-        rebuild();
-    });
+    connect(composer_, &TradeComposer::changed, this, &TradeController::rebuild);
     connect(composer_, &TradeComposer::pickedChanged, this, &TradeController::rebuild);
     if (llm_) connect(llm_, &LlmStore::changed, this, &TradeController::rebuild);
     if (status_)
@@ -53,7 +47,6 @@ void TradeController::rebuild() {
     in.placeholders = placeholders_;
     in.savedPicked = composer_->savedPicked();
     in.composer = composer_->snapshot();
-    in.similar = similar_;
     model_ = trade::tradePageModel(in);
     // 结果卡片:键 = 第几张 + 哪一种 + 哪张票据(同一份结果里内容变了只换数据)
     const QJsonObject result = model_.value("result"_L1).toObject();
@@ -82,34 +75,6 @@ void TradeController::rebuild() {
 }
 
 QObject* TradeController::cards() const { return cards_; }
-
-void TradeController::fetchSimilar() {
-    // 结果里每张票据一份;已经取过(同一张单还在新结果里)的留着,不在了的丢掉
-    QJsonObject next;
-    QList<QJsonObject> toFetch;
-    if (composer_->payload().isObject()) {
-        for (const QJsonValue& card : trade::resultCards(composer_->payload().toObject())) {
-            const QString key = card[u"similarKey"].toString();
-            if (key.isEmpty() || next.contains(key)) continue;
-            if (similar_.contains(key)) {
-                next.insert(key, similar_.value(key));
-            } else {
-                next.insert(key, QJsonObject{});
-                toFetch << card[u"ticketRaw"].toObject();
-            }
-        }
-    }
-    similar_ = next;
-    QPointer<TradeController> self(this);
-    for (const QJsonObject& t : toFetch) {
-        const QString key = trade::similarKey(t);
-        bridge_->rpc(this, u"ideas.similar_trades"_s, trade::similarQuery(t), [self, key](const EngineReply& r) {
-            if (!self || !self->similar_.contains(key)) return;  // 换了单:这一份作废(同 React 版的 alive)
-            self->similar_.insert(key, r.ok ? QJsonObject{{u"res"_s, r.result}} : QJsonObject{{u"err"_s, r.error}});
-            self->rebuild();
-        });
-    }
-}
 
 void TradeController::submit(bool execute) {
     composer_->submit(execute, model_.value("picked"_L1).toVariant().toStringList());

@@ -54,13 +54,6 @@ trade::PageInput inputOf(const QJsonObject& c) {
     in.placeholders = list(c[u"seed"][u"placeholders"]);
     in.savedPicked = optList(c[u"savedPicked"]);
     in.composer = c[u"composer"].toObject();
-    // 生成器给一整页的票据灌的是同一份历史相似交易:按这一页每张票据的键填上
-    QJsonObject state;
-    if (c[u"seed"].toObject().contains(u"similar"_s)) state.insert(u"res"_s, c[u"seed"][u"similar"]);
-    if (c[u"seed"].toObject().contains(u"similarErr"_s)) state.insert(u"err"_s, c[u"seed"][u"similarErr"]);
-    if (in.composer.value(u"payload"_s).isObject())
-        for (const QJsonValue& card : trade::resultCards(in.composer.value(u"payload"_s).toObject()))
-            if (card[u"similarKey"].isString()) in.similar.insert(card[u"similarKey"].toString(), state);
     return in;
 }
 
@@ -218,14 +211,6 @@ private slots:
         r = trade::insertSnippet(u"abcdef"_s, 1, 3, u"XY"_s);
         QCOMPARE(r.text, u"aXYdef"_s);
         QCOMPARE(r.caret, 3);
-    }
-
-    void similarQuery() {
-        // 缺的键写 null(?? null),腿里没给的键不出现
-        const QJsonObject q = trade::similarQuery({{u"sec_type"_s, u"BAG"_s}, {u"symbol"_s, u"SPX"_s}, {u"action"_s, u"BUY"_s},
-                                                  {u"legs"_s, QJsonArray{QJsonObject{{u"action"_s, u"BUY"_s}, {u"strike"_s, 1}}}}});
-        QCOMPARE(QJsonDocument(q).toJson(QJsonDocument::Compact),
-                 R"({"action":"BUY","combo_strategy":null,"expiry":null,"legs":[{"action":"BUY","strike":1}],"limit_price":null,"right":null,"sec_type":"BAG","symbol":"SPX"})");
     }
 };
 

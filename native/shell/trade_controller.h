@@ -1,6 +1,5 @@
 // 「交易指令」页的接线(pages/Trade.tsx 的那几个 effect 与按钮):
-//   · 模型(shell/trade_rules 的 tradePageModel)在状态、大模型目录、输入 / 结果、勾选、历史相似交易任何一样变了时重算;
-//   · 结果卡片里每张票据按内容取一次历史相似交易(ideas.similar_trades,只读);同一张票据留在新结果里就不重取;
+//   · 模型(shell/trade_rules 的 tradePageModel)在状态、大模型目录、输入 / 结果、勾选任何一样变了时重算;
 //   · 占位账号(accounts-info)在状态里的账户变了时重问;
 //   · ⌘↩ 和主按钮同一个口径:发得出去就解析并发送,发不出去就只解析;⌘⇧↩ 只解析。
 #pragma once
@@ -60,7 +59,6 @@ signals:
 
 private:
     void rebuild();
-    void fetchSimilar();
 
     Bridge* bridge_;
     StatusStore* status_;
@@ -68,8 +66,6 @@ private:
     TradeComposer* composer_;
     QStringList placeholders_;
     QString accountsSig_;
-    QJsonObject similar_;
-    QJsonValue lastPayload_;
     QJsonObject model_;
     KeyedListModel* cards_;
     QJsonArray steps_, accounts_, chips_, primerItems_;

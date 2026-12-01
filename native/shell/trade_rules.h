@@ -1,7 +1,7 @@
 // 「交易指令」页摆什么、勾选怎么算(逐句搬):
 //   · desktop/renderer-react/src/pages/Trade.tsx 的就绪检查表、发送条件、实盘闸门 / 保护规则的提醒、速记片段、结果卡片(ResultCards);
 //   · lib/accountPick.ts 的 pickAccounts 与 store/trade.ts 读本机存的勾选、appendInstruction;
-//   · lib/OrderTicket.tsx 的票据、ui/graphics.tsx 的到期损益图(PayoffChart / PayoffAxis)、lib/SimilarTrades.tsx 的历史相似交易。
+//   · lib/OrderTicket.tsx 的票据、ui/graphics.tsx 的到期损益图(PayoffChart / PayoffAxis)。
 // 期望值:tests/fixtures/gen_trade_page.mjs(SSR 渲染原页面抽字、原函数真跑)。QML 照着这里的模型画,不自己判断。
 #pragma once
 
@@ -23,9 +23,6 @@ std::optional<QStringList> readPicked(const std::optional<QString>& raw);
 QJsonArray pickableAccounts(const QJsonValue& status);
 QString gatewayName(const QJsonValue& status);
 QString brokerShortName(const QJsonValue& status);
-
-/// lib/tradeFacts.ts 的 tradeText:历史交易结局一笔一行(想法页的「对照的交易」也用)
-QString tradeFactText(const QJsonObject& fact);
 
 // ---- 输入框 -----------------------------------------------------------------------------------------------------
 /// 蝴蝶测算的「写进指令」:空着就填进去,有字就去掉尾部空白、另起一行接上
@@ -55,13 +52,8 @@ bool isTicket(const QJsonValue& v);
 QJsonObject ticketModel(const QJsonObject& ticket);
 /// 一张票据摆出来的字(SSR 抽出来的次序),追加到 out
 void ticketTexts(const QJsonObject& ticketModel, QStringList& out);
-/// SimilarTrades 的查询参数(ideas.similar_trades):票据缺的键写 null,同原版的 ?? null
-QJsonObject similarQuery(const QJsonObject& ticket);
-/// 同一张票据的查询算一个键(换了单才重取)
+/// 同一张票据算一个键(结果卡片在列表模型里的身份)
 QString similarKey(const QJsonObject& ticket);
-/// SimilarTrades 摆什么:state = { res?, err? }(都没有 = 正在找)。
-/// { kind: loading|error|none|list, hint, head: { strong, tally, basis }, exits, items: [{ text, aside }], lessons: [..] }
-QJsonObject similarModel(const QJsonObject& state);
 /// ResultCards:[{ kind: order|reject|warn|llm, tone, title, ticket?, meta?, similarKey?, body?, reason?, items? }];空了是 [{ kind: empty, text }]
 QJsonArray resultCards(const QJsonObject& payload);
 
@@ -76,8 +68,6 @@ struct PageInput {
     std::optional<QStringList> savedPicked;
     /// store/trade 的 composer:{ text, pane, busy, working, payload, failure }
     QJsonObject composer;
-    /// 每张票据的历史相似交易:similarKey → { res?, err? }
-    QJsonObject similar;
     /// store/appearance.ts 的 isMac:快捷键说明是 ⌘↩ 还是 Ctrl+Enter
 #ifdef Q_OS_MACOS
     bool mac = true;

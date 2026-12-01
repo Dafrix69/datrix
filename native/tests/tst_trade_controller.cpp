@@ -1,6 +1,5 @@
 // 交易指令页的接线(shell/trade_controller)对着真的桥与假引擎:
 //   · 模型跟着状态 / 大模型目录 / 输入 / 勾选走;占位账号在状态里的账户变了时重问;
-//   · 结果里每张票据按内容取一次 ideas.similar_trades(同一张单留在新结果里不重取;换了单旧回包作废);
 //   · ⌘⇧↩ 和「发送」按钮同一个口径:发不出去时只说一句,不弹框、不发;
 //   · 勾选账户按可用账户的次序存。
 #include "shell/bridge.h"
@@ -63,7 +62,6 @@ struct Rig {
               "legs":[{"action":"BUY","ratio":1,"strike":7600,"right":"P"},{"action":"SELL","ratio":2,"strike":7615,"right":"P"},{"action":"BUY","ratio":1,"strike":7630,"right":"P"}]}},
             {"intent_summary":"买入 100 股 AAPL","account":"模拟","ticket":{"sec_type":"STK","symbol":"AAPL","action":"BUY","quantity":100,"order_type":"LMT","limit_price":316}}],
             "rejections":[],"warnings":[]})"));
-        set(u"ideas.similar_trades"_s, obj(R"({"kind":"combo","symbol":"SPX","basis":["同标的"],"count":2,"win":1,"loss":1,"flat":0,"open":0,"unknown":0,"exits":[],"matches":[],"lessons":[]})"));
         controller.placeholders = [this] {
             ++placeholderAsks;
             return placeholders;
@@ -128,27 +126,6 @@ private slots:
         QCOMPARE(rig.controller.model()[u"picked"].toArray(), (QJsonArray{u"主账户"_s}));
         rig.controller.togglePick(u"主账户"_s, false);
         QCOMPARE(rig.controller.model()[u"picker"][u"hint"].toString(), u"未勾选账户,无法发单"_s);
-    }
-
-    // 解析后每张票据取一次历史相似交易;再解析一次同样的单不重取
-    void similarTradesFetchedPerTicket() {
-        Rig rig;
-        rig.composer.setText(u"1.8 挂15蝴蝶 15CM"_s);
-        rig.controller.submit(false);
-        QTRY_COMPARE(rig.received(u"ideas.similar_trades"_s).size(), 2);
-        const QJsonObject q = rig.received(u"ideas.similar_trades"_s).at(0);
-        QCOMPARE(q[u"symbol"].toString(), u"SPX"_s);
-        QVERIFY(q.contains(u"legs"_s) && q[u"limit_price"].toDouble() == 1.8);
-        QTRY_VERIFY(rig.controller.model()[u"result"][u"cards"][0][u"similar"][u"kind"] == u"list"_s);
-        QCOMPARE(rig.controller.model()[u"result"][u"cards"][0][u"similar"][u"head"][u"strong"].toString(), u"历史相似 2 笔"_s);
-        rig.controller.submit(false);
-        QTRY_VERIFY(rig.composer.busy().isEmpty());
-        QTest::qWait(100);
-        QCOMPARE(rig.received(u"ideas.similar_trades"_s).size(), 2);
-        // 清空结果:下一次解析重取
-        rig.composer.clearResult();
-        rig.controller.submit(false);
-        QTRY_COMPARE(rig.received(u"ideas.similar_trades"_s).size(), 4);
     }
 
     // ⌘↩:发不出去时退回只解析(不弹框、不发单);⌘⇧↩ 永远只解析;发得出去时 ⌘↩ 一趟解析并发送
