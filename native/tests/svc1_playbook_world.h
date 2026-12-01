@@ -12,6 +12,9 @@
 #include <QFile>
 
 #include <sys/stat.h>
+#ifdef Q_OS_WIN
+#include <io.h>
+#endif
 
 #include <algorithm>
 
@@ -206,7 +209,12 @@ inline void registerPbOps(Ctx& c) {
     };
     c.extraOps[u"chmod"_s] = [&c](const OJson& step, OJson&) {
         const QString path = c.w.dir.path() + u'/' + str(step, u"path"_s);
+#ifdef Q_OS_WIN
+        if (::_wchmod(reinterpret_cast<const wchar_t*>(path.utf16()), (int(num(step, u"mode"_s)) & 0200) ? (_S_IREAD | _S_IWRITE) : _S_IREAD) != 0)
+            qFatal("chmod 失败 %s", qPrintable(path));
+#else
         if (::chmod(path.toUtf8().constData(), mode_t(num(step, u"mode"_s))) != 0) qFatal("chmod 失败 %s", qPrintable(path));
+#endif
     };
 }
 
