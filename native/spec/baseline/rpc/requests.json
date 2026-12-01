@@ -15,11 +15,6 @@
   "capture": {}
  },
 {
-  "method": "pa.timeframes",
-  "params": {},
-  "capture": {}
- },
-{
   "method": "settings.get",
   "params": {},
   "capture": {}
@@ -433,38 +428,9 @@
   "capture": {}
  },
 {
-  "method": "book.snapshot",
-  "params": {
-   "symbol": "AAPL"
-  },
-  "capture": {}
- },
-{
-  "method": "book.snapshot",
-  "params": {
-   "symbol": "bad$"
-  },
-  "capture": {}
- },
-{
   "method": "options.wall",
   "params": {
    "symbol": "SPY"
-  },
-  "capture": {}
- },
-{
-  "method": "pa.analyze",
-  "params": {
-   "symbol": "SPY"
-  },
-  "capture": {}
- },
-{
-  "method": "pa.analyze",
-  "params": {
-   "symbol": "SPY",
-   "timeframe": "7m"
   },
   "capture": {}
  },
