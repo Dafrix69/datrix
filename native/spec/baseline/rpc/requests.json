@@ -208,13 +208,6 @@
   "capture": {}
  },
 {
-  "method": "sectors.pick",
-  "params": {
-   "id": "$SECTOR_ID"
-  },
-  "capture": {}
- },
-{
   "method": "sectors.list",
   "params": {},
   "capture": {}
