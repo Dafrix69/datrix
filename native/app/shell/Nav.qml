@@ -16,7 +16,6 @@ QtObject {
             { key: "market", icon: "sf-candles", label: "行情", badge: "" },
             { key: "ideas", icon: "sf-bulb", label: "想法", badge: "" },
             { key: "sectors", icon: "sf-squares", label: "板块", badge: "anomaly" },
-            { key: "screener", icon: "sf-scan", label: "扫描", badge: "" },
             { key: "backtest", icon: "sf-chart", label: "回测", badge: "" },
             { key: "review", icon: "sf-review", label: "交易分析", badge: "" },
             { key: "performance", icon: "sf-gauge", label: "绩效体检", badge: "" },
@@ -31,7 +30,7 @@ QtObject {
 
     /// 旧页面里的跳转目标(子页 / 页内一节)→ 侧栏项
     readonly property var parentOf: ({
-        pa: "market", book: "market", rs: "screener", inflection: "screener", deviation: "screener",
+        pa: "market", book: "market",
         tws: "access", futu: "access", accounts: "access", llm: "access", follow: "access",
         alerts: "sectors", quality: "sectors"
     })
@@ -41,7 +40,7 @@ QtObject {
     property string current: "trade"
     property var subs: ({})
 
-    /// 切页。传子页名(pa / rs / tws…)会切到它的父页并记住子页
+    /// 切页。传子页名(pa / tws…)会切到它的父页并记住子页
     function navigate(key) {
         var parent = keyFor(key)
         if (parent !== key) { var s = Object.assign({}, subs); s[parent] = key; subs = s }

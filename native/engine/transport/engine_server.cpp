@@ -469,7 +469,7 @@ void EngineServer::install() {
     cs.playbook = i.playbook.get();
     i.ports2 = makeConcretePorts(std::move(cs));
 
-    // 各域 handler(次序同 server.ts 的 domains:system trading ideas sectors screener backtest market alerts quality review tracker connection settings follow events intel)
+    // 各域 handler(次序同 server.ts 的 domains:system trading ideas sectors backtest market alerts quality review tracker connection settings follow events intel)
     i.domains.push_back(std::make_unique<SystemHandlers>(*i.ctx, *i.ports));
     i.domains.push_back(std::make_unique<TradingHandlers>(*i.ctx, *i.ports));
     auto tracker = std::make_unique<TrackerHandlers>(*i.ctx, *i.ports);

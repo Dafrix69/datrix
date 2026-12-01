@@ -61,6 +61,10 @@ void registerStubs(RpcServer& s) {
     later(u"backtest.strategies"_s, 150, lane(u"read"_s, {{u"n"_s, js::N(2)}}));
     later(u"book.snapshot"_s, 160, lane(u"read"_s, {{u"n"_s, js::N(3)}}));
     later(u"options.wall"_s, 170, lane(u"read"_s, {{u"n"_s, js::N(4)}}));
+    // stub 场景借这几个名字测读道 4 并发;真方法表已删 screener.*,这里挂在合成 server 的道表上
+    s.lanes().read.insert(u"screener.rs"_s);
+    s.lanes().read.insert(u"screener.inflection"_s);
+    s.lanes().read.insert(u"screener.deviation"_s);
     later(u"screener.rs"_s, 180, lane(u"read"_s, {{u"n"_s, js::N(5)}}));
     later(u"screener.inflection"_s, 250, lane(u"read"_s, {{u"n"_s, js::N(6)}}));
     later(u"screener.deviation"_s, 60, lane(u"read"_s, {{u"n"_s, js::N(7)}}));

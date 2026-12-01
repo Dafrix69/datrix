@@ -43,10 +43,6 @@ import type { PoolSetWatchParams, PoolWatch } from "./pool.js";
 import type {
   ReviewAnalyzeParams, ReviewAnalyzeResult, ReviewCandidatesParams, ReviewCandidatesResult,
 } from "./review.js";
-import type {
-  DeviationResult, InflectionResult, LeadersResult, RsResult, ScreenerDeviationParams, ScreenerInflectionParams,
-  ScreenerLeadersParams, ScreenerRsParams,
-} from "./screener.js";
 import type { InstructionSubmitParams, InstructionSubmitResult } from "./instruction.js";
 import type { PositionRow } from "./positions.js";
 import type {
@@ -94,7 +90,6 @@ export type * from "./priceaction.js";
 export type * from "./quality.js";
 export type * from "./records.js";
 export type * from "./review.js";
-export type * from "./screener.js";
 export type * from "./sectors.js";
 export type * from "./settings.js";
 export type * from "./system.js";
@@ -213,12 +208,6 @@ export interface RpcMethods {
   "review.performance": { params: ReviewPerformanceParams; result: ReviewPerformanceResult };
   /** 信号成绩单:价位提醒与盯异动发出的信号,之后 1 / 5 / 20 天押对了没有;纯计算,不下单 */
   "review.signals": { params: ReviewSignalsParams; result: ReviewSignalsResult };
-
-  "screener.rs": { params: ScreenerRsParams; result: RsResult };
-  "screener.inflection": { params: ScreenerInflectionParams; result: InflectionResult };
-  "screener.deviation": { params: ScreenerDeviationParams; result: DeviationResult };
-  /** 强势股筛选:Minervini 趋势模板 8 条 + VCP + IBD 式 RS 评级,外加大盘方向(派发日)。只用日线,不调模型 */
-  "screener.leaders": { params: ScreenerLeadersParams; result: LeadersResult };
 
   "sectors.list": { params: NoParams; result: { sectors: Sector[] } };
   "sectors.add": { params: SectorsAddParams; result: { sector: Sector } };

@@ -17,7 +17,7 @@
   窗口失焦时侧栏图标退成灰色。Ctrl / ⌘ + 1…9 按侧栏顺序切页。
 - 徽标:订单看板显示排队等待触发的订单数,板块显示没看过的异动条数,情报显示没看过的"持仓的票被提到"。
 - 「接入」一页四个子页:TWS、富途 OpenD、账户、大模型;上次看的子页记在 `store/nav.ts`。
-  旧页名(`pa` `book` `rs` `inflection` `deviation` `alerts` `quality` `tws` `futu` `accounts` `llm`)经 `PARENT_OF` 跳到所在的页。
+  旧页名(`pa` `book` `alerts` `quality` `tws` `futu` `accounts` `llm`)经 `PARENT_OF` 跳到所在的页。
 - 页面与子页清单登记在 `pages/index.ts`,共 19 个叶子页。
 - 全站共用的标的档案抽屉与 ⌘K 查标的挂在壳上(`shell/DossierHost.tsx`),见 [情报](intel.md)。
 
@@ -30,7 +30,6 @@
 | 行情 | K 线与价格行为、盘口、关注的盘口,见 [行情](priceaction.md) |
 | 想法 | 随手记、AI 分析、知识总结,见 [想法备忘](ideas.md) |
 | 板块 | 股票池:成分股、盯价位与盯异动、价位条,见 [股票池](quality-watch.md) |
-| 扫描 | RS 强度与拐点一张表、极值偏离、强势股筛选,见 [强势股筛选](leaders.md) |
 | 回测 / 交易分析 / 绩效体检 | 见 [回测](backtest-lab.md)、[交易分析](tradereview.md)、[绩效体检](performance.md) |
 | 接入 / 设置 / 关于 | 连接与账户、限额与条件单与保护规则与外观与数据备份、版本与更新与支持 |
 

@@ -8,7 +8,7 @@ stdout 只传协议,日志一律走 stderr。引擎单线程,请求按方法分�
 | 道 | 调度 | 放什么 |
 |---|---|---|
 | 本地道 | 来了就答 | 同步的本地库与配置读写:板块增删、想法列表与检索、记录、设置读取、熔断状态、追踪列表、`tracker.poll` / `tracker.reconcile`(只读引擎最近一轮盯盘的结果)、`quality.*`、`pool.set_watch`、`data.backups` / `data.backup`、`options.iv_recorder*`、`options.playbook*`、`system.status`、`keychain.set` / `futu.set_password` / `follow.set_token`(写系统凭证库,可能等 macOS 弹窗,不该挡住下单)、`follow.status` / `follow.reconnect` |
-| 读道 | 最多 4 个并发 | 只读的行情、探测与纯计算:`positions.list`、`pa.analyze`、`book.snapshot`、`macro.board`、`macro.extras`、`screener.*`、`backtest.run` / `sweep`、`options.fly_plan`、`options.spot`、`options.entry_assist`、`review.performance` / `signals`、`ideas.similar_trades`、`tracker.target_preview`、`tws.*` / `futu.*` 探测 |
+| 读道 | 最多 4 个并发 | 只读的行情、探测与纯计算:`positions.list`、`pa.analyze`、`book.snapshot`、`macro.board`、`macro.extras`、`backtest.run` / `sweep`、`options.fly_plan`、`options.spot`、`options.entry_assist`、`review.performance` / `signals`、`ideas.similar_trades`、`tracker.target_preview`、`tws.*` / `futu.*` 探测 |
 | 交易道 | 严格顺序 | 其余全部:`instruction.submit`、`pending.poll`、熔断、连接与切换券商、`settings.patch`,以及调用大模型的 `ideas.analyze` / `ideas.digest` / `backtest.parse_rules` / AI 选股 |
 
 - 只有交易道需要顺序:下单、熔断、连接切换共享引擎状态,并发会让批内熔断、重复单这类检查出现竞态。
@@ -22,14 +22,14 @@ stdout 只传协议,日志一律走 stderr。引擎单线程,请求按方法分�
 | 位置 | 管什么 |
 |---|---|
 | `rpc/server.ts` | 传输(读行、三条道、回执与事件)、生命周期(配置、券商 router、引擎的建与丢)、装配(把各域的方法表合成一张)。不写业务 |
-| `rpc/handlers/<域>.ts` | 一个域一张方法表:`system` `trading` `ideas` `sectors` `screener` `backtest` `market` `alerts` `quality` `review` `tracker` `connection` `settings` |
+| `rpc/handlers/<域>.ts` | 一个域一张方法表:`system` `trading` `ideas` `sectors` `backtest` `market` `alerts` `quality` `review` `tracker` `connection` `settings` |
 | `rpc/context.ts` | handler 看到的上下文接口 `RpcContext` 与基类 |
 | `rpc/contractMethods.ts` | 登记契约方法的入口:入参先过 schema,再调 handler |
 | `rpc/params.ts` | 两个域都要用的入参小工具:`optFloat` / `optInt` / `symbolOrRaise` / `drawdownTiersOf` 等 |
 | `services/*.ts` | 带状态的编排:`marketData`(K 线、日线、期权墙缓存)、`alerts`(价位与穿越)、`anomaly`(5 秒一轮的异动循环)、`pool`(股票池两个开关)、`brokerLink`(自动连接与重连)、`flyPlanner`、`ivRecorder`、`ideaSemantic`、`similarContext`、`stockTrips`、`tradeHistory`;宿主接口在 `services/host.ts` |
 
 - handler 之间不互相 import,也不 import server。两个域都要的东西往下放:带状态的进 `services/`,纯函数进 `rpc/params.ts`。
-  K 线缓存被行情、扫描、价位提醒、交易分析共用,所以它是 service;IBKR 把 15 秒内相同的历史请求算作超频,各处各缓存一份等于没缓存。
+  K 线缓存被行情、价位提醒、交易分析共用,所以它是 service;IBKR 把 15 秒内相同的历史请求算作超频,各处各缓存一份等于没缓存。
 - service 只认宿主(`ServiceHost`),每次用到 `settings` / `router` / `engine` 都从宿主现取:配置会重载、券商会重连、引擎会重建。
 - 错误码的类 `RpcError` 在 util 层的 `rpcError.ts`,service 抛带码的错(例如 −32017「需要先连券商」)不用 import 传输层。
   凭证库的错(`KeychainError`,含等系统弹窗超时)在 `server.ts` 统一报 −32008、原话给界面,见 [系统凭证库](credentials.md)。

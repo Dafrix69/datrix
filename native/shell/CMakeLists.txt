@@ -69,7 +69,6 @@ qt_add_library(ibkr_shell STATIC
     sectors_rules.h sectors_rules.cpp
     sectors_store.h sectors_store.cpp
     sectors_controller.h sectors_controller.cpp
-    screener_rules.h screener_rules.cpp
     backtest_rules.h backtest_rules.cpp
     backtest_controller.h backtest_controller.cpp
     review_rules.h review_rules.cpp
@@ -83,7 +82,6 @@ qt_add_library(ibkr_shell STATIC
     settings_controller.h settings_controller.cpp
     about_controller.h about_controller.cpp
     access_controller.h access_controller.cpp
-    screener_controller.h screener_controller.cpp
     records_controller.h records_controller.cpp
     chart_spec.h chart_spec.cpp
     chart_scale.h chart_scale.cpp

@@ -1,4 +1,4 @@
-// handlers2 簇(engine-ts/src/rpc/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market / screener)
+// handlers2 簇(engine-ts/src/rpc/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market)
 // 对引擎、券商 router、解析器、各个 service 的窄接口。
 //
 // TS 的 handler 通过 `this.ctx` 摸到的东西,在 C++ 里:RpcContext 的 engine() / router() 是不透明类型(引擎还没搬完),parserFactory 的 rpc::Parser 也只是前置声明;

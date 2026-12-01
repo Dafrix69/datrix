@@ -9,7 +9,6 @@
 #include "transport/handlers/market.h"
 #include "transport/handlers/quality.h"
 #include "transport/handlers/review.h"
-#include "transport/handlers/screener.h"
 #include "transport/handlers/sectors.h"
 
 namespace ibkr::rpc {
@@ -18,7 +17,6 @@ std::vector<std::unique_ptr<HandlerBase>> makeHandlers2(RpcContext& ctx, Handler
     std::vector<std::unique_ptr<HandlerBase>> out;
     out.push_back(std::make_unique<IdeasHandlers>(ctx, ports));
     out.push_back(std::make_unique<SectorsHandlers>(ctx, ports));
-    out.push_back(std::make_unique<ScreenerHandlers>(ctx, ports));
     out.push_back(std::make_unique<BacktestHandlers>(ctx, ports));
     out.push_back(std::make_unique<MarketHandlers>(ctx, ports));
     out.push_back(std::make_unique<AlertsHandlers>(ctx, ports));

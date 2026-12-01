@@ -1,4 +1,4 @@
-# handlers2 簇:engine-ts/src/rpc/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market / screener。
+# handlers2 簇:engine-ts/src/rpc/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market。
 # 对引擎、router、解析器、各 service 的窄接口在 handlers2_ports.h;引擎装配的人用 makeHandlers2(handlers2.h)造出它们。
 # 依赖往下:transport → orchestrate(services)→ analysis / domain / parsing。
 target_sources(ibkr_transport PRIVATE
@@ -16,6 +16,5 @@ target_sources(ibkr_transport PRIVATE
     transport/handlers/backtest.h transport/handlers/backtest.cpp
     transport/handlers/follow.h transport/handlers/follow.cpp
     transport/handlers/market.h transport/handlers/market.cpp
-    transport/handlers/screener.h transport/handlers/screener.cpp
 )
 target_link_libraries(ibkr_transport PUBLIC ibkr_orchestrate)
