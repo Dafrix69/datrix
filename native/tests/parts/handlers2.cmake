@@ -1,7 +1,7 @@
 # handlers2 簇(engine-ts/src/rpc/handlers/ 的 ideas / review / sectors / quality / events / intel / alerts / backtest / follow / market)的对拍测试。
 # 世界:h2_world.h / fixtures/h2_world.mjs(底座 svc_world);夹具由 fixtures/gen_h2_*.mjs 对着 engine-ts/dist 现跑生成。
 # small = events + intel + follow;quality = quality + alerts;其余一个域一份。
-foreach(name small quality sectors ideas review market backtest)
+foreach(name small quality sectors review market backtest)
     ibkr_test(tst_h2_${name} js_fixture.h svc_world.h h2_world.h)
     target_link_libraries(tst_h2_${name} PRIVATE ibkr_transport Qt6::Test Qt6::Network)
 endforeach()

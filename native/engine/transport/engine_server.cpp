@@ -19,7 +19,6 @@
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
 #include "orchestrate/services/follow_service.h"
-#include "orchestrate/services/idea_semantic.h"
 #include "orchestrate/services/intel.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/flow_recorder.h"
@@ -161,7 +160,6 @@ struct EngineServer::Impl {
     std::unique_ptr<orch::GuardService> guard;
     std::unique_ptr<orch::TradeHistoryService> tradeHistory;
     std::unique_ptr<orch::SimilarContextService> similarContext;
-    std::unique_ptr<orch::IdeaSemanticService> ideaSemantic;
     std::unique_ptr<orch::BrokerLinkService> brokerLink;
     std::unique_ptr<orch::FlyPlannerService> flyPlanner;
     std::unique_ptr<orch::IvRecorderService> ivRecorder;
@@ -421,7 +419,6 @@ void EngineServer::install() {
     i.guard = std::make_unique<orch::GuardService>(h);
     i.tradeHistory = std::make_unique<orch::TradeHistoryService>(h, *i.market, *i.stockTrips);
     i.similarContext = std::make_unique<orch::SimilarContextService>(h, *i.market);
-    i.ideaSemantic = std::make_unique<orch::IdeaSemanticService>(h);
     i.brokerLink = std::make_unique<orch::BrokerLinkService>(*i.linkHost);
     i.flyPlanner = std::make_unique<orch::FlyPlannerService>(h);
     // 记 IV 用的是测算那批自己的行情流;测算读到行情时也顺带记一笔
@@ -463,7 +460,6 @@ void EngineServer::install() {
     cs.similarContext = i.similarContext.get();
     cs.stockTrips = i.stockTrips.get();
     cs.fillSync = i.fillSync.get();
-    cs.ideaSemantic = i.ideaSemantic.get();
     cs.flyPlanner = i.flyPlanner.get();
     cs.ivRecorder = i.ivRecorder.get();
     cs.playbook = i.playbook.get();

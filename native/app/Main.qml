@@ -54,8 +54,6 @@ Window {
     property var fly: null
     property var board: null
     property var recordsPage: null
-    /// 想法页(shell/ideas_controller)
-    property var ideasPage: null
     /// 板块页(shell/sectors_controller)
     property var sectorsPage: null
     /// 回测页(shell/backtest_controller)
@@ -392,7 +390,6 @@ Window {
                            : Nav.current === "trade" && root.tradePage ? tradePageComp
                            : Nav.current === "board" && root.board ? boardPageComp
                            : Nav.current === "records" && root.recordsPage ? recordsPageComp
-                           : Nav.current === "ideas" && root.ideasPage ? ideasPageComp
                            : Nav.current === "sectors" && root.sectorsPage ? sectorsPageComp
                            : Nav.current === "backtest" && root.backtestPage ? backtestPageComp
                            : Nav.current === "review" && root.reviewPage ? reviewPageComp
@@ -441,10 +438,6 @@ Window {
         Component {
             id: accessPageComp
             AccessPage { controller: root.accessPage }
-        }
-        Component {
-            id: ideasPageComp
-            IdeasPage { controller: root.ideasPage }
         }
         Component {
             id: boardPageComp

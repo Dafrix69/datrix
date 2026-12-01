@@ -19,10 +19,6 @@ import {
 import { EventsAddParamsSchema, EventsListParamsSchema, EventsRemoveParamsSchema, EventsSetConfigParamsSchema } from "./events.js";
 import { FollowSetTokenParamsSchema } from "./follow.js";
 import { IntelDossierParamsSchema, IntelFeedParamsSchema } from "./intel.js";
-import {
-  IdeasAddParamsSchema, IdeasAnalyzeParamsSchema, IdeasDigestParamsSchema, IdeasDigestsParamsSchema, IdeasListParamsSchema,
-  IdeasSearchParamsSchema, IdeasSimilarTradesParamsSchema, IdeasUpdateParamsSchema,
-} from "./ideas.js";
 import { InstructionSubmitParamsSchema } from "./instruction.js";
 import { EarningsParamsSchema } from "./sectors.js";
 import { NoParamsSchema } from "./kit.js";
@@ -95,15 +91,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "follow.status": NoParamsSchema,
   "follow.set_token": FollowSetTokenParamsSchema,
   "follow.reconnect": NoParamsSchema,
-
-  "ideas.add": IdeasAddParamsSchema,
-  "ideas.list": IdeasListParamsSchema,
-  "ideas.update": IdeasUpdateParamsSchema,
-  "ideas.analyze": IdeasAnalyzeParamsSchema,
-  "ideas.digest": IdeasDigestParamsSchema,
-  "ideas.digests": IdeasDigestsParamsSchema,
-  "ideas.search": IdeasSearchParamsSchema,
-  "ideas.similar_trades": IdeasSimilarTradesParamsSchema,
 
   "options.wall": OptionsWallParamsSchema,
   "options.entry_context": NoParamsSchema,

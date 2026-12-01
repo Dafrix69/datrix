@@ -41,7 +41,7 @@ MAP = {
     "stock_trips.cpp": ["tst_svc_trades"], "trade_history.cpp": ["tst_svc_trades"], "similar_context.cpp": ["tst_svc_trades"], "similar_context.h": ["tst_svc_trades"],
     "events.cpp": ["tst_svc_events", "tst_svc_intel"], "events.h": ["tst_svc_events"], "public_fetch.cpp": ["tst_svc_events"],
     "intel.cpp": ["tst_svc_intel"], "pool.cpp": ["tst_svc_pool"], "assignment_watch.cpp": ["tst_svc_assignment"],
-    "fly_planner.cpp": ["tst_svc_flyplanner"], "iv_recorder.cpp": ["tst_svc_ivrecorder"], "idea_semantic.cpp": ["tst_svc_ideasemantic"],
+    "fly_planner.cpp": ["tst_svc_flyplanner"], "iv_recorder.cpp": ["tst_svc_ivrecorder"],
     "svc_runtime.cpp": ["tst_svc_runtime"], "svc_host.cpp": ["tst_svc_fillsync"],
 }
 FILES = list(MAP)
@@ -56,7 +56,7 @@ def h(f, old, new, nth=None):
     H.append((f, old, new, nth))
 
 
-F, L, M, E, I, PL, A, V, FP, IS, T = ("fill_sync.cpp", "broker_link.cpp", "market_data.cpp", "events.cpp", "intel.cpp", "pool.cpp", "assignment_watch.cpp", "iv_recorder.cpp", "fly_planner.cpp", "idea_semantic.cpp", "trade_history.cpp")
+F, L, M, E, I, PL, A, V, FP, T = ("fill_sync.cpp", "broker_link.cpp", "market_data.cpp", "events.cpp", "intel.cpp", "pool.cpp", "assignment_watch.cpp", "iv_recorder.cpp", "fly_planner.cpp", "trade_history.cpp")
 # ---- fillSync(钱路径:成交同步)
 h(F, "if (nowMs - lastAt_ < kMinGapMs) co_return std::nullopt;", "if (nowMs - lastAt_ <= kMinGapMs) co_return std::nullopt;")
 h(F, "    lastAt_ = nowMs;\n    Task<std::optional<double>> run", "    Task<std::optional<double>> run")
@@ -148,10 +148,6 @@ h(V, "if (std::fabs(spot - anchor) >= kRovePoints) {", "if (std::fabs(spot - anc
 h(FP, r'''if (!given.iv) throw RpcError(-32017, why + u"可以手动填上 IV 再算。"_s);''', r'''''')
 h(FP, r'''warnings->append(given.cost ? why : why + u"成本请自己填,否则用的是模型价。"_s);''', r'''warnings->append(why);''')
 h(FP, "if (router->upstreamOk() == false) {", "if (false) {")
-h(IS, "if (llmCache_.size() >= kLlmCacheMax) llmCache_.removeFirst();", "")
-h(IS, "if (out.contains(id)) continue;  // 重复的,不认", "")
-h(IS, "if (ok && n < double(cand.size())) idea = &cand[qsizetype(n)];", "if (ok) idea = &cand[qsizetype(n)];")
-h(IS, "if (scored[i].second >= floor)", "if (true)")
 h(T, "if (!when || !byPositions.contains(id + u'|' + analysis::tradereview::etKey(*when, true))) butterflies.append(r);", "butterflies.append(r);")
 H = [x for x in H if x is not None]
 

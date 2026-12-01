@@ -27,7 +27,6 @@ DOMAINS = {
     "small": (["events.cpp", "intel.cpp", "follow.cpp"], ["tst_h2_small"]),
     "quality": (["quality.cpp", "alerts.cpp"], ["tst_h2_quality"]),
     "sectors": (["sectors.cpp"], ["tst_h2_sectors"]),
-    "ideas": (["ideas.cpp"], ["tst_h2_ideas"]),
     "review": (["review.cpp"], ["tst_h2_review"]),
     "market": (["market.cpp"], ["tst_h2_market"]),
     "backtest": (["backtest.cpp"], ["tst_h2_backtest"]),

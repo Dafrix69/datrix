@@ -112,60 +112,6 @@ ParamsSchema eventsRemove() { return obj({{u"id"_s, str()}}); }
 // ---------------------------------------------------------------- follow.ts
 ParamsSchema followSetToken() { return obj({{u"token"_s, str()}})->strict(); }
 
-// ---------------------------------------------------------------- ideas.ts
-// 老 handler 是 Number(limit || 默认值):数字串也认,所以不写死 z.number()
-zod::SchemaPtr ideasLimit() { return optional(numOrStr()); }
-
-ParamsSchema ideasAdd() { return obj({{u"text"_s, str()}}); }
-ParamsSchema ideasList() { return obj({{u"status"_s, optional(str())}, {u"limit"_s, ideasLimit()}}); }
-ParamsSchema ideasUpdate() {
-    return obj({
-        // 不带 id 由 handler 报「缺少想法 id」:golden-rpc 钉着这一句
-        {u"id"_s, requiredButReportedByHandler()},
-        {u"status"_s, str()},
-    });
-}
-ParamsSchema ideasAnalyze() { return obj({{u"id"_s, str()}}); }
-ParamsSchema ideasDigest() {
-    // 焦点只管结构;词多长、标的认不认识是 handler 的事
-    const auto focus = obj({{u"q"_s, optional(str())}, {u"symbols"_s, optional(zod::array(str()))}});
-    return obj({
-        {u"scope"_s, optional(str())},
-        {u"focus"_s, optional(focus)},
-        {u"trades"_s, optional(boolean())},
-    });
-}
-ParamsSchema ideasSearch() {
-    return obj({
-        {u"q"_s, optional(str())},
-        {u"symbols"_s, optional(unionOf({zod::array(str()), zod::string()}))},
-        {u"since"_s, optional(str())},
-        {u"until"_s, optional(str())},
-        {u"status"_s, optional(str())},
-        {u"limit"_s, ideasLimit()},
-    });
-}
-// 票据只管结构;认不认得是什么结构、价是不是合理,是 handler 与 tradeSimilar 的事
-ParamsSchema ideasSimilarTrades() {
-    const auto leg = obj({
-        {u"action"_s, str()},
-        {u"ratio"_s, num()},
-        {u"strike"_s, zod::number()->nullable()},
-        {u"right"_s, zod::string()->nullable()},
-    });
-    return obj({
-        {u"sec_type"_s, str()},
-        {u"symbol"_s, str()},
-        {u"action"_s, str()},
-        {u"limit_price"_s, optional(zod::number()->nullable())},
-        {u"expiry"_s, optional(zod::string()->nullable())},
-        {u"right"_s, optional(zod::string()->nullable())},
-        {u"combo_strategy"_s, optional(zod::string()->nullable())},
-        {u"legs"_s, optional(zod::array(leg))},
-    });
-}
-ParamsSchema ideasDigests() { return obj({{u"limit"_s, ideasLimit()}}); }
-
 // ---------------------------------------------------------------- instruction.ts
 ParamsSchema instructionSubmit() {
     return obj({
@@ -454,15 +400,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"follow.status"_s, none},
             {u"follow.set_token"_s, followSetToken()},
             {u"follow.reconnect"_s, none},
-
-            {u"ideas.add"_s, ideasAdd()},
-            {u"ideas.list"_s, ideasList()},
-            {u"ideas.update"_s, ideasUpdate()},
-            {u"ideas.analyze"_s, ideasAnalyze()},
-            {u"ideas.digest"_s, ideasDigest()},
-            {u"ideas.digests"_s, ideasDigests()},
-            {u"ideas.search"_s, ideasSearch()},
-            {u"ideas.similar_trades"_s, ideasSimilarTrades()},
 
             {u"options.wall"_s, optionsWall()},
             {u"options.entry_context"_s, none},

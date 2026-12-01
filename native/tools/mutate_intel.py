@@ -24,7 +24,6 @@ A = os.path.join(ROOT, "engine", "analysis")
 # (文件, 测试, 原文, 改成) —— 原文在文件里必须恰好出现一次
 MUTANTS = [
     ("econ_calendar.cpp", "tst_econ_calendar", "g.stars = jm::max(g.stars, stars);", "g.stars = stars;"),
-    ("idea_retrieval.cpp", "tst_idea_retrieval", "if (budget <= 0 || candidates.isEmpty()) return {};", "if (budget < 0 || candidates.isEmpty()) return {};"),
     ("open_risk.cpp", "tst_open_risk", "if (!(std::fabs(per[i] - want[i]) < 1e-9)) return false;", "if (!(std::fabs(per[i] - want[i]) < 1e-8)) return false;"),
     ("open_risk.cpp", "tst_open_risk", "if (!(std::fabs(per[i] - want[i]) < 1e-9)) return false;", "if (!(std::fabs(per[i] - want[i]) < 1e-11)) return false;"),
 ]

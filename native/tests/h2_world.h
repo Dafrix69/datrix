@@ -471,34 +471,6 @@ private:
     Answers* a_;
 };
 
-class IdeaSemanticStub : public IdeaSemanticOps {
-public:
-    IdeaSemanticStub(World* w, Answers* a) : w_(w), a_(a) {}
-    /// 值:null(= 不可用)| {id: 分数}。结果里可以带 callLlm: {system, user, schema}:替身就去调传进来的 llmJson 闭包(这一问记在 llm 日志里),
-    /// 再记一条 {s:"ideaSemantic", m:"llmResult", a:[{value} | {error}]},然后照常回 value(测 handler 里闭包的接线)
-    Task<std::optional<orch::RankMap>> rank(QString query, QList<OJson> pool, orch::LlmJson llm) override {
-        OJson whole;
-        const OJson v = a_->ask(u"ideaSemantic"_s, u"rank"_s, js::array({js::S(query), js::array(pool)}), &whole);
-        if (const OJson* call = whole.get(u"callLlm"_s)) {
-            OJson outcome;
-            try {
-                const OJson out = co_await llm(str(*call, u"system"_s), str(*call, u"user"_s), call->get(u"schema"_s) ? *call->get(u"schema"_s) : js::Null());
-                outcome = js::object({{u"value"_s, out}});
-            } catch (...) {
-                outcome = js::object({{u"error"_s, js::S(ibkr::orchestrate::errMessage(std::current_exception()))}});
-            }
-            w_->rec(u"ideaSemantic"_s, u"llmResult"_s, js::array({outcome}));
-        }
-        co_await w_->tick();
-        if (v.type == OJson::Null) co_return std::nullopt;
-        co_return numMapOf(v);
-    }
-
-private:
-    World* w_;
-    Answers* a_;
-};
-
 class FlyPlannerStub : public FlyPlannerOps {
 public:
     FlyPlannerStub(World* w, Answers* a) : w_(w), a_(a) {}
@@ -563,7 +535,7 @@ struct H2State : Handlers2Ports {
     H2State(World& w, Host& host, const OJson& script)
         : world(&w), host_(&host), answers(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); }), context(&host), parser_(std::make_shared<H2Parser>(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); })), pool_(&answers), alerts_(&w, &answers),
           anomaly_(&answers), events_(&w, &answers), intel_(&w, &answers), follow_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
-          similar_(&w, &answers), stockTrips_(&w, &answers), fillSync_(&w, &answers), ideaSemantic_(&w, &answers), flyPlanner_(&w, &answers), ivRecorder_(&answers),
+          similar_(&w, &answers), stockTrips_(&w, &answers), fillSync_(&w, &answers), flyPlanner_(&w, &answers), ivRecorder_(&answers),
           playbook_(&answers) {}
 
     World* world;
@@ -586,7 +558,6 @@ struct H2State : Handlers2Ports {
     SimilarContextOps& similarContext() override { return similar_; }
     StockTripsOps& stockTrips() override { return stockTrips_; }
     FillSyncOps& fillSync() override { return fillSync_; }
-    IdeaSemanticOps& ideaSemantic() override { return ideaSemantic_; }
     FlyPlannerOps& flyPlanner() override { return flyPlanner_; }
     IvRecorderOps& ivRecorder() override { return ivRecorder_; }
     PlaybookOps& playbook() override { return playbook_; }
@@ -606,7 +577,6 @@ private:
     SimilarContextStub similar_;
     StockTripsStub stockTrips_;
     FillSyncStub fillSync_;
-    IdeaSemanticStub ideaSemantic_;
     FlyPlannerStub flyPlanner_;
     IvRecorderStub ivRecorder_;
     PlaybookStub playbook_;

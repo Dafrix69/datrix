@@ -347,7 +347,7 @@ private slots:
     void contractMethodsAreSubsetOfTsMethodNames() {
         const OJson fx = jsfix::load(u"rpc-server.json"_s);
         const QStringList tsNames = stringsOf(fx.get(u"methodNames"_s));
-        QVERIFY(tsNames.size() > 90);
+        QVERIFY(tsNames.size() > 40);
         for (const QString& name : contract::contractMethodNames()) QVERIFY2(tsNames.contains(name), qPrintable(name));
         QStringList sortedNames = tsNames;
         sortedNames.sort();
