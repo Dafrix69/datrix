@@ -1,0 +1,15 @@
+# 公开仓库:只收脚本、文档与结果汇总(.py / .md / .txt / .sh / .yaml)。
+# 行情数据、由它算出来的表、缓存、日志不进仓库(ThetaData 许可不许再分发;日志里可能带真实账号)。
+*.parquet
+*.csv
+*.csv.gz
+*.log
+*.err
+*.pyc
+__pycache__/
+cache/
+cache_*/
+# 抓回来的原始查询结果
+quant_loop/src/**/*.json
+# 运行时的错误输出,当日志看
+qqq_minute_momo/out/pa_err.txt
