@@ -671,7 +671,8 @@ QJsonObject tradePageModel(const PageInput& in) {
                                                }}}},
         {u"pane"_s, c.value("pane"_L1).toString(u"result"_s)},
         {u"panes"_s, QJsonArray{QJsonObject{{u"label"_s, u"解析结果"_s}, {u"value"_s, u"result"_s}}, QJsonObject{{u"label"_s, u"蝴蝶测算"_s}, {u"value"_s, u"fly"_s}},
-                                QJsonObject{{u"label"_s, u"日内剧本"_s}, {u"value"_s, u"playbook"_s}}}},
+                                QJsonObject{{u"label"_s, u"日内剧本"_s}, {u"value"_s, u"playbook"_s}},
+                                QJsonObject{{u"label"_s, u"盘前清单"_s}, {u"value"_s, u"checklist"_s}}}},
         {u"busy"_s, c.value("busy"_L1)},
         {u"result"_s, result},
     };

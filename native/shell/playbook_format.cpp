@@ -104,4 +104,22 @@ QString rearmText(const QJsonValue& lost) {
     return lost.isDouble() ? u"B2 已失效:取到新一格时回到这条线下方再站上,或重新站回 %1 之上,才算新的一次"_s.arg(fmtLevel(lost)) : QString();
 }
 
+QJsonValue movedInfo(const QJsonObject& snap) {
+    const QJsonValue price = snap.value("price"_L1);
+    const QJsonValue openV = snap.value("bands"_L1).toObject().value("open"_L1);
+    if (!price.isDouble() || !openV.isObject()) return QJsonValue(QJsonValue::Null);
+    const QJsonObject open = openV.toObject();
+    const QJsonValue anchor = open.value("anchor"_L1), em = open.value("em"_L1);
+    if (!anchor.isDouble() || !em.isDouble()) return QJsonValue(QJsonValue::Null);
+    const double p = price.toDouble(), a = anchor.toDouble(), e = em.toDouble();
+    if (!std::isfinite(p) || !std::isfinite(a) || !std::isfinite(e) || !(e > 0)) return QJsonValue(QJsonValue::Null);
+    const QString gap = fmtGap(price, anchor);
+    return QJsonObject{
+        {u"text"_s, u"已走 %1 · 盘初预期波动的 %2%"_s.arg(gap.isEmpty() ? u"0.0"_s : gap, jsToFixed(std::fabs(p - a) / e * 100, 0))},
+        {u"hint"_s, u"现价离 09:35 那个价多远,除以盘初定价的预期波动(09:35 的平值跨式 × √(π/2):期权市场给「从 09:35 到收盘走多远」定的一个标准差)。"
+                    u"两边是同一种量——从 09:35 起的净位移,不是当日最高与最低之间的幅度,所以走出去又走回来这个数会变小。"
+                    u"只是一个比值:没有判断线,不触发提醒。"_s},
+    };
+}
+
 }  // namespace ibkr::shell::playbook

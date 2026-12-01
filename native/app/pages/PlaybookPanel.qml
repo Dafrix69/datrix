@@ -75,6 +75,13 @@ Column {
                 }
             }
             Label { visible: !!root.m.rearm; text: root.m.rearm || ""; size: 11; color: Theme.labelSecondary; css: 20.6 }
+            // 实际已走对比隐含:离 09:35 的锚多远、是盘初预期波动的百分之几(只是一个比值,没有判断线)
+            Item {
+                visible: !!root.m.moved
+                implicitWidth: movedLabel.implicitWidth; implicitHeight: movedLabel.implicitHeight
+                Label { id: movedLabel; text: root.m.moved ? root.m.moved.text : ""; size: 11; color: Theme.labelSecondary; css: 20.6 }
+                Tip { text: root.m.moved ? root.m.moved.hint : "" }
+            }
         }
         // 区间表(.pb-table:浏览器的自动表格布局——格不折行、表头可以折行;每列最少是最宽的那格,最多是表头整行也放得下;
         // 放得下全部「最多」就按「最多」的比例分多出来的宽,放不下就在「最少」上按(最多 − 最少)的比例分剩下的。全部左对齐;

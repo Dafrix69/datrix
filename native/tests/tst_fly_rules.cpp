@@ -5,6 +5,7 @@
 #include "shell/fly_rules.h"
 
 #include "shell/jsvalue.h"
+#include "shell/playbook_format.h"
 
 #include <QFile>
 #include <QJsonDocument>
@@ -170,6 +171,35 @@ private slots:
         in.playbook = c[u"playbook"].toObject();
         in.status = c[u"status"];
         compareTexts(normalize(fly::playbookTexts(fly::playbookModel(in))), list(c[u"texts"]));
+    }
+
+    // 实际已走对比隐含(playbook::movedInfo):|现价 − 09:35 的锚| ÷ 盘初预期波动。期望值是手算的,不来自原模块(原模块没有这一行)
+    void playbookMoved_data() {
+        QTest::addColumn<QString>("snap");
+        QTest::addColumn<QString>("text");
+        // 8.8 / 35.47 = 24.8%
+        QTest::newRow("上方") << uR"({"price":7718.4,"bands":{"open":{"anchor":7709.6,"em":35.47}}})"_s << u"已走 +8.8 · 盘初预期波动的 25%"_s;
+        // 26.6 / 35.47 = 75.0%
+        QTest::newRow("下方") << uR"({"price":7683.0,"bands":{"open":{"anchor":7709.6,"em":35.47}}})"_s << u"已走 −26.6 · 盘初预期波动的 75%"_s;
+        // 50 / 40 = 125%:走出一个标准差之外照写,不封顶
+        QTest::newRow("超过一倍") << uR"({"price":7750,"bands":{"open":{"anchor":7700,"em":40}}})"_s << u"已走 +50.0 · 盘初预期波动的 125%"_s;
+        QTest::newRow("没动") << uR"({"price":7700,"bands":{"open":{"anchor":7700,"em":40}}})"_s << u"已走 0.0 · 盘初预期波动的 0%"_s;
+        QTest::newRow("没有现价") << uR"({"price":null,"bands":{"open":{"anchor":7700,"em":40}}})"_s << QString();
+        QTest::newRow("没有盘初区间") << uR"({"price":7700,"bands":{"open":null,"current":{"anchor":7700,"em":20}}})"_s << QString();
+        QTest::newRow("预期波动是 0") << uR"({"price":7700,"bands":{"open":{"anchor":7700,"em":0}}})"_s << QString();
+        QTest::newRow("预期波动缺") << uR"({"price":7700,"bands":{"open":{"anchor":7700}}})"_s << QString();
+        QTest::newRow("没有 bands") << uR"({"price":7700})"_s << QString();
+    }
+    void playbookMoved() {
+        QFETCH(QString, snap);
+        QFETCH(QString, text);
+        const QJsonValue got = shell::playbook::movedInfo(QJsonDocument::fromJson(snap.toUtf8()).object());
+        if (text.isEmpty()) {
+            QVERIFY(got.isNull());
+            return;
+        }
+        QCOMPARE(got[u"text"].toString(), text);
+        QVERIFY(!got[u"hint"].toString().isEmpty());
     }
 
     void statistic() {

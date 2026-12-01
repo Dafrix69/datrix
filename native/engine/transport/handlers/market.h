@@ -32,6 +32,7 @@ private:
     util::Task<util::OJson> paResult(util::OJson params);
     util::Task<util::OJson> paComment(util::OJson params);
     util::Task<util::OJson> macroBoardMethod(util::OJson params);
+    util::Task<util::OJson> macroExtrasMethod(util::OJson params);
 
     Handlers2Ports& ports_;
 };

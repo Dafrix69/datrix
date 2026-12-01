@@ -29,5 +29,7 @@ QJsonArray bandRows(const QJsonObject& snap);
 QString gexText(const QJsonObject& wall);
 QString coverageText(const QJsonValue& coverage, const QJsonValue& oiMissing = 0);
 QString rearmText(const QJsonValue& lost);
+/// 实际已走对比隐含:现价离 09:35 的锚多远、是盘初预期波动的百分之几。{ text, hint };现价、盘初区间缺一样(或预期波动不是正数)是 null
+QJsonValue movedInfo(const QJsonObject& snap);
 
 }  // namespace ibkr::shell::playbook

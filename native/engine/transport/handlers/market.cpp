@@ -100,6 +100,7 @@ MethodTable MarketHandlers::methods() {
         {u"options.playbook_set"_s,
          syncImpl([this](const OJson& p) { return ports_.playbook().setEnabled(js::truthy(js::prop(&p, u"enabled"_s))); })},
         {u"macro.board"_s, [this](OJson p) { return macroBoardMethod(std::move(p)); }},
+        {u"macro.extras"_s, [this](OJson p) { return macroExtrasMethod(std::move(p)); }},
         {u"pa.timeframes"_s, syncImpl([this](const OJson&) { return paTimeframes(); })},
         {u"pa.analyze"_s, [this](OJson p) { return paResult(std::move(p)); }},
         {u"pa.comment"_s, [this](OJson p) { return paComment(std::move(p)); }},
@@ -428,6 +429,14 @@ util::Task<OJson> MarketHandlers::macroBoardMethod(OJson params) {
     }
     options.streamQuotes = [quotes](const QStringList&) { return quotes; };
     co_return co_await analysis::macro::macroBoard(std::move(options));
+}
+
+// 行情带的补充格(VIX 9 日 / VIX 1 日 / 罗素 2000):只走公开源,不碰券商
+util::Task<OJson> MarketHandlers::macroExtrasMethod(OJson params) {
+    analysis::macro::ExtrasOptions options;
+    options.force = js::truthy(js::prop(&params, u"force"_s));
+    options.fetcher = ports_.market().macroFetcher();
+    co_return co_await analysis::macro::macroExtras(std::move(options));
 }
 
 }  // namespace ibkr::rpc

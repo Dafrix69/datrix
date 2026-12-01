@@ -81,6 +81,8 @@ Window {
     property var flyStore: null
     /// 下单页上的 SPX / QQQ 期权墙(shell/wall_store)
     property var wallStore: null
+    /// 下单页右栏的盘前清单(shell/checklist_store)
+    property var checklist: null
     property string engineMode: "native"
 
     readonly property var st: statusStore ? statusStore.status : ({})
@@ -112,10 +114,10 @@ Window {
             var spec = rest.split("@")
             if (focus !== "") { navigateTo(spec[0], focus); if (spec.length > 1) devScrollTo = Number(spec[1]); return }
             // page:trade#parse:填一条指令并按「解析并校验」(预览引擎回 mock 的解析结果;截图对比结果卡片用)
-            // page:trade#form:fly / fly-run(填好一只蝶并测算)/ playbook:右栏翻到那一面
-            if ((form === "fly" || form === "fly-run" || form === "playbook") && root.composer) {
+            // page:trade#form:fly / fly-run(填好一只蝶并测算)/ playbook / checklist:右栏翻到那一面
+            if ((form === "fly" || form === "fly-run" || form === "playbook" || form === "checklist") && root.composer) {
                 Nav.navigate("trade")
-                root.composer.pane = form === "playbook" ? "playbook" : "fly"
+                root.composer.pane = form === "playbook" || form === "checklist" ? form : "fly"
                 if (form === "fly-run" && root.flyStore) { root.flyStore.patch({ center: "7750", targetSpot: "7745", targetTime: "14:30" }); Qt.callLater(function () { root.flyStore.run(false) }) }
                 if (spec.length > 1) devScrollTo = Number(spec[1])
                 return
@@ -472,7 +474,7 @@ Window {
         }
         Component {
             id: tradePageComp
-            TradePage { onOpenFlyEntry: flyEntryModal.open(); onOpenTerrain: { terrainModal.open(); if (root.terrain) root.terrain.refresh() } controller: root.tradePage; composer: root.composer; fly: root.fly; flyStore: root.flyStore; wallStore: root.wallStore; navigate: function (key) { Nav.navigate(key) } }
+            TradePage { onOpenFlyEntry: flyEntryModal.open(); onOpenTerrain: { terrainModal.open(); if (root.terrain) root.terrain.refresh() } controller: root.tradePage; composer: root.composer; fly: root.fly; flyStore: root.flyStore; wallStore: root.wallStore; checklist: root.checklist; navigate: function (key) { Nav.navigate(key) } }
         }
         Component {
             id: placeholder

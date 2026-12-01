@@ -457,6 +457,7 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"llm.test"_s, llmTest()},
 
             {u"macro.board"_s, macroBoard()},
+            {u"macro.extras"_s, macroBoard()},
 
             {u"events.list"_s, eventsList()},
             {u"events.set_config"_s, eventsSetConfig()},

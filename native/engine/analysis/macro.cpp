@@ -290,6 +290,45 @@ Task<OJson> macroBoard(BoardOptions options) {
     co_return js::object({{u"rows"_s, rows}, {u"at"_s, js::N(now())}, {u"live_count"_s, js::N(liveCount)}});
 }
 
+const QList<OJson>& extraSymbols() {
+    // 同一条铁律:显示的就是指数本身(^VIX9D / ^VIX1D / ^RUT),不拿 ETF 替身
+    static const QList<OJson> s{
+        js::object({{u"key"_s, js::S(u"^RUT"_s)}, {u"label"_s, js::S(u"罗素2000"_s)}, {u"fmt"_s, js::S(u"price"_s)}, {u"after"_s, js::S(u"^NDX"_s)}}),
+        js::object({{u"key"_s, js::S(u"^VIX9D"_s)}, {u"label"_s, js::S(u"VIX 9日"_s)}, {u"fmt"_s, js::S(u"plain"_s)}, {u"after"_s, js::S(u"^VIX"_s)}}),
+        js::object({{u"key"_s, js::S(u"^VIX1D"_s)}, {u"label"_s, js::S(u"VIX 1日"_s)}, {u"fmt"_s, js::S(u"plain"_s)}, {u"after"_s, js::S(u"^VIX9D"_s)}}),
+    };
+    return s;
+}
+
+Task<OJson> macroExtras(ExtrasOptions options) {
+    const double timeout = options.timeout.value_or(6.0);
+    const std::function<double()> now = options.now ? options.now : std::function<double()>(dateNowSeconds);
+    const Fetcher fetcher = options.fetcher;
+    if (!fetcher) throw util::JsError(u"macroExtras 要给取数器"_s);
+    // 公开源本身不是秒级的:一律一分钟的缓存,连着券商也不加快
+    const double ttl = options.force ? 0.0 : kTtlIdle;
+    // 三格一起发起再逐个等(同 publicQuotes):公开源不通时最多等一个时限,不是三个
+    QList<Task<Row>> started;
+    for (const OJson& item : extraSymbols()) started << cachedFetch(item, timeout, ttl, fetcher, now, !options.force);
+    OJson rows = js::array();
+    for (qsizetype i = 0; i < started.size(); ++i) {
+        const OJson& item = extraSymbols().at(i);
+        const Row cached = co_await started[i];
+        // 缓存里那一格是共享的(速记解析取 ^RUT 走的是同一个键,那一路存下来的 label 是代码):拷一份再写,名字与格式以这里的清单为准
+        OJson row = *cached;
+        row.set(u"label"_s, *item.get(u"label"_s));
+        row.set(u"fmt"_s, *item.get(u"fmt"_s));
+        // 不给涨跌幅:公开源那一路拿 chartPreviousClose 当基准,而请求的是 5 天的窗口,它是窗口之前那一天的收盘,不是昨收
+        row.set(u"change_pct"_s, OJson::null());
+        row.set(u"source"_s, js::S(u"public"_s));
+        row.set(u"instrument"_s, OJson::null());
+        row.set(u"public_only"_s, js::B(true));
+        row.set(u"after"_s, *item.get(u"after"_s));
+        rows.items.append(row);
+    }
+    co_return js::object({{u"rows"_s, rows}, {u"at"_s, js::N(now())}});
+}
+
 Task<std::optional<double>> publicIndexPrice(QString symbol, double timeout, Fetcher fetcher) {
     const QString sym = symbol.toUpper();
     static const QStringList cboeIndex{u"SPX"_s, u"NDX"_s, u"VIX"_s, u"RUT"_s};

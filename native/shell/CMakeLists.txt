@@ -36,6 +36,7 @@ qt_add_library(ibkr_shell STATIC
     spot_levels.h spot_levels.cpp
     spot_store.h spot_store.cpp
     playbook_format.h playbook_format.cpp
+    checklist_rules.h checklist_rules.cpp checklist_store.h checklist_store.cpp
     intel_rules.h intel_rules.cpp
     feed_stores.h feed_stores.cpp
     update_store.h update_store.cpp
