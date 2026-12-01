@@ -10,7 +10,6 @@ target_sources(ibkr_transport PRIVATE
     transport/handlers/sectors.h transport/handlers/sectors.cpp
     transport/handlers/quality.h transport/handlers/quality.cpp
     transport/handlers/events.h transport/handlers/events.cpp
-    transport/handlers/intel.h transport/handlers/intel.cpp
     transport/handlers/alerts.h transport/handlers/alerts.cpp
     transport/handlers/follow.h transport/handlers/follow.cpp
     transport/handlers/market.h transport/handlers/market.cpp

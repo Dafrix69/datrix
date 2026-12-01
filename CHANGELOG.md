@@ -8,6 +8,8 @@
 
 ## [未发布]
 
+- **去掉「情报」页、标的档案抽屉与 ⌘K 查标的(`intel.*`,R5)**:删掉情报时间线、全站共用的标的档案抽屉、⌘K 查标的弹窗、「持仓被提到」提醒及 `intel.*` 接口(`spec/baseline/rpc` 原先即无 `intel.*` 步骤);本地交易库 `message_log` 历史表保留不动。
+
 - **去掉「回测」页与自定义规则生成(`backtest.*` 与 `research`,R1)**:删掉五种策略回测、参数扫描、规则搭建与自然语言条件生成页面、控制器、纯计算与研究引擎及 `backtest.*` 接口,同时移除 `CustomRulesSchema` / `BacktestInstrumentSchema`。
 
 - **去掉「想法」页、想法检索与语义服务(`ideas.*`,R4)**:删掉想法备忘、AI 分析、知识总结与混合检索页面、控制器及 `ideas.*` 接口,并一并移除交易指令页票据下的「历史相似交易」。本地交易库中 `ideas`、`idea_digests`、`idea_embeddings` 历史表保留不动。

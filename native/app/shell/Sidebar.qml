@@ -7,7 +7,7 @@ import Dafri.Kit
 // 徽标是灰色胶囊(排队数不是"未读",不该喊)。窄窗口(≤1000)收成 60 宽的图标栏:组摊平,徽标换成蓝点。
 Glass {
     id: root
-    property var counts: ({ pending: 0, anomaly: 0, intel: 0 })
+    property var counts: ({ pending: 0, anomaly: 0 })
     property bool narrow: false
     radius: Theme.radiusPanel
     edge: Theme.edgePanel

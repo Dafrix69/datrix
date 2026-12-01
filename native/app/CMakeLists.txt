@@ -61,13 +61,13 @@ set_source_files_properties(shell/Nav.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(ibkr_assistant
     URI Dafri.Shell
     VERSION 1.0
-    QML_FILES Main.qml shell/Nav.qml shell/Sidebar.qml shell/Topbar.qml shell/Notice.qml shell/MacroStrip.qml shell/EventStrip.qml shell/EventList.qml shell/EventActions.qml shell/PagePlaceholder.qml shell/ConsentGate.qml shell/AlertPopup.qml shell/DossierDrawer.qml shell/LookupModal.qml
+    QML_FILES Main.qml shell/Nav.qml shell/Sidebar.qml shell/Topbar.qml shell/Notice.qml shell/MacroStrip.qml shell/EventStrip.qml shell/EventList.qml shell/EventActions.qml shell/PagePlaceholder.qml shell/ConsentGate.qml shell/AlertPopup.qml 
               pages/TrackerPage.qml pages/PositionCard.qml pages/TrackCard.qml pages/TrackForm.qml
               pages/TradePage.qml pages/OrderTicket.qml pages/PayoffChart.qml
               pages/FlyEntry.qml pages/FlyPlanner.qml pages/FlyResult.qml pages/FlyChart.qml pages/PlaybookPanel.qml pages/ChecklistPanel.qml pages/WallStrip.qml pages/TerrainReplay.qml
               pages/BoardPage.qml pages/RecordsPage.qml pages/RecordDetail.qml
               pages/SectorsPage.qml pages/EarningsPanel.qml
-              pages/ReviewPage.qml pages/ReviewResult.qml pages/PerformancePage.qml pages/PerformanceParts.qml pages/ShareCard.qml pages/IntelPage.qml pages/IntelTimeline.qml pages/AccessPage.qml pages/AccessParts.qml pages/SettingsPage.qml pages/AboutPage.qml
+              pages/ReviewPage.qml pages/ReviewResult.qml pages/PerformancePage.qml pages/PerformanceParts.qml pages/ShareCard.qml pages/AccessPage.qml pages/AccessParts.qml pages/SettingsPage.qml pages/AboutPage.qml
 )
 target_link_libraries(ibkr_assistant PRIVATE ibkr_qml_bridge ibkr_support ibkr_shell ibkr_icons ibkr_kit ibkr_kitplugin Qt6::Gui Qt6::Quick Qt6::Svg Qt6::Widgets Qt6::Network)
 # 开发时的默认位置:仓库里的示例配置、提示词、schema、条款,编出来的 C++ 引擎。打包版(IBKR_PACKAGE)不用这两个

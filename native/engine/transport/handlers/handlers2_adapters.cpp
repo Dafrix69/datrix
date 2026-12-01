@@ -94,16 +94,6 @@ private:
     orchestrate::EventsService* s_;
 };
 
-class IntelAdapter : public IntelOps {
-public:
-    explicit IntelAdapter(orchestrate::IntelService* s) : s_(s) {}
-    Task<OJson> feed(OJson params) override { return s_->feed(std::move(params)); }
-    Task<OJson> dossier(OJson params) override { return s_->dossier(std::move(params)); }
-
-private:
-    orchestrate::IntelService* s_;
-};
-
 class FollowAdapter : public FollowOps {
 public:
     explicit FollowAdapter(orchestrate::FollowService* s) : s_(s) {}
@@ -206,7 +196,7 @@ private:
 class ConcretePorts : public Handlers2Ports {
 public:
     explicit ConcretePorts(ConcreteServices s)
-        : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), anomaly_(s_.anomaly), events_(s_.events), intel_(s_.intel), follow_(s_.follow), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
+        : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), anomaly_(s_.anomaly), events_(s_.events), follow_(s_.follow), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
           tradeHistory_(s_.tradeHistory), similar_(s_.similarContext), stockTrips_(s_.stockTrips), fillSync_(s_.fillSync),
           flyPlanner_(s_.flyPlanner), ivRecorder_(s_.ivRecorder), playbook_(s_.playbook) {}
 
@@ -220,7 +210,6 @@ public:
     AlertsOps& alerts() override { return alerts_; }
     AnomalyOps& anomaly() override { return anomaly_; }
     EventsOps& events() override { return events_; }
-    IntelOps& intel() override { return intel_; }
     FollowOps& follow() override { return follow_; }
     MarketOps& market() override { return market_; }
     TradeHistoryOps& tradeHistory() override { return tradeHistory_; }
@@ -237,7 +226,6 @@ private:
     AlertsAdapter alerts_;
     AnomalyAdapter anomaly_;
     EventsAdapter events_;
-    IntelAdapter intel_;
     FollowAdapter follow_;
     MarketAdapter market_;
     TradeHistoryAdapter tradeHistory_;

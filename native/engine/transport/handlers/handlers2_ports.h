@@ -98,13 +98,6 @@ public:
     virtual bool remove(const QString& id) = 0;
 };
 
-class IntelOps {
-public:
-    virtual ~IntelOps() = default;
-    virtual util::Task<util::OJson> feed(util::OJson params) = 0;
-    virtual util::Task<util::OJson> dossier(util::OJson params) = 0;
-};
-
 class FollowOps {
 public:
     virtual ~FollowOps() = default;
@@ -191,7 +184,6 @@ public:
     virtual AlertsOps& alerts() = 0;
     virtual AnomalyOps& anomaly() = 0;
     virtual EventsOps& events() = 0;
-    virtual IntelOps& intel() = 0;
     virtual FollowOps& follow() = 0;
     virtual MarketOps& market() = 0;
     virtual TradeHistoryOps& tradeHistory() = 0;

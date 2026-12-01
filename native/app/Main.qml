@@ -44,7 +44,6 @@ Window {
     /// SPX 日内剧本、优质股异动、情报(时间线、档案、⌘K)
     property var playbook: null
     property var quality: null
-    property var intel: null
     /// 新版本检查(顶栏的「新版本」、「关于」页)
     property var updates: null
     /// 交易指令页:输入与提交(shell/trade_composer,对应 store/trade)与页面接线(shell/trade_controller)
@@ -60,8 +59,6 @@ Window {
     property var reviewPage: null
     /// 绩效体检页(shell/performance_controller)
     property var performancePage: null
-    /// 情报页、档案抽屉、⌘K 查标的(shell/intel_controller)
-    property var intelPage: null
     /// 接入页(shell/access_controller)
     property var accessPage: null
     /// 设置页、关于页(shell/settings_controller、about_controller)
@@ -129,22 +126,6 @@ Window {
                 }
                 devRetry.start()
                 if (spec.length > 1) devScrollTo = Number(spec[1])
-                return
-            }
-            // page:intel#form:dossier[-<滚动>]|lookup:时间线读回来之后打开 NVDA 的档案(抽屉正文滚到那里)/ 开过 NVDA 再打开查标的(截图对比用)
-            if ((form.indexOf("dossier") === 0 || form === "lookup") && spec[0] === "intel" && root.intelPage) {
-                Nav.navigate("intel")
-                devRetry.job = function () {
-                    var it = root.intelPage
-                    if (!it.page.timeline || !it.page.timeline.groups) return false
-                    if (it.dossier.symbol !== "NVDA") it.openDossier("NVDA")
-                    if (form === "lookup") { it.closeDossier(); it.setLookupOpen(true); return true }
-                    // 滚动要等档案读回来(内容没撑开时滚不过去)
-                    if (!it.dossier.ready) return false
-                    if (form.length > 7) { var y = Number(form.slice(7)); Qt.callLater(function () { dossierDrawer.bodyScroll = y }) }
-                    return true
-                }
-                devRetry.start()
                 return
             }
             // page:performance#form:signals|sizer|share:读回账本后点「给信号打分」/ 填权益 50000、比例 1.5 / 打开分享卡片(截图对比用)
@@ -243,8 +224,6 @@ Window {
         target: root.recordsPage
         ignoreUnknownSignals: true
         function onReviewRequested(id) { Nav.navigate("review") }
-        // 点代码徽章:打开那只标的的档案(全站共用的抽屉,不切页)
-        function onDossierRequested(symbol) { if (root.intelPage) root.intelPage.openDossier(symbol) }
     }
     // 提醒写进通知流的那一条(shell/alerter 的 notified;重要事件报的提醒由 C++ 直接交给它)
     Connections {
@@ -262,8 +241,6 @@ Window {
         // 标的档案的「K 线」:换成它来分析(页面挂上之后)
         // 价位穿越、异动弹窗的「查看」:那一只的行滚到眼前、闪一下
         if (page === "sectors" && symbol && root.sectorsPage) Qt.callLater(function () { root.sectorsPage.focus(symbol) })
-        // 「持仓的票被提到」的「查看」:直接打开它的档案(pages/Intel.tsx 的 useNavFocus)
-        if (page === "intel" && symbol && root.intelPage) root.intelPage.openDossier(symbol)
     }
     /// 「写进指令框」(时间线上像单子的消息、事件的「应对」):只写、不发;翻到解析结果那一面、切到交易指令页、说一句
     function writeInstruction(text) {
@@ -352,7 +329,7 @@ Window {
         anchors.bottomMargin: 10
         narrow: root.width <= 1000
         width: narrow ? 60 : 228
-        counts: ({ pending: root.st.pending_count || 0, anomaly: root.quality ? root.quality.unread : 0, intel: root.intel ? root.intel.unread : 0 })
+        counts: ({ pending: root.st.pending_count || 0, anomaly: root.quality ? root.quality.unread : 0 })
     }
 
     Item {
@@ -373,7 +350,6 @@ Window {
                            : Nav.current === "sectors" && root.sectorsPage ? sectorsPageComp
                            : Nav.current === "review" && root.reviewPage ? reviewPageComp
                            : Nav.current === "performance" && root.performancePage ? performancePageComp
-                           : Nav.current === "intel" && root.intelPage ? intelPageComp
                            : Nav.current === "access" && root.accessPage ? accessPageComp
                            : Nav.current === "settings" && root.settingsPage ? settingsPageComp
                            : Nav.current === "about" && root.aboutPage ? aboutPageComp : placeholder
@@ -397,10 +373,6 @@ Window {
         Component {
             id: performancePageComp
             PerformancePage { controller: root.performancePage }
-        }
-        Component {
-            id: intelPageComp
-            IntelPage { controller: root.intelPage; onWrite: function (t) { root.writeInstruction(t) } }
         }
         Component {
             id: settingsPageComp
@@ -450,25 +422,6 @@ Window {
         connected: !!root.st.broker_connected
         onWrite: function (text) { root.writeInstruction(text) }
     }
-    // 全站共用的标的档案与 ⌘K 查标的(shell/DossierHost.tsx):哪一页都能开
-    DossierDrawer {
-        id: dossierDrawer
-        controller: root.intelPage
-        // 「写指令」:指令框换成「代码 」开头,翻到解析结果,切过去(不说话)
-        onWrite: function (t) { if (root.composer) { root.composer.text = t; root.composer.pane = "result" } Nav.navigate("trade") }
-        onWriteTimeline: function (t) { root.writeInstruction(t) }
-    }
-    LookupModal { controller: root.intelPage }
-    // ⌘K(Windows 上 Ctrl+K):在输入框里也生效,这组键在这个软件里没有别的含义
-    // 只在主窗口是活动窗口时:原生确认框开着时按了不该在后面弹出查标的(Electron 的确认框在主进程,渲染层收不到按键)。
-    // macOS 上 Qt 把 Ctrl 映射成 ⌘、物理 Control 是 Meta:原版认 metaKey || ctrlKey,两个都要
-    Shortcut {
-        sequences: ["Ctrl+K", "Meta+K"]
-        context: Qt.ApplicationShortcut
-        enabled: !!root.intelPage && root.active
-        onActivated: root.intelPage.setLookupOpen(true)
-    }
-
     ConsentGate {
         anchors.fill: parent
         z: 100

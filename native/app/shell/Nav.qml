@@ -16,9 +16,7 @@ QtObject {
             { key: "sectors", icon: "sf-squares", label: "板块", badge: "anomaly" },
             { key: "review", icon: "sf-review", label: "交易分析", badge: "" },
             { key: "performance", icon: "sf-gauge", label: "绩效体检", badge: "" },
-            // 放在研究组末尾:⌘1…9 按侧栏顺序切页,前九项不动
-            { key: "intel", icon: "sf-antenna", label: "情报", badge: "intel" } ] },
-        { key: "app", title: "应用", bottom: true, items: [
+ ] },        { key: "app", title: "应用", bottom: true, items: [
             { key: "access", icon: "sf-plug", label: "接入", badge: "" },
             { key: "settings", icon: "sf-gear", label: "设置", badge: "" },
             { key: "about", icon: "sf-info", label: "关于", badge: "" } ] }

@@ -37,10 +37,10 @@ EXE = "engine/orchestrate/services/"
 MAP = {
     "fill_sync.cpp": ["tst_svc_fillsync"], "fill_sync.h": ["tst_svc_fillsync"],
     "broker_link.cpp": ["tst_svc_brokerlink"], "broker_link.h": ["tst_svc_brokerlink"],
-    "market_data.cpp": ["tst_svc_marketdata", "tst_svc_trades", "tst_svc_intel"], "market_data.h": ["tst_svc_marketdata"],
+    "market_data.cpp": ["tst_svc_marketdata", "tst_svc_trades"], "market_data.h": ["tst_svc_marketdata"],
     "stock_trips.cpp": ["tst_svc_trades"], "trade_history.cpp": ["tst_svc_trades"], "similar_context.cpp": ["tst_svc_trades"], "similar_context.h": ["tst_svc_trades"],
-    "events.cpp": ["tst_svc_events", "tst_svc_intel"], "events.h": ["tst_svc_events"], "public_fetch.cpp": ["tst_svc_events"],
-    "intel.cpp": ["tst_svc_intel"], "pool.cpp": ["tst_svc_pool"], "assignment_watch.cpp": ["tst_svc_assignment"],
+    "events.cpp": ["tst_svc_events"], "events.h": ["tst_svc_events"], "public_fetch.cpp": ["tst_svc_events"],
+    "pool.cpp": ["tst_svc_pool"], "assignment_watch.cpp": ["tst_svc_assignment"],
     "fly_planner.cpp": ["tst_svc_flyplanner"], "iv_recorder.cpp": ["tst_svc_ivrecorder"],
     "svc_runtime.cpp": ["tst_svc_runtime"], "svc_host.cpp": ["tst_svc_fillsync"],
 }
@@ -56,7 +56,7 @@ def h(f, old, new, nth=None):
     H.append((f, old, new, nth))
 
 
-F, L, M, E, I, PL, A, V, FP, T = ("fill_sync.cpp", "broker_link.cpp", "market_data.cpp", "events.cpp", "intel.cpp", "pool.cpp", "assignment_watch.cpp", "iv_recorder.cpp", "fly_planner.cpp", "trade_history.cpp")
+F, L, M, E, PL, A, V, FP, T = ("fill_sync.cpp", "broker_link.cpp", "market_data.cpp", "events.cpp", "pool.cpp", "assignment_watch.cpp", "iv_recorder.cpp", "fly_planner.cpp", "trade_history.cpp")
 # ---- fillSync(钱路径:成交同步)
 h(F, "if (nowMs - lastAt_ < kMinGapMs) co_return std::nullopt;", "if (nowMs - lastAt_ <= kMinGapMs) co_return std::nullopt;")
 h(F, "    lastAt_ = nowMs;\n    Task<std::optional<double>> run", "    Task<std::optional<double>> run")

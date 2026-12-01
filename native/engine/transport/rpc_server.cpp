@@ -77,7 +77,6 @@ const LaneTable& defaultLaneTable() {
             // 重要事件的清单:从没拉到过日历源时同步等它(最多 8 秒),不该挡下单
             u"events.list"_s,
             // 信息链路:读本地库合成时间线,消息上"此刻的价"按批读已订着的行情;档案多读一次持仓(常驻缓存)
-            u"intel.feed"_s, u"intel.dossier"_s,
         };
         return t;
     }();

@@ -19,7 +19,6 @@
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
 #include "orchestrate/services/follow_service.h"
-#include "orchestrate/services/intel.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/flow_recorder.h"
 #include "orchestrate/services/market_data.h"
@@ -167,7 +166,6 @@ struct EngineServer::Impl {
     std::unique_ptr<orch::PlaybookService> playbook;
     std::unique_ptr<orch::FollowService> follow;
     std::unique_ptr<orch::EventsService> events;
-    std::unique_ptr<orch::IntelService> intel;
     std::vector<std::unique_ptr<HandlerBase>> domains;
     QTimer* warmTimer = nullptr;
 
@@ -431,15 +429,6 @@ void EngineServer::install() {
     i.follow = std::make_unique<orch::FollowService>(h);
     // 重要事件:内置日程 + 公开日历 + 自定义,只给界面一份清单;提醒的节拍在界面里
     i.events = std::make_unique<orch::EventsService>(h);
-    // 信息链路:频道里看到的每一条消息落底账、认标的;时间线与档案现算。取价只走已订着的行情
-    orch::AnomalyService* anomaly = i.anomaly.get();
-    i.intel = std::make_unique<orch::IntelService>(h, *i.market, *i.events, [anomaly](const QString& symbol) -> std::optional<double> {
-        const auto hit = anomaly->metricsOf(symbol);
-        if (!hit || !hit->metrics) return std::nullopt;
-        const OJson* v = js::prop(&*hit->metrics, u"change_pct"_s);
-        return js::isNum(v) ? std::optional<double>(v->n) : std::nullopt;
-    });
-    i.follow->onSeen = [intel = i.intel.get()](const util::DiscordMessage& m, bool trusted) { util::detach(intel->record(m, trusted)); };
 
     i.alertsPort = makeAlertsPort(*i.alerts);
     i.linkPort = makeBrokerLinkPort(*i.brokerLink);
@@ -453,7 +442,6 @@ void EngineServer::install() {
     cs.alerts = i.alerts.get();
     cs.anomaly = i.anomaly.get();
     cs.events = i.events.get();
-    cs.intel = i.intel.get();
     cs.follow = i.follow.get();
     cs.market = i.market.get();
     cs.tradeHistory = i.tradeHistory.get();

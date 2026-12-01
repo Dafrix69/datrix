@@ -279,23 +279,6 @@ private:
     Answers* a_;
 };
 
-class IntelStub : public IntelOps {
-public:
-    IntelStub(World* w, Answers* a) : w_(w), a_(a) {}
-    Task<OJson> feed(OJson params) override {
-        const OJson v = a_->ask(u"intel"_s, u"feed"_s, js::array({params}));
-        return later<OJson>(w_, [v] { return v; });
-    }
-    Task<OJson> dossier(OJson params) override {
-        const OJson v = a_->ask(u"intel"_s, u"dossier"_s, js::array({params}));
-        return later<OJson>(w_, [v] { return v; });
-    }
-
-private:
-    World* w_;
-    Answers* a_;
-};
-
 class FollowStub : public FollowOps {
 public:
     FollowStub(World* w, Answers* a) : w_(w), a_(a) {}
@@ -534,7 +517,7 @@ private:
 struct H2State : Handlers2Ports {
     H2State(World& w, Host& host, const OJson& script)
         : world(&w), host_(&host), answers(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); }), context(&host), parser_(std::make_shared<H2Parser>(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); })), pool_(&answers), alerts_(&w, &answers),
-          anomaly_(&answers), events_(&w, &answers), intel_(&w, &answers), follow_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
+          anomaly_(&answers), events_(&w, &answers), follow_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
           similar_(&w, &answers), stockTrips_(&w, &answers), fillSync_(&w, &answers), flyPlanner_(&w, &answers), ivRecorder_(&answers),
           playbook_(&answers) {}
 
@@ -551,7 +534,6 @@ struct H2State : Handlers2Ports {
     AlertsOps& alerts() override { return alerts_; }
     AnomalyOps& anomaly() override { return anomaly_; }
     EventsOps& events() override { return events_; }
-    IntelOps& intel() override { return intel_; }
     FollowOps& follow() override { return follow_; }
     MarketOps& market() override { return market_; }
     TradeHistoryOps& tradeHistory() override { return tradeHistory_; }
@@ -570,7 +552,6 @@ private:
     AlertsStub alerts_;
     AnomalyStub anomaly_;
     EventsStub events_;
-    IntelStub intel_;
     FollowStub follow_;
     MarketStub market_;
     TradeHistoryStub tradeHistory_;
