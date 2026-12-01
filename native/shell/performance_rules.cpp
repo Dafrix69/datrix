@@ -265,45 +265,6 @@ QJsonObject ledgerModel(const QJsonValue& r, const PageInput& in) {
     return {{u"title"_s, u"账本(新的在前,%1 笔)"_s.arg(rows.size())}, {u"table"_s, paged(rows, 20, in.ledgerPage)}, {u"meta"_s, strings(meta)}};
 }
 
-QJsonObject signalsModel(const PageInput& in) {
-    QJsonObject out{{u"button"_s, T(in.signalData) ? u"重新打分"_s : u"给信号打分"_s}, {u"loading"_s, in.signalsLoading}, {u"error"_s, in.signalsError}};
-    out[u"working"_s] = in.signalsLoading && !T(in.signalData);
-    const QJsonValue d = in.signalData;
-    if (!T(d)) return out;
-    if (!T(d[u"total"_s])) {
-        out[u"empty"_s] = u"还没有记下的信号。价位提醒与盯异动每发一条、强势股筛选扫出今天新入选的、K线 PA 读出方向,都会记一笔。"_s;
-        return out;
-    }
-    static const QHash<QString, QString> tone{{u"good"_s, u"ok"_s}, {u"info"_s, u"info"_s}, {u"warn"_s, u"warn"_s}, {u"bad"_s, u"bad"_s}};
-    const auto spct = [](const QJsonValue& v) { return !has(v) ? u"—"_s : u"%1%2%"_s.arg(N(v) > 0 ? u"+"_s : QString(), S(v)); };
-    QJsonArray groups;
-    for (const QJsonValue& g : arr(d[u"groups"_s])) {
-        QJsonArray rows;
-        for (const QJsonValue& h : arr(g[u"horizons"_s]))
-            rows.append(QJsonObject{{u"key"_s, S(h[u"horizon"_s])},
-                                    {u"cells"_s, QJsonObject{{u"h"_s, S(h[u"horizon"_s]) + u" 个交易日"_s}, {u"n"_s, S(h[u"n"_s])}, {u"indep"_s, S(h[u"independent"_s])},
-                                                             {u"mean"_s, QJsonObject{{u"text"_s, spct(h[u"mean_pct"_s])}, {u"tone"_s, sign(h[u"mean_pct"_s])}}},
-                                                             {u"hit"_s, !has(h[u"hit_rate"_s]) ? u"—"_s : S(h[u"hit_rate"_s]) + u"%"_s}, {u"base"_s, spct(h[u"baseline_pct"_s])},
-                                                             {u"edge"_s, QJsonObject{{u"text"_s, spct(h[u"edge_pct"_s])}, {u"tone"_s, sign(h[u"edge_pct"_s])}}},
-                                                             {u"t"_s, !has(h[u"t"_s]) ? u"—"_s : S(h[u"t"_s])}}}});
-        groups.append(QJsonObject{{u"key"_s, u"%1:%2"_s.arg(S(g[u"source"_s]), has(g[u"variant"_s]) ? S(g[u"variant"_s]) : QString())},
-                                  {u"tone"_s, tone.value(S(g[u"tone"_s]), u"info"_s)}, {u"title"_s, u"%1 · %2 条"_s.arg(S(g[u"label"_s]), S(g[u"signals"_s]))},
-                                  {u"verdict"_s, S(g[u"verdict"_s])}, {u"rows"_s, rows}});
-    }
-    out[u"groups"_s] = groups;
-    QStringList missing;
-    for (const QJsonValue& m : arr(d[u"missing_symbols"_s])) missing << S(m);
-    const QJsonValue recent = arr(d[u"recent"_s]).isEmpty() ? QJsonValue() : arr(d[u"recent"_s]).first();
-    out[u"meta"_s] = strings({opt(!missing.isEmpty(), u"取不到日线:"_s + missing.join(u"、"_s)),
-                              opt(T(d[u"dropped"_s][u"uncovered"_s]), u"%1 条比取到的日线还早,没算"_s.arg(S(d[u"dropped"_s][u"uncovered"_s]))),
-                              opt(T(d[u"dropped"_s][u"no_baseline"_s]), u"%1 条之前的日线不够,没有基线"_s.arg(S(d[u"dropped"_s][u"no_baseline"_s]))),
-                              opt(T(recent), u"最近一条:%1 %2 %3"_s.arg(fmtShort(recent[u"at"_s], in), S(recent[u"symbol"_s]), S(recent[u"label"_s])))});
-    QJsonArray notes;
-    for (const QJsonValue& n : arr(d[u"notes"_s])) notes.append(S(n));
-    out[u"notes"_s] = notes;
-    return out;
-}
-
 }  // namespace
 
 QString usd(const QJsonValue& v) {
@@ -353,35 +314,6 @@ QJsonObject advicePatch(const QJsonValue& a) {
     return {{u"protections"_s, QJsonObject{{key, a[u"suggested"_s]}}}};
 }
 
-QString cardSubtitle(const QJsonValue& r, const QString& scope, const QString& kind, int days) {
-    static const QHash<QString, QString> scopeLabel{{u"all"_s, u"全部账户"_s}, {u"live"_s, u"实盘"_s}, {u"paper"_s, u"模拟盘"_s}};
-    static const QHash<QString, QString> kindLabel{{u"all"_s, u"全部品种"_s}, {u"butterfly"_s, u"蝴蝶"_s}, {u"stock"_s, u"股票"_s}, {u"option"_s, u"期权"_s}};
-    QString s = scopeLabel.value(scope);
-    if (scope == u"all") {
-        const bool paper = N(r[u"mix"_s][u"paper"_s]) > 0, live = N(r[u"mix"_s][u"live"_s]) > 0;
-        s = paper && live ? u"实盘 + 模拟盘"_s : paper ? u"模拟盘"_s : u"实盘"_s;
-    }
-    return u"%1 · %2 · %3"_s.arg(s, kindLabel.value(kind), days ? u"最近 %1 天"_s.arg(days) : u"全部时间"_s);
-}
-
-QString cardFootnote(const QJsonValue& r) {
-    const double n = N(r[u"stats"_s][u"trades"_s]);
-    const QString base = u"本机代码计算 · 不含账户信息 · 不构成投资建议"_s;
-    return n < 20 ? u"样本 %1 笔,偏少 · %2"_s.arg(jsNumberToString(n), base) : base;
-}
-
-QString safeImageName(const QString& name) {
-    QString out;
-    const QString src = name.isEmpty() ? u"交易体检"_s : name;
-    // Array.from 按码点走:代理对整个留着(码点不小于 32),再按 UTF-16 截 60
-    for (qsizetype i = 0; i < src.size(); ++i) {
-        const QChar c = src[i];
-        out += c.unicode() < 32 || QStringView(u"\\/:*?\"<>|").contains(c) ? QChar(u'_') : c;
-    }
-    out.truncate(60);
-    return out.isEmpty() ? u"交易体检"_s : out;
-}
-
 // { scope, kind, days, scopes, kinds, dayOptions, loading, error, working, empty, mix, share, findings, advice, stats, equity, groups, execution,
 //   sizer, ledger, signals }
 QJsonObject pageModel(const PageInput& in) {
@@ -401,7 +333,6 @@ QJsonObject pageModel(const PageInput& in) {
     const QJsonValue r = in.data;
     page[u"working"_s] = in.loading && !T(r);
     const bool trades = T(r) && T(r[u"stats"_s][u"trades"_s]);
-    page[u"share"_s] = trades;
     page[u"empty"_s] = T(r) && !trades ? u"这个范围里还没有已了结的交易。连上 TWS 打开一次「交易分析」同步成交,或用命令行导入 Flex 期权仓位。"_s : QString();
     if (T(r) && T(r[u"mix"_s][u"live"_s]) && T(r[u"mix"_s][u"paper"_s]))
         page[u"mix"_s] = u"这个范围里实盘 %1 笔、模拟 %2 笔,下面的数字、结论和保护规则建议都是两边合起来算的。模拟盘的成交与滑点不是真的;要看真实水平,右上角切到「实盘」。"_s.arg(
@@ -427,7 +358,6 @@ QJsonObject pageModel(const PageInput& in) {
         page[u"sizer"_s] = sizerModel(r, in);
         if (!arr(r[u"trades"_s]).isEmpty()) page[u"ledger"_s] = ledgerModel(r, in);
     }
-    page[u"signals"_s] = signalsModel(in);
     return page;
 }
 
@@ -439,7 +369,6 @@ QStringList pageTexts(const QJsonObject& page) {
     for (const QJsonValue& d : page[u"dayOptions"_s].toArray())
         if (d[u"value"_s].toInt() == page[u"days"_s].toInt()) t << d[u"label"_s].toString();
     t << u"重新计算"_s;
-    if (page[u"share"_s].toBool()) t << u"分享卡片"_s;
     t << u"冠军们天天盯的几个数:胜率 × 盈亏比 = 期望值,再看回撤与行为。"_s;
     if (!page[u"error"_s].toString().isEmpty()) t << u"算不出来"_s << page[u"error"_s].toString();
     if (page[u"working"_s].toBool()) t << u"正在翻账本…"_s;
@@ -517,22 +446,6 @@ QStringList pageTexts(const QJsonObject& page) {
             pager(l[u"table"_s]);
             strs(l[u"meta"_s]);
         }
-    }
-    t << u"信号成绩单"_s;
-    const QJsonObject sg = page[u"signals"_s].toObject();
-    t << sg[u"button"_s].toString() << u"价位提醒、盯异动、强势股新入选、K线 PA 读出的方向,每一条之后押对了没有;要连 TWS 取日线"_s;
-    if (sg[u"working"_s].toBool()) t << u"正在逐只取日线…"_s;
-    if (!sg[u"error"_s].toString().isEmpty()) t << u"算不出来"_s << sg[u"error"_s].toString();
-    if (sg.contains(u"empty"_s)) t << sg[u"empty"_s].toString();
-    for (const QJsonValue& g : sg[u"groups"_s].toArray()) {
-        t << g[u"title"_s].toString() << g[u"verdict"_s].toString();
-        table({u"持有"_s, u"走完(条)"_s, u"不重叠(段)"_s, u"平均"_s, u"押对"_s, u"随手一天"_s, u"多出"_s, u"t"_s}, g[u"rows"_s],
-              {u"h"_s, u"n"_s, u"indep"_s, u"mean"_s, u"hit"_s, u"base"_s, u"edge"_s, u"t"_s});
-    }
-    if (sg.contains(u"groups"_s)) {
-        strs(sg[u"meta"_s]);
-        t << u"这些数是怎么算的、能信到什么程度"_s;
-        strs(sg[u"notes"_s]);
     }
     return t;
 }

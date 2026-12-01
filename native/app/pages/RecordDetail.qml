@@ -53,7 +53,6 @@ Column {
                 Row {
                     anchors.right: parent.right
                     spacing: 6
-                    Button { visible: !!root.d.review; small: true; text: "分析这笔交易"; onClicked: if (root.controller) root.controller.review(root.d.id) }
                     Button { small: true; kind: "text"; text: "收起"; onClicked: if (root.controller) root.controller.close() }
                 }
                 Rectangle { y: parent.height - 0.5; width: parent.width; height: 0.5; color: Theme.separator }

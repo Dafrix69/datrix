@@ -158,21 +158,6 @@ ParamsSchema recordsList() { return obj({{u"limit"_s, optional(numOrStr())}}); }
 ParamsSchema recordsGet() { return obj({{u"id"_s, optional(str())}}); }
 
 // ---------------------------------------------------------------- review.ts
-ParamsSchema reviewCandidates() {
-    return obj({
-        // 老 handler 是 Number(limit ?? 200) || 200:数字串、0 都照收
-        {u"limit"_s, optional(numOrStr())},
-        // 老 handler 只看真假
-        {u"include_local"_s, unknown()},
-    });
-}
-ParamsSchema reviewAnalyze() {
-    return obj({
-        {u"id"_s, str()},
-        {u"timeframe"_s, optional(str())},
-        {u"exit"_s, unknown()},
-    });
-}
 ParamsSchema reviewPerformance() {
     return obj({
         {u"scope"_s, optional(zod::enumOf({u"all"_s, u"live"_s, u"paper"_s}))},
@@ -181,7 +166,6 @@ ParamsSchema reviewPerformance() {
         {u"days"_s, optional(num())},
     });
 }
-ParamsSchema reviewSignals() { return obj({{u"days"_s, optional(num())}}); }
 
 // ---------------------------------------------------------------- sectors.ts
 ParamsSchema sectorsAdd() { return obj({{u"name"_s, str()}}); }
@@ -371,10 +355,7 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"quality.remove"_s, qualityRemove()},
             {u"quality.set_config"_s, qualitySetConfig()},
 
-            {u"review.candidates"_s, reviewCandidates()},
-            {u"review.analyze"_s, reviewAnalyze()},
             {u"review.performance"_s, reviewPerformance()},
-            {u"review.signals"_s, reviewSignals()},
 
             {u"sectors.list"_s, none},
             {u"sectors.add"_s, sectorsAdd()},

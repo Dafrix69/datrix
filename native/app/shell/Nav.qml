@@ -14,7 +14,6 @@ QtObject {
             { key: "tracker", icon: "sf-target", label: "持仓追踪", badge: "" } ] },
         { key: "research", title: "研究", bottom: false, items: [
             { key: "sectors", icon: "sf-squares", label: "板块", badge: "anomaly" },
-            { key: "review", icon: "sf-review", label: "交易分析", badge: "" },
             { key: "performance", icon: "sf-gauge", label: "绩效体检", badge: "" },
  ] },        { key: "app", title: "应用", bottom: true, items: [
             { key: "access", icon: "sf-plug", label: "接入", badge: "" },

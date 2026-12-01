@@ -49,8 +49,6 @@ public:
     Q_INVOKABLE void open(const QString& id);
     Q_INVOKABLE void close();
     Q_INVOKABLE void exportAll();
-    /// 蝴蝶单的「分析这笔交易」:壳去交易分析页
-    Q_INVOKABLE void review(const QString& id) { emit reviewRequested(id); }
 
     std::function<double()> now;
     QTimeZone zone = QTimeZone::systemTimeZone();
@@ -63,7 +61,6 @@ public:
 signals:
     void pageChanged();
     void detailChanged();
-    void reviewRequested(const QString& id);
 
 private:
     void rebuild();

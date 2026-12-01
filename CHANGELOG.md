@@ -8,6 +8,8 @@
 
 ## [未发布]
 
+- **去掉「交易分析」页、信号成绩单与分享卡片(`review.candidates` / `review.analyze` / `review.signals`,R6)**:删掉交易分析页面、控制器与处理函数，移除绩效体检页的信号成绩单与分享卡片以及交易记录详情里的「分析这笔交易」入口（绩效体检本体 `review.performance` 暂留待定；本地交易库与历史成交表保留不动）。
+
 - **去掉「情报」页、标的档案抽屉与 ⌘K 查标的(`intel.*`,R5)**:删掉情报时间线、全站共用的标的档案抽屉、⌘K 查标的弹窗、「持仓被提到」提醒及 `intel.*` 接口(`spec/baseline/rpc` 原先即无 `intel.*` 步骤);本地交易库 `message_log` 历史表保留不动。
 
 - **去掉「回测」页与自定义规则生成(`backtest.*` 与 `research`,R1)**:删掉五种策略回测、参数扫描、规则搭建与自然语言条件生成页面、控制器、纯计算与研究引擎及 `backtest.*` 接口,同时移除 `CustomRulesSchema` / `BacktestInstrumentSchema`。
