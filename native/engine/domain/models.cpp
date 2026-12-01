@@ -281,11 +281,6 @@ IBKR_SCHEMA(ideaDigestSchema, z::object({{u"summary"_s, z::str()->trim()->min(1)
                                           {u"patterns"_s, strArray(8)},
                                           {u"actions"_s, strArray(6)}})
                                    ->strict())
-IBKR_SCHEMA(paCommentSchema, z::object({{u"summary"_s, z::str()->trim()->min(1)},
-                                         {u"reading"_s, z::str()->trim()->defaulted(OJson::string(QString()))},
-                                         {u"watch"_s, strArray(6)},
-                                         {u"risks"_s, strArray(6)}})
-                                  ->strict())
 IBKR_SCHEMA(parseResultSchema, z::object({{u"orders"_s, z::array(parsedOrderSchema().shared_from_this())->defaulted(js::array())},
                                            {u"rejections"_s, z::array(rejectionSchema().shared_from_this())->defaulted(js::array())}})
                                     ->strict())

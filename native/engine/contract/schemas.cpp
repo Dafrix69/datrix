@@ -205,8 +205,6 @@ ParamsSchema llmTest() {
 }
 
 // ---------------------------------------------------------------- market.ts
-// 不带 symbol:按规矩归 schema 报「缺少 symbol」;给了个非字符串同理
-ParamsSchema bookSnapshot() { return obj({{u"symbol"_s, str()}}); }
 // 老 handler 是 Boolean(params["force"]):给什么都收,照旧
 ParamsSchema macroBoard() { return obj({{u"force"_s, optional(truthyOf())}}); }
 
@@ -245,12 +243,6 @@ ParamsSchema playbookSet() { return obj({{u"enabled"_s, boolean()}})->strict(); 
 // ---------------------------------------------------------------- pool.ts
 ParamsSchema poolSetWatch() {
     return obj({{u"symbol"_s, str()}, {u"price"_s, optional(boolean())}, {u"anomaly"_s, optional(boolean())}});
-}
-
-// ---------------------------------------------------------------- priceaction.ts
-/// pa.analyze 与 pa.comment 同一份。rth / force 老 handler 都是 Boolean(x) / 三值判断:给什么都收,照旧
-ParamsSchema paAnalyze() {
-    return obj({{u"symbol"_s, str()}, {u"timeframe"_s, optional(str())}, {u"rth"_s, unknown()}, {u"force"_s, unknown()}});
 }
 
 // ---------------------------------------------------------------- quality.ts
@@ -413,7 +405,6 @@ ParamsSchema trackerCloseNow() { return obj({{u"id"_s, requiredButReportedByHand
 const std::vector<NamedSchema>& paramsSchemas() {
     static const std::vector<NamedSchema> table = [] {
         const ParamsSchema none = noParams();
-        const ParamsSchema paAnalyzeSchema = paAnalyze();
         const ParamsSchema sectorsIdSchema = sectorsId();
         const ParamsSchema diagnoseSchema = diagnose();
         const ParamsSchema launchSchema = launch();
@@ -424,8 +415,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"alerts.refresh"_s, alertsRefresh()},
             {u"alerts.poll"_s, none},
             {u"alerts.set_touch_config"_s, alertsSetTouchConfig()},
-
-            {u"book.snapshot"_s, bookSnapshot()},
 
             {u"llm.catalog"_s, none},
             {u"llm.patch"_s, llmPatch()},
@@ -485,10 +474,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"options.terrain"_s, obj({{u"date"_s, optional(str())}})},
             {u"options.playbook"_s, none},
             {u"options.playbook_set"_s, playbookSet()},
-
-            {u"pa.timeframes"_s, none},
-            {u"pa.analyze"_s, paAnalyzeSchema},
-            {u"pa.comment"_s, paAnalyzeSchema},
 
             {u"pool.set_watch"_s, poolSetWatch()},
 

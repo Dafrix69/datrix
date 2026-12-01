@@ -29,7 +29,7 @@ const LaneTable& defaultLaneTable() {
         // 界面每几秒自动打一次的周期轮询(对应 Python _LOW_PRIORITY_METHODS)。
         // 引擎仍是顺序执行,这里只做"插队":用户亲手发的请求先于轮询处理,
         // 否则「解析并校验」会排在 macro.board / tracker.reconcile 后面。
-        t.low = {u"system.status"_s, u"macro.board"_s, u"alerts.poll"_s, u"pending.poll"_s, u"positions.list"_s, u"sectors.quotes"_s, u"pa.analyze"_s, u"book.snapshot"_s, u"macro.extras"_s};
+        t.low = {u"system.status"_s, u"macro.board"_s, u"alerts.poll"_s, u"pending.poll"_s, u"positions.list"_s, u"sectors.quotes"_s, u"macro.extras"_s};
         // 本地道:同步的本地库 / 配置读写,来了就答,不排队——删一行成分股是一次 SQLite 写,没道理排在等网络的行情请求后面。
         t.local = {
             u"system.status"_s,
@@ -60,9 +60,9 @@ const LaneTable& defaultLaneTable() {
         };
         // 读道:只读的行情 / 探测 / 纯计算,最多 kReadConcurrency 个并发;彼此独立,也不碰下单状态
         t.read = {
-            u"positions.list"_s, u"options.entry_context"_s, u"sectors.earnings"_s, u"sectors.quotes"_s, u"pa.analyze"_s, u"book.snapshot"_s, u"options.wall"_s, u"macro.board"_s,
+            u"positions.list"_s, u"options.entry_context"_s, u"sectors.earnings"_s, u"sectors.quotes"_s, u"options.wall"_s, u"macro.board"_s,
             u"backtest.run"_s, u"backtest.strategies"_s, u"backtest.sweep"_s,
-            u"pa.timeframes"_s, u"tws.scan"_s, u"tws.diagnose"_s, u"futu.scan"_s, u"futu.diagnose"_s,
+            u"tws.scan"_s, u"tws.diagnose"_s, u"futu.scan"_s, u"futu.diagnose"_s,
             u"tracker.target_preview"_s,
             // 下单页的历史相似交易:读本地库,过期蝴蝶的结算价可能要取一次日线,放读道不挡下单
             u"ideas.similar_trades"_s,

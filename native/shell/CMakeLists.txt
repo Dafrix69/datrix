@@ -61,9 +61,6 @@ qt_add_library(ibkr_shell STATIC
     order_stores.h order_stores.cpp
     board_controller.h board_controller.cpp
     records_rules.h records_rules.cpp
-    market_rules.h market_rules.cpp
-    pa_spec.h pa_spec.cpp
-    market_controller.h market_controller.cpp
     ideas_rules.h ideas_rules.cpp
     ideas_controller.h ideas_controller.cpp
     sectors_rules.h sectors_rules.cpp

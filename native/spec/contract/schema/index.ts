@@ -28,9 +28,8 @@ import { EarningsParamsSchema } from "./sectors.js";
 import { NoParamsSchema } from "./kit.js";
 import type { ParamsSchema } from "./kit.js";
 import { LlmPatchParamsSchema, LlmTestParamsSchema } from "./llm.js";
-import { BookSnapshotParamsSchema, MacroBoardParamsSchema } from "./market.js";
+import { MacroBoardParamsSchema } from "./market.js";
 import { TerrainParamsSchema, FlyPlanParamsSchema, IvRecorderSetParamsSchema, OptionsSpotParamsSchema, OptionsWallParamsSchema, PlaybookSetParamsSchema } from "./options.js";
-import { PaAnalyzeParamsSchema } from "./priceaction.js";
 import { PoolSetWatchParamsSchema } from "./pool.js";
 import {
   QualityAddParamsSchema, QualityRemoveParamsSchema, QualitySetConfigParamsSchema, QualityUpdateParamsSchema,
@@ -57,8 +56,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "alerts.refresh": AlertsRefreshParamsSchema,
   "alerts.poll": NoParamsSchema,
   "alerts.set_touch_config": AlertsSetTouchConfigParamsSchema,
-
-  "book.snapshot": BookSnapshotParamsSchema,
 
   "llm.catalog": NoParamsSchema,
   "llm.patch": LlmPatchParamsSchema,
@@ -118,10 +115,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "options.terrain": TerrainParamsSchema,
   "options.playbook": NoParamsSchema,
   "options.playbook_set": PlaybookSetParamsSchema,
-
-  "pa.timeframes": NoParamsSchema,
-  "pa.analyze": PaAnalyzeParamsSchema,
-  "pa.comment": PaAnalyzeParamsSchema,
 
   "pool.set_watch": PoolSetWatchParamsSchema,
 

@@ -31,7 +31,6 @@ const z::Schema& schemaByName(const QString& n) {
     if (n == u"BacktestInstrumentSchema") return backtestInstrumentSchema();
     if (n == u"IdeaAnalysisSchema") return ideaAnalysisSchema();
     if (n == u"IdeaDigestSchema") return ideaDigestSchema();
-    if (n == u"PACommentSchema") return paCommentSchema();
     if (n == u"ParseResultSchema") return parseResultSchema();
     throw std::logic_error("unknown schema");
 }
@@ -70,8 +69,8 @@ private slots:
             ++n;
             failed += r.success ? 0 : 1;
         }
-        QCOMPARE(n, 7368);
-        QCOMPARE(failed, 6422);
+        QCOMPARE(n, 7145);
+        QCOMPARE(failed, 6244);
     }
 
     void llmPayloads() {

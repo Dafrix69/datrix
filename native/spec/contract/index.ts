@@ -11,7 +11,6 @@ import type {
   AlertsCreateParams, AlertsDeleteParams, AlertsList, AlertsPollResult, AlertsRefreshParams, AlertsRefreshResult,
   AlertsSetTouchConfigParams, MaTouchConfig, Watch,
 } from "./alerts.js";
-import type { BookSnapshot, BookSnapshotParams } from "./book.js";
 import type {
   BrokerCatalog, BrokerConnectParams, BrokerConnectResult, BrokerDisconnectResult, BrokerSelectParams,
   BrokerSelectResult, DiagnoseParams, DiagnoseResults, FutuScanResult, FutuSetPasswordParams, FutuUnlockParams,
@@ -38,7 +37,6 @@ import type {
 } from "./options.js";
 import type { ReviewPerformanceParams, ReviewPerformanceResult } from "./performance.js";
 import type { ReviewSignalsParams, ReviewSignalsResult } from "./signals.js";
-import type { PaAnalyzeParams, PaAnalyzeResult, PaCommentResult, PaTimeframesResult } from "./priceaction.js";
 import type { PoolSetWatchParams, PoolWatch } from "./pool.js";
 import type {
   ReviewAnalyzeParams, ReviewAnalyzeResult, ReviewCandidatesParams, ReviewCandidatesResult,
@@ -72,7 +70,6 @@ import type {
 
 export type * from "./alerts.js";
 export type * from "./backtest.js";
-export type * from "./book.js";
 export type * from "./connection.js";
 export type * from "./events.js";
 export type * from "./intel.js";
@@ -86,7 +83,6 @@ export type * from "./performance.js";
 export type * from "./signals.js";
 export type * from "./pool.js";
 export type * from "./positions.js";
-export type * from "./priceaction.js";
 export type * from "./quality.js";
 export type * from "./records.js";
 export type * from "./review.js";
@@ -106,8 +102,6 @@ export interface RpcMethods {
   "alerts.refresh": { params: AlertsRefreshParams; result: AlertsRefreshResult };
   "alerts.poll": { params: NoParams; result: AlertsPollResult };
   "alerts.set_touch_config": { params: AlertsSetTouchConfigParams; result: { config: MaTouchConfig } };
-
-  "book.snapshot": { params: BookSnapshotParams; result: BookSnapshot };
 
   "llm.catalog": { params: NoParams; result: LlmCatalog };
   /** 回执就是改完之后的 llm.catalog */
@@ -186,11 +180,6 @@ export interface RpcMethods {
   /** SPX 日内剧本此刻的样子:三条预期波动区间、状态、触发线与目标、加速档。读内存里循环留下的那一份 */
   "options.playbook": { params: NoParams; result: PlaybookSnapshot };
   "options.playbook_set": { params: PlaybookSetParams; result: PlaybookSnapshot };
-
-  "pa.timeframes": { params: NoParams; result: PaTimeframesResult };
-  "pa.analyze": { params: PaAnalyzeParams; result: PaAnalyzeResult };
-  /** 同 pa.analyze,外加模型的一份解读 */
-  "pa.comment": { params: PaAnalyzeParams; result: PaCommentResult };
 
   "pool.set_watch": { params: PoolSetWatchParams; result: PoolWatch };
 

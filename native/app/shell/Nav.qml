@@ -13,7 +13,6 @@ QtObject {
             { key: "records", icon: "sf-doc", label: "交易记录", badge: "" },
             { key: "tracker", icon: "sf-target", label: "持仓追踪", badge: "" } ] },
         { key: "research", title: "研究", bottom: false, items: [
-            { key: "market", icon: "sf-candles", label: "行情", badge: "" },
             { key: "ideas", icon: "sf-bulb", label: "想法", badge: "" },
             { key: "sectors", icon: "sf-squares", label: "板块", badge: "anomaly" },
             { key: "backtest", icon: "sf-chart", label: "回测", badge: "" },
@@ -30,7 +29,6 @@ QtObject {
 
     /// 旧页面里的跳转目标(子页 / 页内一节)→ 侧栏项
     readonly property var parentOf: ({
-        pa: "market", book: "market",
         tws: "access", futu: "access", accounts: "access", llm: "access", follow: "access",
         alerts: "sectors", quality: "sectors"
     })
