@@ -56,8 +56,6 @@ Window {
     property var recordsPage: null
     /// 板块页(shell/sectors_controller)
     property var sectorsPage: null
-    /// 回测页(shell/backtest_controller)
-    property var backtestPage: null
     /// 交易分析页(shell/review_controller)
     property var reviewPage: null
     /// 绩效体检页(shell/performance_controller)
@@ -119,24 +117,6 @@ Window {
             // page:records#form:<记录 id>:打开那一条的单据(截图对比详情用)
             if (spec[0] === "records" && form !== "" && root.recordsPage) { Nav.navigate("records"); root.recordsPage.open(form); if (spec.length > 1) devScrollTo = Number(spec[1]); return }
             // page:board#form:feed:往通知流里推两条(看板的通知那一块接没接上,tests/tst_shell 的 boardShowsTheFeed 用)
-            // page:backtest#form:run|sweep|custom|option:填 NVDA 跑一次 / 换均线交叉扫参数 / 换自定义策略 / 换买入蝴蝶(截图对比用,同在浏览器里点一遍)
-            if ((form === "run" || form === "sweep" || form === "custom" || form === "option") && spec[0] === "backtest" && root.backtestPage) {
-                Nav.navigate("backtest")
-                // 策略目录读回来之后再点(扫参数要先有可扫的策略)
-                devRetry.job = function () {
-                    var bt = root.backtestPage
-                    if (!bt.page.strategyOptions || bt.page.strategyOptions.length === 0) return false
-                    bt.setSymbol("NVDA")
-                    if (form === "run") bt.run()
-                    else if (form === "custom") bt.setStrategy("custom")
-                    else if (form === "option") bt.setInstType("butterfly")
-                    else { bt.setStrategy("sma_cross"); bt.runSweep() }
-                    return true
-                }
-                devRetry.start()
-                if (spec.length > 1) devScrollTo = Number(spec[1])
-                return
-            }
             // page:review#form:run|stock:读回候选后点「分析」(默认那一笔是蝶)/ 先选股票那一笔再分析(截图对比用)
             if ((form === "run" || form === "stock") && spec[0] === "review" && root.reviewPage) {
                 Nav.navigate("review")
@@ -391,7 +371,6 @@ Window {
                            : Nav.current === "board" && root.board ? boardPageComp
                            : Nav.current === "records" && root.recordsPage ? recordsPageComp
                            : Nav.current === "sectors" && root.sectorsPage ? sectorsPageComp
-                           : Nav.current === "backtest" && root.backtestPage ? backtestPageComp
                            : Nav.current === "review" && root.reviewPage ? reviewPageComp
                            : Nav.current === "performance" && root.performancePage ? performancePageComp
                            : Nav.current === "intel" && root.intelPage ? intelPageComp
@@ -410,10 +389,6 @@ Window {
         Component {
             id: sectorsPageComp
             SectorsPage { controller: root.sectorsPage }
-        }
-        Component {
-            id: backtestPageComp
-            BacktestPage { controller: root.backtestPage }
         }
         Component {
             id: reviewPageComp

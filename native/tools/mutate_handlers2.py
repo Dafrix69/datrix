@@ -29,7 +29,6 @@ DOMAINS = {
     "sectors": (["sectors.cpp"], ["tst_h2_sectors"]),
     "review": (["review.cpp"], ["tst_h2_review"]),
     "market": (["market.cpp"], ["tst_h2_market"]),
-    "backtest": (["backtest.cpp"], ["tst_h2_backtest"]),
 }
 WORK = "/Users/dafrix/Developer/ibkr/work/mut-handlers2"
 WORKER = os.environ["DOMAIN"]

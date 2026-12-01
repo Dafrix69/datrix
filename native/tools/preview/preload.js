@@ -161,13 +161,6 @@ contextBridge.exposeInMainWorld('dafri', {
   accountsInfo: () => ipcRenderer.invoke('accounts-info'),
   changeAccount: (change) => ipcRenderer.invoke('accounts-change', change),
 
-  // ---- 策略回测(纯计算,不下单)----------------------------------------
-  backtestStrategies: () => ipcRenderer.invoke('rpc', { method: 'backtest.strategies', params: {} }),
-  runBacktest: (spec) => ipcRenderer.invoke('rpc', { method: 'backtest.run', params: spec }),
-  sweepBacktest: (spec) => ipcRenderer.invoke('rpc', { method: 'backtest.sweep', params: spec }),
-  parseBacktestRules: (text) =>
-    ipcRenderer.invoke('rpc', { method: 'backtest.parse_rules', params: { text } }),
-
   // ---- 期权墙 + 价位警告(只读:只算、只通知,不下单)--------------------
   optionWall: (spec) => ipcRenderer.invoke('rpc', { method: 'options.wall', params: spec }),
   // 蝴蝶测算:开仓之前估「标的在某个时刻走到某个点位」时这只蝶值多少(只算,不下单)

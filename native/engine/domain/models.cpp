@@ -221,26 +221,6 @@ z::SchemaPtr makeStockPick() {
         ->strict();
 }
 
-z::SchemaPtr makeRuleOperand() {
-    return z::object({{u"kind"_s, z::enumOf({u"indicator"_s, u"const"_s})},
-                      {u"name"_s, z::enumOf(kRuleIndicators)->nullable()->defaulted(OJson::null())},
-                      {u"period"_s, looseInt()->pipe(z::number()->min(1)->max(250))->nullable()->defaulted(OJson::null())},
-                      {u"value"_s, looseFloat()->nullable()->defaulted(OJson::null())}})
-        ->strict()
-        ->superRefine([](const OJson& o, z::CheckCtx& ctx) {
-            static const QStringList needsPeriod{u"sma"_s, u"ema"_s, u"rsi"_s, u"highest"_s, u"lowest"_s, u"change_pct"_s};
-            if (js::str(f(o, u"kind")) == u"indicator") {
-                const OJson* name = f(o, u"name");
-                if (!js::truthy(name)) ctx.addIssue(u"指标操作数缺少 name"_s);
-                else if (needsPeriod.contains(js::str(name)) && !js::truthy(f(o, u"period"))) ctx.addIssue(u"指标 %1 需要 period"_s.arg(js::str(name)));
-            } else if (isNull(f(o, u"value"))) {
-                ctx.addIssue(u"常数操作数缺少 value"_s);
-            }
-        });
-}
-
-z::SchemaPtr strArray(double maxN) { return z::array(z::string())->max(maxN)->defaulted(js::array()); }
-
 }  // namespace
 
 #define IBKR_SCHEMA(fn, expr)                    \
@@ -257,18 +237,6 @@ IBKR_SCHEMA(parsedOrderSchema, makeParsedOrder())
 IBKR_SCHEMA(rejectionSchema, makeRejection())
 IBKR_SCHEMA(stockPickSchema, makeStockPick())
 IBKR_SCHEMA(sectorPicksSchema, z::object({{u"stocks"_s, z::array(stockPickSchema().shared_from_this())->min(1)->max(15)}})->strict())
-IBKR_SCHEMA(ruleOperandSchema, makeRuleOperand())
-IBKR_SCHEMA(ruleConditionSchema, z::object({{u"left"_s, ruleOperandSchema().shared_from_this()}, {u"op"_s, z::enumOf(kRuleOps)}, {u"right"_s, ruleOperandSchema().shared_from_this()}})->strict())
-IBKR_SCHEMA(customRulesSchema, z::object({{u"entry"_s, z::array(ruleConditionSchema().shared_from_this())->min(1)->max(6)},
-                                           {u"exit"_s, z::array(ruleConditionSchema().shared_from_this())->max(6)->defaulted(js::array())}})
-                                    ->strict())
-IBKR_SCHEMA(backtestInstrumentSchema,
-            z::object({{u"type"_s, z::enumOf({u"stock"_s, u"call"_s, u"put"_s, u"call_spread"_s, u"put_spread"_s, u"butterfly"_s})->defaulted(OJson::string(u"stock"_s))},
-                       {u"dte"_s, looseInt()->pipe(z::number()->min(1)->max(365))->defaulted(OJson::number(30))},
-                       {u"offset_pct"_s, looseFloat()->pipe(z::number()->min(-30)->max(30))->defaulted(OJson::number(0))},
-                       {u"width_pct"_s, looseFloat()->pipe(z::number()->gt(0)->max(20))->defaulted(OJson::number(2))},
-                       {u"risk_pct"_s, looseFloat()->pipe(z::number()->gt(0)->max(100))->defaulted(OJson::number(10))}})
-                ->strict())
 IBKR_SCHEMA(parseResultSchema, z::object({{u"orders"_s, z::array(parsedOrderSchema().shared_from_this())->defaulted(js::array())},
                                            {u"rejections"_s, z::array(rejectionSchema().shared_from_this())->defaulted(js::array())}})
                                     ->strict())

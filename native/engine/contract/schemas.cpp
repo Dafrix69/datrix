@@ -46,37 +46,6 @@ ParamsSchema alertsSetTouchConfig() {
     });
 }
 
-// ---------------------------------------------------------------- backtest.ts
-ParamsSchema backtestRun() {
-    return obj({
-        {u"symbol"_s, str()},
-        // golden-rpc 有一条只带一个坏代码的请求,期望的是「股票代码不合法」:这三项没带不能在这里拒
-        {u"start"_s, requiredButReportedByHandler()},
-        {u"end"_s, requiredButReportedByHandler()},
-        {u"strategy"_s, requiredButReportedByHandler()},
-        {u"params"_s, optional(recordUnknown())},
-        {u"rules"_s, unknown()},
-        {u"instrument"_s, unknown()},
-        {u"cost_pct"_s, unknown()},
-    });
-}
-ParamsSchema backtestSweep() {
-    return obj({
-        {u"symbols"_s, zod::array(str())},
-        {u"start"_s, unknown()},
-        {u"end"_s, unknown()},
-        {u"strategy"_s, unknown()},
-        {u"grid"_s, optional(zod::record(zod::string(), zod::array(numOrStr())))},
-        {u"instrument"_s, unknown()},
-        {u"cost_pct"_s, unknown()},
-        {u"split_pct"_s, unknown()},
-        {u"folds"_s, unknown()},
-        {u"objective"_s, unknown()},
-    });
-}
-// 不带 text 由 handler 报「策略描述为空」:golden-rpc 钉着这一句
-ParamsSchema backtestParseRules() { return obj({{u"text"_s, requiredButReportedByHandler()}}); }
-
 // ---------------------------------------------------------------- connection.ts
 // provider:不给 / 给个不认识的,都由 handler 报「只支持 ibkr、futu」,所以收 unknown
 ParamsSchema brokerSelect() { return obj({{u"provider"_s, unknown()}}); }
@@ -377,10 +346,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"intel.feed"_s, intelFeed()},
             {u"intel.dossier"_s, intelDossier()},
 
-            {u"backtest.strategies"_s, none},
-            {u"backtest.run"_s, backtestRun()},
-            {u"backtest.sweep"_s, backtestSweep()},
-            {u"backtest.parse_rules"_s, backtestParseRules()},
 
             {u"broker.catalog"_s, none},
             {u"broker.select"_s, brokerSelect()},

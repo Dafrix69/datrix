@@ -24,10 +24,6 @@ inline const QStringList kRejectionCodes{QStringLiteral("MISSING_QUANTITY"), QSt
                                          QStringLiteral("INCOMPLETE_OPTION"), QStringLiteral("AMBIGUOUS_TRIGGER"), QStringLiteral("UNKNOWN_ACCOUNT"),
                                          QStringLiteral("EXCEEDS_LIMIT"), QStringLiteral("UNSUPPORTED"), QStringLiteral("UNCLEAR")};
 inline constexpr int kMaxTagLen = 12;
-inline const QStringList kRuleIndicators{QStringLiteral("close"), QStringLiteral("open"), QStringLiteral("high"), QStringLiteral("low"),
-                                         QStringLiteral("sma"), QStringLiteral("ema"), QStringLiteral("rsi"), QStringLiteral("highest"),
-                                         QStringLiteral("lowest"), QStringLiteral("change_pct"), QStringLiteral("macd_hist")};
-inline const QStringList kRuleOps{QStringLiteral(">"), QStringLiteral("<"), QStringLiteral(">="), QStringLiteral("<="), QStringLiteral("cross_up"), QStringLiteral("cross_down")};
 
 // 各 schema(同 TS 的同名导出)
 const util::zod::Schema& legSchema();
@@ -38,10 +34,6 @@ const util::zod::Schema& parsedOrderSchema();
 const util::zod::Schema& rejectionSchema();
 const util::zod::Schema& stockPickSchema();
 const util::zod::Schema& sectorPicksSchema();
-const util::zod::Schema& ruleOperandSchema();
-const util::zod::Schema& ruleConditionSchema();
-const util::zod::Schema& customRulesSchema();
-const util::zod::Schema& backtestInstrumentSchema();
 const util::zod::Schema& parseResultSchema();
 
 /// 乘数的数值:非有限、零或负数一律按 100(乘数只会让敞口变大)
