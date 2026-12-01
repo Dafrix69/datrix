@@ -35,12 +35,6 @@ QString ruleLabel(const QString& rule);
 QString adviceText(const QJsonValue& advice);
 QJsonObject advicePatch(const QJsonValue& advice);
 
-/// 分享卡片(shareCardDraw.ts 的 cardSubtitle / cardFootnote)
-QString cardSubtitle(const QJsonValue& r, const QString& scope, const QString& kind, int days);
-QString cardFootnote(const QJsonValue& r);
-/// 存图时的文件名(main.js 的 image-export):控制字符、路径分隔符与 Windows 保留字符换成下划线,最多 60 个 UTF-16 码元,空了是「交易体检」
-QString safeImageName(const QString& name);
-
 struct PageInput {
     QString scope = QStringLiteral("all"), kind = QStringLiteral("all");
     int days = 0;
@@ -51,10 +45,6 @@ struct PageInput {
     QString adviceBusy;
     // ---- 仓位计算器(权益与比例记在本机;每份最大亏损的起手值是账本里的中位数,换了数据重来)
     QJsonValue sizerEquity, sizerPct = 1, sizerUnit;
-    // ---- 信号成绩单
-    QJsonValue signalData;
-    bool signalsLoading = false;
-    QString signalsError;
     // ---- 两张表的页码(从 1 数)
     int ledgerPage = 1, execPage = 1;
     double nowMs = 0;

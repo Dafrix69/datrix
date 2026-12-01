@@ -64,8 +64,6 @@ const LaneTable& defaultLaneTable() {
             u"tracker.target_preview"_s,
             // 绩效体检:读本地库算账,过期蝴蝶的结算价可能要取一次日线,同上
             u"review.performance"_s,
-            // 信号成绩单:读本地库的信号日志,逐只取日线(10 分钟缓存),纯计算
-            u"review.signals"_s,
             // 蝴蝶测算:取现价与三条腿的盘口 / IV(自己的行情流,不碰盯盘的),纯计算。开着自动刷新时十秒一次,不该排在交易道上
             u"options.fly_plan"_s,
             // 测算面板上的实时现价:读常驻行情流里的那一笔,界面两秒一次

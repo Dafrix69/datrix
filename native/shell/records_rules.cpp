@@ -360,7 +360,6 @@ QJsonObject detailModel(const DetailInput& in) {
         {u"title"_s, title},
         {u"status"_s, orders::statusLabel(record, u"进行中"_s)},
         {u"statusTint"_s, orders::bucketTint(orders::statusBucket(record))},
-        {u"review"_s, c.value("combo_strategy"_L1) == QJsonValue(u"BUTTERFLY"_s)},
         {u"ticket"_s, ticket.isObject() ? QJsonValue(trade::ticketModel(ticket.toObject())) : QJsonValue::Null},
         {u"stageCurrent"_s, orders::stageCurrent(record)},
         {u"errorDetail"_s, jsTruthy(record.value("error_detail"_L1)) ? jsString(record.value("error_detail"_L1)) : QString()},
@@ -398,7 +397,6 @@ QStringList pageTexts(const QJsonObject& p, const QJsonObject& d) {
         return out;
     }
     out << d.value("title"_L1).toString() << d.value("status"_L1).toString();
-    if (d.value("review"_L1).toBool()) out << u"分析这笔交易"_s;
     out << u"收起"_s;
     if (d.value("ticket"_L1).isObject()) {
         trade::ticketTexts(d.value("ticket"_L1).toObject(), out);

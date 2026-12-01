@@ -38,7 +38,6 @@
 #include "shell/board_controller.h"
 #include "shell/records_controller.h"
 #include "util/run_marker.h"
-#include "shell/review_controller.h"
 #include "shell/performance_controller.h"
 #include "shell/access_controller.h"
 #include "shell/settings_controller.h"
@@ -460,13 +459,8 @@ int main(int argc, char* argv[]) {
     shell::SectorsStore sectors(&bridge, &store, &alerts, &quality);
     shell::SectorsController sectorsPage(&sectors, &alerts, &quality, &store, &alerter);
     sectorsPage.measure = trackerPage.measure;
-    // 交易分析页:选中、周期、EM、类型记在本机;交易记录详情里的「分析这笔交易」交给它(页面挂上再办)
-    shell::ReviewController reviewPage(&bridge, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
-    QObject::connect(&recordsPage, &shell::RecordsController::reviewRequested, &reviewPage, &shell::ReviewController::request);
     // 绩效体检页:范围、品种、天数、仓位计算器的权益与比例记在本机;按建议填入经确认框走 settings.patch
     shell::PerformanceController performancePage(&bridge, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
-    performancePage.pickSavePath = [](const QString& title, const QString& defaultPath, const QString& filter) { return QFileDialog::getSaveFileName(nullptr, title, defaultPath, filter); };
-    performancePage.downloadsDir = [] { return QStandardPaths::writableLocation(QStandardPaths::DownloadLocation); };
     // 接入页:TWS / 富途的检测与诊断、账户、大模型、Discord 跟单;子页签记在本机。账户的改动走壳(校验、确认框、写配置、重启引擎)
     shell::AccessController accessPage(&bridge, &store, &llm, &actions, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // 预览引擎碰不到配置:用 React 预览台 mock 的那一份(三条连接、没有占位账号),截图对比才同一份数据
@@ -487,15 +481,6 @@ int main(int argc, char* argv[]) {
         support.changeAccount(o, std::move(done));
     };
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &accessPage, [&accessPage](const QString& name, const QJsonValue& data) { accessPage.onEngineEvent(name, data); });
-    performancePage.imageWriter = [](const QByteArray& png, const QString& path) -> QString {
-        QImage image;
-        if (!image.loadFromData(png, "PNG") || image.isNull()) return u"图片不合法"_s;
-        if (path.isEmpty()) {
-            QGuiApplication::clipboard()->setImage(image);
-            return {};
-        }
-        return image.save(path, "PNG") ? QString() : u"写不进去:"_s + path;
-    };
 
 
     // 新版本检查:启动 30 秒后问一次 GitHub,之后 12 小时一次(store/update.ts 的 startUpdateChecks)。
@@ -576,7 +561,6 @@ int main(int argc, char* argv[]) {
                               {u"fly"_s, QVariant::fromValue<QObject*>(withEngine ? &flyPage : nullptr)},
                               {u"board"_s, QVariant::fromValue<QObject*>(withEngine ? &boardPage : nullptr)},
                               {u"recordsPage"_s, QVariant::fromValue<QObject*>(withEngine ? &recordsPage : nullptr)},
-                              {u"reviewPage"_s, QVariant::fromValue<QObject*>(withEngine ? &reviewPage : nullptr)},
                               {u"performancePage"_s, QVariant::fromValue<QObject*>(withEngine ? &performancePage : nullptr)},
                               {u"accessPage"_s, QVariant::fromValue<QObject*>(withEngine ? &accessPage : nullptr)},
                               {u"desktopShell"_s, QVariant::fromValue<QObject*>(&desktop)},

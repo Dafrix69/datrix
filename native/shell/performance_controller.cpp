@@ -6,12 +6,8 @@
 #include "shell/jsvalue.h"
 #include "shell/status_store.h"
 
-#include <QCoreApplication>
 #include <QDateTime>
-#include <QDir>
-#include <QFile>
 #include <QPointer>
-#include <QStandardPaths>
 #include <QSettings>
 
 #include <cmath>
@@ -47,9 +43,6 @@ PerformanceController::PerformanceController(Bridge* bridge, StatusStore* status
 
 QObject* PerformanceController::equityChart() const { return equityChart_; }
 
-QString PerformanceController::cardSubtitle() const { return performance::cardSubtitle(in_.data, in_.scope, in_.kind, in_.days); }
-QString PerformanceController::cardFootnote() const { return performance::cardFootnote(in_.data); }
-
 QString PerformanceController::read(const QString& key) const { return QSettings(settingsPath_, QSettings::IniFormat).value(key).toString(); }
 void PerformanceController::write(const QString& key, const QVariant& value) const {
     QSettings s(settingsPath_, QSettings::IniFormat);
@@ -69,7 +62,6 @@ void PerformanceController::reset() {
     in_.sizerPct = positive(s.value(u"sizer/pct"_s), 1);
     in_.data = QJsonValue::Null;
     in_.sizerUnit = QJsonValue::Null;
-    in_.signalData = QJsonValue::Null;
     equityChart_->setSpec({});
     rebuild();
 }
@@ -180,22 +172,6 @@ void PerformanceController::applyAdvice(const QString& rule) {
     });
 }
 
-void PerformanceController::scoreSignals() {
-    in_.signalsLoading = true;
-    in_.signalsError.clear();
-    rebuild();
-    const QJsonObject spec = in_.days ? QJsonObject{{u"days"_s, in_.days}} : QJsonObject{};
-    const int gen = generation_;
-    QPointer<PerformanceController> self(this);
-    bridge_->rpc(this, u"review.signals"_s, spec, [self, gen](const EngineReply& r) {
-        if (!self || gen != self->generation_) return;
-        if (r.ok) self->in_.signalData = r.result;
-        else self->in_.signalsError = r.error;
-        self->in_.signalsLoading = false;
-        self->rebuild();
-    });
-}
-
 void PerformanceController::setSizerEquity(const QVariant& v) {
     in_.sizerEquity = fromInput(v);
     write(u"sizer/equity"_s, in_.sizerEquity.isNull() ? QVariant() : QVariant(jsString(in_.sizerEquity)));
@@ -221,55 +197,6 @@ void PerformanceController::setLedgerPage(int page) {
 void PerformanceController::setExecPage(int page) {
     in_.execPage = page;
     rebuild();
-}
-
-QJsonObject PerformanceController::exportImage(const QString& action, const QString& dataUrl, const QString& name) {
-    const QString verb = action == u"copy" ? u"拷贝"_s : u"保存"_s;
-    const auto fail = [&](const QString& error) {
-        if (status_) status_->showError(u"%1失败:%2"_s.arg(verb, error));
-        return QJsonObject{{u"ok"_s, false}, {u"error"_s, error}};
-    };
-    const QString prefix = u"data:image/png;base64,"_s;
-    if (!dataUrl.startsWith(prefix) || dataUrl.size() > 12 * 1024 * 1024) return fail(u"图片不合法"_s);
-    return exportPng(action, QByteArray::fromBase64(QStringView(dataUrl).mid(prefix.size()).toLatin1(), QByteArray::AbortOnBase64DecodingErrors), name);
-}
-
-QString PerformanceController::cardImagePath() const {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).filePath(u"ibkr-share-card-%1.png"_s.arg(QCoreApplication::applicationPid()));
-}
-
-QJsonObject PerformanceController::exportCard(const QString& action, const QString& name) {
-    QFile f(cardImagePath());
-    QByteArray png;
-    if (f.open(QIODevice::ReadOnly) && f.size() <= 12 * 1024 * 1024) png = f.readAll();
-    f.close();
-    f.remove();
-    return exportPng(action, png, name);
-}
-
-QJsonObject PerformanceController::exportPng(const QString& action, const QByteArray& png, const QString& name) {
-    const QString verb = action == u"copy" ? u"拷贝"_s : u"保存"_s;
-    const auto fail = [&](const QString& error) {
-        if (status_) status_->showError(u"%1失败:%2"_s.arg(verb, error));
-        return QJsonObject{{u"ok"_s, false}, {u"error"_s, error}};
-    };
-    // 弹保存框之前先认出是 PNG(main.js 先 createFromDataURL、isEmpty 就拒)
-    if (!png.startsWith(QByteArray("\x89PNG\r\n\x1a\n", 8)) || !imageWriter) return fail(u"图片不合法"_s);
-    if (action == u"copy") {
-        if (const QString error = imageWriter(png, QString()); !error.isEmpty()) return fail(error);
-        if (status_) status_->showInfo(u"已拷贝到剪贴板,可以直接粘贴"_s);
-        return {{u"ok"_s, true}};
-    }
-    if (action == u"save") {
-        const QString dir = downloadsDir ? downloadsDir() : QString();
-        const QString start = (dir.isEmpty() ? QString() : dir + u'/') + performance::safeImageName(name) + u".png"_s;
-        const QString path = pickSavePath ? pickSavePath(u"保存分享卡片"_s, start, u"PNG 图片 (*.png)"_s) : QString();
-        if (path.isEmpty()) return {{u"ok"_s, false}, {u"canceled"_s, true}};
-        if (const QString error = imageWriter(png, path); !error.isEmpty()) return fail(error);
-        if (status_) status_->showInfo(u"已保存:"_s + path);
-        return {{u"ok"_s, true}, {u"path"_s, path}};
-    }
-    return fail(u"未知操作"_s);
 }
 
 void PerformanceController::rebuild() {

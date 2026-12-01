@@ -55,8 +55,6 @@ Window {
     property var recordsPage: null
     /// 板块页(shell/sectors_controller)
     property var sectorsPage: null
-    /// 交易分析页(shell/review_controller)
-    property var reviewPage: null
     /// 绩效体检页(shell/performance_controller)
     property var performancePage: null
     /// 接入页(shell/access_controller)
@@ -114,29 +112,13 @@ Window {
             // page:records#form:<记录 id>:打开那一条的单据(截图对比详情用)
             if (spec[0] === "records" && form !== "" && root.recordsPage) { Nav.navigate("records"); root.recordsPage.open(form); if (spec.length > 1) devScrollTo = Number(spec[1]); return }
             // page:board#form:feed:往通知流里推两条(看板的通知那一块接没接上,tests/tst_shell 的 boardShowsTheFeed 用)
-            // page:review#form:run|stock:读回候选后点「分析」(默认那一笔是蝶)/ 先选股票那一笔再分析(截图对比用)
-            if ((form === "run" || form === "stock") && spec[0] === "review" && root.reviewPage) {
-                Nav.navigate("review")
-                devRetry.job = function () {
-                    var rv = root.reviewPage
-                    if (!rv.page.options || rv.page.options.length === 0) return false
-                    if (form === "stock") rv.select("stk:p9001")
-                    rv.analyze()
-                    return true
-                }
-                devRetry.start()
-                if (spec.length > 1) devScrollTo = Number(spec[1])
-                return
-            }
-            // page:performance#form:signals|sizer|share:读回账本后点「给信号打分」/ 填权益 50000、比例 1.5 / 打开分享卡片(截图对比用)
-            if ((form === "signals" || form === "sizer" || form === "share") && spec[0] === "performance" && root.performancePage) {
+            // page:performance#form:sizer:读回账本后填权益 50000、比例 1.5(截图对比用)
+            if (form === "sizer" && spec[0] === "performance" && root.performancePage) {
                 Nav.navigate("performance")
                 devRetry.job = function () {
                     var pf = root.performancePage
                     if (!pf.page.hasData) return false
-                    if (form === "signals") pf.scoreSignals()
-                    else if (form === "share") { if (!pageLoader.item || !pageLoader.item.openShare) return false; pageLoader.item.openShare() }
-                    else { pf.setSizerEquity(50000); pf.setSizerPct(1.5) }
+                    pf.setSizerEquity(50000); pf.setSizerPct(1.5)
                     return true
                 }
                 devRetry.start()
@@ -217,13 +199,6 @@ Window {
         target: root.accessPage
         ignoreUnknownSignals: true
         function onNotify(title, body) { root.pushNotification(title, body) }
-    }
-    // 交易记录页:蝴蝶单的「分析这笔交易」去交易分析页;点代码徽章打开那只标的的档案(情报)。
-    // 这两页搬过来之前只切到那一页的位置(带过去的 id / 标的等页面搬过来时接上)
-    Connections {
-        target: root.recordsPage
-        ignoreUnknownSignals: true
-        function onReviewRequested(id) { Nav.navigate("review") }
     }
     // 提醒写进通知流的那一条(shell/alerter 的 notified;重要事件报的提醒由 C++ 直接交给它)
     Connections {
@@ -348,7 +323,6 @@ Window {
                            : Nav.current === "board" && root.board ? boardPageComp
                            : Nav.current === "records" && root.recordsPage ? recordsPageComp
                            : Nav.current === "sectors" && root.sectorsPage ? sectorsPageComp
-                           : Nav.current === "review" && root.reviewPage ? reviewPageComp
                            : Nav.current === "performance" && root.performancePage ? performancePageComp
                            : Nav.current === "access" && root.accessPage ? accessPageComp
                            : Nav.current === "settings" && root.settingsPage ? settingsPageComp
@@ -365,10 +339,6 @@ Window {
         Component {
             id: sectorsPageComp
             SectorsPage { controller: root.sectorsPage }
-        }
-        Component {
-            id: reviewPageComp
-            ReviewPage { controller: root.reviewPage }
         }
         Component {
             id: performancePageComp

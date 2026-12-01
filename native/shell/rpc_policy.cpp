@@ -20,7 +20,7 @@ const QSet<QString>& allowedRpc() {
         u"options.spot"_s, u"options.terrain"_s, u"options.playbook"_s, u"options.playbook_set"_s, u"options.entry_assist"_s,
         u"alerts.list"_s, u"alerts.create"_s, u"alerts.delete"_s, u"alerts.refresh"_s, u"alerts.poll"_s, u"alerts.set_touch_config"_s,
         u"macro.board"_s, u"macro.extras"_s, u"positions.list"_s,
-        u"review.candidates"_s, u"review.analyze"_s, u"review.performance"_s, u"review.signals"_s,
+        u"review.performance"_s,
         u"tracker.list"_s, u"tracker.add"_s, u"tracker.update"_s, u"tracker.delete"_s, u"tracker.poll"_s,
         u"tracker.reconcile"_s, u"tracker.close_now"_s, u"tracker.target_preview"_s,
         u"quality.list"_s, u"quality.add"_s, u"quality.update"_s, u"quality.remove"_s, u"quality.set_config"_s,

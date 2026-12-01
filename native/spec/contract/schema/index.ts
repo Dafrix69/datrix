@@ -29,7 +29,7 @@ import {
   QualityAddParamsSchema, QualityRemoveParamsSchema, QualitySetConfigParamsSchema, QualityUpdateParamsSchema,
 } from "./quality.js";
 import { RecordsGetParamsSchema, RecordsListParamsSchema } from "./records.js";
-import { ReviewAnalyzeParamsSchema, ReviewCandidatesParamsSchema, ReviewPerformanceParamsSchema, ReviewSignalsParamsSchema } from "./review.js";
+import { ReviewPerformanceParamsSchema } from "./review.js";
 import {
   SectorsAddParamsSchema, SectorsAddStockParamsSchema, SectorsIdParamsSchema, SectorsRemoveStockParamsSchema,
   SectorsSetTagParamsSchema,
@@ -103,10 +103,7 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "quality.remove": QualityRemoveParamsSchema,
   "quality.set_config": QualitySetConfigParamsSchema,
 
-  "review.candidates": ReviewCandidatesParamsSchema,
-  "review.analyze": ReviewAnalyzeParamsSchema,
   "review.performance": ReviewPerformanceParamsSchema,
-  "review.signals": ReviewSignalsParamsSchema,
 
   "sectors.list": NoParamsSchema,
   "sectors.add": SectorsAddParamsSchema,

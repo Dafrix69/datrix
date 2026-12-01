@@ -11,7 +11,6 @@ ScrollPage {
     readonly property bool hasData: !!m.hasData
     Component.onCompleted: if (controller) controller.setVisible(true)
     Component.onDestruction: if (controller) controller.setVisible(false)
-    function openShare() { shareCard.openCard() }
 
     // 页头右边(.head-actions:间距 8):范围(小号分段)、品种(小号下拉 120)、天数(110)、重新计算、分享卡片
     PageHead {
@@ -45,12 +44,6 @@ ScrollPage {
                 small: true; text: "重新计算"
                 busy: !!page.m.loading
                 onClicked: if (page.controller) page.controller.reload()
-            }
-            Button {
-                visible: !!page.m.share
-                anchors.verticalCenter: parent.verticalCenter
-                small: true; text: "分享卡片"
-                onClicked: shareCard.openCard()
             }
         }
     }
@@ -93,8 +86,4 @@ ScrollPage {
     SectionTitle { visible: page.hasData; text: "明细" }
     PerformanceParts.Ledger { visible: page.hasData && !!page.m.ledger; width: parent.width; l: page.m.ledger || ({}); controller: page.controller }
 
-    SectionTitle { text: "信号成绩单" }
-    PerformanceParts.Signals { width: parent.width; s: page.m.signals || ({}); controller: page.controller }
-
-    ShareCard { id: shareCard; controller: page.controller }
 }

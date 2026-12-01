@@ -63,8 +63,6 @@ qt_add_library(ibkr_shell STATIC
     sectors_rules.h sectors_rules.cpp
     sectors_store.h sectors_store.cpp
     sectors_controller.h sectors_controller.cpp
-    review_rules.h review_rules.cpp
-    review_controller.h review_controller.cpp
     performance_rules.h performance_rules.cpp
     performance_controller.h performance_controller.cpp
     access_rules.h access_rules.cpp

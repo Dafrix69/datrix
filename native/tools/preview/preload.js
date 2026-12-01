@@ -182,10 +182,7 @@ contextBridge.exposeInMainWorld('dafri', {
   setCrossConfirm: (mode) =>
     ipcRenderer.invoke('rpc', { method: 'alerts.set_touch_config', params: { config: {}, cross_confirm: mode } }),
 
-  reviewCandidates: (limit, includeLocal) => ipcRenderer.invoke('rpc', { method: 'review.candidates', params: { limit, include_local: Boolean(includeLocal) } }),
-  reviewAnalyze: (spec) => ipcRenderer.invoke('rpc', { method: 'review.analyze', params: spec }),
   reviewPerformance: (spec) => ipcRenderer.invoke('rpc', { method: 'review.performance', params: { ...spec } }),
-  reviewSignals: (spec) => ipcRenderer.invoke('rpc', { method: 'review.signals', params: { ...spec } }),
   macroBoard: (force) => ipcRenderer.invoke('rpc', { method: 'macro.board', params: { force } }),
   macroExtras: (force) => ipcRenderer.invoke('rpc', { method: 'macro.extras', params: { force } }),
 

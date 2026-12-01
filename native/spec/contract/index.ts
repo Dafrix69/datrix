@@ -27,11 +27,7 @@ import type {
   OptionsWallParams, PlaybookSetParams, PlaybookSnapshot, FlyEntryAssist,
 } from "./options.js";
 import type { ReviewPerformanceParams, ReviewPerformanceResult } from "./performance.js";
-import type { ReviewSignalsParams, ReviewSignalsResult } from "./signals.js";
 import type { PoolSetWatchParams, PoolWatch } from "./pool.js";
-import type {
-  ReviewAnalyzeParams, ReviewAnalyzeResult, ReviewCandidatesParams, ReviewCandidatesResult,
-} from "./review.js";
 import type { InstructionSubmitParams, InstructionSubmitResult } from "./instruction.js";
 import type { PositionRow } from "./positions.js";
 import type {
@@ -68,12 +64,10 @@ export type * from "./instruction.js";
 export type * from "./llm.js";
 export type * from "./options.js";
 export type * from "./performance.js";
-export type * from "./signals.js";
 export type * from "./pool.js";
 export type * from "./positions.js";
 export type * from "./quality.js";
 export type * from "./records.js";
-export type * from "./review.js";
 export type * from "./sectors.js";
 export type * from "./settings.js";
 export type * from "./system.js";
@@ -157,12 +151,8 @@ export interface RpcMethods {
   "quality.remove": { params: QualityRemoveParams; result: { deleted: string } };
   "quality.set_config": { params: QualitySetConfigParams; result: { config: AnomalyConfig } };
 
-  "review.candidates": { params: ReviewCandidatesParams; result: ReviewCandidatesResult };
-  "review.analyze": { params: ReviewAnalyzeParams; result: ReviewAnalyzeResult };
   /** 绩效体检:已了结交易的美元账本 → 胜率、盈亏比、期望值、R 与 SQN、回撤、分组与行为规则。不调模型 */
   "review.performance": { params: ReviewPerformanceParams; result: ReviewPerformanceResult };
-  /** 信号成绩单:价位提醒与盯异动发出的信号,之后 1 / 5 / 20 天押对了没有;纯计算,不下单 */
-  "review.signals": { params: ReviewSignalsParams; result: ReviewSignalsResult };
 
   "sectors.list": { params: NoParams; result: { sectors: Sector[] } };
   "sectors.add": { params: SectorsAddParams; result: { sector: Sector } };

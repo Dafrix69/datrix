@@ -67,7 +67,7 @@ qt_add_qml_module(ibkr_assistant
               pages/FlyEntry.qml pages/FlyPlanner.qml pages/FlyResult.qml pages/FlyChart.qml pages/PlaybookPanel.qml pages/ChecklistPanel.qml pages/WallStrip.qml pages/TerrainReplay.qml
               pages/BoardPage.qml pages/RecordsPage.qml pages/RecordDetail.qml
               pages/SectorsPage.qml pages/EarningsPanel.qml
-              pages/ReviewPage.qml pages/ReviewResult.qml pages/PerformancePage.qml pages/PerformanceParts.qml pages/ShareCard.qml pages/AccessPage.qml pages/AccessParts.qml pages/SettingsPage.qml pages/AboutPage.qml
+              pages/PerformancePage.qml pages/PerformanceParts.qml pages/AccessPage.qml pages/AccessParts.qml pages/SettingsPage.qml pages/AboutPage.qml
 )
 target_link_libraries(ibkr_assistant PRIVATE ibkr_qml_bridge ibkr_support ibkr_shell ibkr_icons ibkr_kit ibkr_kitplugin Qt6::Gui Qt6::Quick Qt6::Svg Qt6::Widgets Qt6::Network)
 # 开发时的默认位置:仓库里的示例配置、提示词、schema、条款,编出来的 C++ 引擎。打包版(IBKR_PACKAGE)不用这两个

@@ -64,9 +64,6 @@ performance::PageInput inputOf(const QJsonObject& c) {
     in.sizerEquity = readNum(local, u"dafri-sizer-equity"_s, QJsonValue(QJsonValue::Null));
     in.sizerPct = readNum(local, u"dafri-sizer-pct"_s, 1);
     in.sizerUnit = seed.contains(u"sizerUnit"_s) ? seed[u"sizerUnit"_s] : performance::typicalUnitRisk(in.data);
-    in.signalData = seed.contains(u"signals"_s) ? seed[u"signals"_s] : QJsonValue(QJsonValue::Null);
-    in.signalsLoading = seed[u"signalsLoading"_s].toBool();
-    in.signalsError = seed[u"signalsError"_s].toString();
     in.nowMs = fixture()[u"now"_s].toDouble();
     in.zone = QTimeZone("Asia/Shanghai");
     return in;
@@ -93,7 +90,6 @@ private slots:
             for (const QJsonValue& x : v.toArray()) out << x.toString();
             return out;
         };
-        const QJsonObject sg = page[u"signals"_s].toObject();
         // 卡片的状态色(文档次序):结论、保护规则建议、核心数字、权益曲线、分组、执行损耗、仓位计算器、账本;信号成绩单的报错与各组。
         // 「算不出来」与「混在一起算」是 Notice(Alert),不算卡片
         QStringList cards, tiles;
@@ -111,8 +107,6 @@ private slots:
             for (const QJsonValue& t : page[u"execution"_s][u"tiles"_s].toArray()) tiles << t[u"tone"_s].toString();
             for (const QJsonValue& t : page[u"sizer"_s][u"tiles"_s].toArray()) tiles << t[u"tone"_s].toString();
         }
-        if (!sg[u"error"_s].toString().isEmpty()) cards << u"bad"_s;
-        for (const QJsonValue& g : sg[u"groups"_s].toArray()) cards << g[u"tone"_s].toString();
         QCOMPARE(cards, strs(c[u"cards"_s]));
         QCOMPARE(tiles, strs(c[u"tiles"_s]));
         // 着色的数(分组表的净盈亏与每笔期望、账本这一页的盈亏、信号的平均与多出)与 R 格的悬停说明
@@ -127,8 +121,6 @@ private slots:
             const QJsonValue r = row[u"cells"_s][u"r"_s];
             if (!r[u"tip"_s].toString().isEmpty()) titles << QJsonObject{{u"title"_s, r[u"tip"_s]}, {u"text"_s, r[u"text"_s]}};
         }
-        for (const QJsonValue& g : sg[u"groups"_s].toArray())
-            for (const QJsonValue& row : g[u"rows"_s].toArray()) num(row[u"cells"_s][u"mean"_s]), num(row[u"cells"_s][u"edge"_s]);
         QCOMPARE(nums, c[u"nums"_s].toArray());
         QCOMPARE(titles, c[u"titles"_s].toArray());
         // 按钮:重新计算(读着)、分享卡片、每条建议的「按建议填入」(在填的那条读着)、两张分页表的上一页 / 下一页、信号打分
@@ -137,7 +129,6 @@ private slots:
             buttons << QJsonObject{{u"text"_s, text}, {u"loading"_s, loading}, {u"disabled"_s, disabled}};
         };
         button(u"重新计算"_s, page[u"loading"_s].toBool(), false);
-        if (page[u"share"_s].toBool()) button(u"分享卡片"_s, false, false);
         int pagerItems = 0;
         if (data) {
             for (const QJsonValue& a : page[u"advice"_s].toArray()) button(u"按建议填入"_s, a[u"busy"_s].toBool(), false);
@@ -148,7 +139,6 @@ private slots:
                 pagerItems += int(t[u"pager"_s].toArray().size());
             }
         }
-        button(sg[u"button"_s].toString(), sg[u"loading"_s].toBool(), false);
         QCOMPARE(buttons, c[u"buttons"_s].toArray());
         QCOMPARE(pagerItems, c[u"pager"_s].toInt());
         // 范围分段
@@ -190,28 +180,6 @@ private slots:
         else QCOMPARE(*got->streakDrawdownPct, want[u"streakDrawdownPct"_s].toDouble());
     }
 
-    void share_data() {
-        QTest::addColumn<QJsonObject>("c");
-        int i = 0;
-        for (const QJsonValue& p : fixture()[u"share"_s].toArray()) QTest::newRow(qPrintable(QString::number(i++))) << p.toObject();
-    }
-    void share() {
-        QFETCH(QJsonObject, c);
-        const QJsonObject r{{u"mix"_s, c[u"mix"_s]}, {u"stats"_s, QJsonObject{{u"trades"_s, c[u"trades"_s]}}}};
-        const QJsonObject o = c[u"options"_s].toObject();
-        QCOMPARE(performance::cardSubtitle(r, o[u"scope"_s].toString(), o[u"kind"_s].toString(), o[u"days"_s].toInt()), c[u"subtitle"_s].toString());
-        QCOMPARE(performance::cardFootnote(r), c[u"footnote"_s].toString());
-    }
-
-    // main.js 的 image-export:控制字符、路径分隔符、Windows 保留字符换下划线;最多 60 个 UTF-16 码元;空了是「交易体检」
-    void safeImageName() {
-        QCOMPARE(performance::safeImageName(u"交易体检-2026-10-19"_s), u"交易体检-2026-10-19"_s);
-        QCOMPARE(performance::safeImageName(u"a/b\\c:d*e?f\"g<h>i|j\tk"_s), u"a_b_c_d_e_f_g_h_i_j_k"_s);
-        QCOMPARE(performance::safeImageName(QString()), u"交易体检"_s);
-        QCOMPARE(performance::safeImageName(QString(70, u'x')).size(), 60);
-        QCOMPARE(performance::safeImageName(u"../../etc"_s), u".._.._etc"_s);
-    }
-
     // 仓位计算器起手的每份最大亏损:只算风险定了的蝶,排序后取 Math.floor(n / 2) 那一个(偶数个取靠上的那个)
     void typicalUnitRiskPicksUpperMedianOfButterflies() {
         const auto t = [](const char* kind, const QJsonValue& risk) { return QJsonObject{{u"kind"_s, QString::fromLatin1(kind)}, {u"risk"_s, risk}}; };
@@ -230,12 +198,6 @@ private slots:
         const auto s = performance::sizePosition(10, 3, 0.1, 2);
         QVERIFY(s);
         QCOMPARE(s->units, 3.0);
-    }
-    // 样本偏少:不到 20 笔才写
-    void footnoteBelowTwentyOnly() {
-        const auto r = [](int n) { return QJsonObject{{u"stats"_s, QJsonObject{{u"trades"_s, n}}}}; };
-        QCOMPARE(performance::cardFootnote(r(19)), u"样本 19 笔,偏少 · 本机代码计算 · 不含账户信息 · 不构成投资建议"_s);
-        QCOMPARE(performance::cardFootnote(r(20)), u"本机代码计算 · 不含账户信息 · 不构成投资建议"_s);
     }
     // 区间整个在 0 的一边才上色:贴着 0(hi = 0 或 lo = 0)不算分清了
     void expectancyToneNeedsIntervalOffZero() {

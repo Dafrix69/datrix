@@ -34,17 +34,6 @@ QJsonObject perfData() {
     return d;
 }
 
-QJsonObject signalsData() {
-    static const QJsonObject d = [] {
-        QFile f(QStringLiteral(IBKR_FIXTURES_DIR "/performance.json"));
-        if (!f.open(QIODevice::ReadOnly)) qFatal("performance.json 打不开");
-        for (const QJsonValue& p : QJsonDocument::fromJson(f.readAll()).object()[u"pages"_s].toArray())
-            if (p[u"name"_s].toString() == u"信号:成绩单") return p[u"seed"_s][u"signals"_s].toObject();
-        qFatal("performance.json 里没有「信号:成绩单」");
-    }();
-    return d;
-}
-
 struct Rig {
     QTemporaryDir dir;
     QString resultsPath = dir.filePath(u"results.json"_s);
@@ -68,7 +57,6 @@ struct Rig {
         : engine(fakeEngine({{u"FAKE_LOG_PARAMS"_s, u"1"_s}, {u"FAKE_RESULTS_FILE"_s, resultsPath}, {u"FAKE_DELAY_METHODS"_s, delays}}), 40) {
         QObject::connect(&engine, &shell::EngineClient::logLine, [this](const QString& l) { logs.append(l); });
         set(u"review.performance"_s, perfData());
-        set(u"review.signals"_s, signalsData());
         set(u"settings.get"_s, QJsonObject{});
         set(u"settings.patch"_s, QJsonObject{{u"ok"_s, true}});
     }
@@ -238,119 +226,6 @@ private slots:
         QCOMPARE(sizer()[u"pct"_s].toDouble(), 1.0);
     }
 
-    void signalsOnDemand() {
-        Rig rig(u"review.signals=150"_s);
-        shell::PerformanceController page(&rig.bridge, &rig.status, rig.ini);
-        page.setVisible(true);
-        QTRY_VERIFY(page.page()[u"hasData"_s].toBool());
-        QCOMPARE(rig.calls(u"review.signals"_s), 0);  // 点了才算
-        QCOMPARE(page.page()[u"signals"_s][u"button"_s].toString(), u"给信号打分"_s);
-        page.setDays(90);
-        page.scoreSignals();
-        QVERIFY(page.page()[u"signals"_s][u"working"_s].toBool());
-        QTRY_VERIFY(!page.page()[u"signals"_s][u"loading"_s].toBool());
-        QCOMPARE(rig.params(u"review.signals"_s).first(), u"{\"days\":90}"_s);
-        QCOMPARE(page.page()[u"signals"_s][u"button"_s].toString(), u"重新打分"_s);
-        QVERIFY(!page.page()[u"signals"_s][u"groups"_s].toArray().isEmpty());
-        // 换天数:成绩单留着
-        page.setDays(0);
-        QVERIFY(!page.page()[u"signals"_s][u"groups"_s].toArray().isEmpty());
-        // 重新打分时不是「正在逐只取日线」;失败报错、上一次的留着
-        rig.set(u"review.signals"_s, QJsonObject{{u"__error"_s, u"没连 TWS"_s}});
-        page.scoreSignals();
-        QVERIFY(!page.page()[u"signals"_s][u"working"_s].toBool());
-        QTRY_COMPARE(page.page()[u"signals"_s][u"error"_s].toString(), u"没连 TWS"_s);
-        QCOMPARE(rig.params(u"review.signals"_s).last(), u"{}"_s);
-        QVERIFY(!page.page()[u"signals"_s][u"groups"_s].toArray().isEmpty());
-    }
-
-    // 分享卡片的导出(main.js 的 image-export):只收 PNG 的 data URL、不超过 12 MB;拷贝写剪贴板;存盘的路径只来自保存对话框,起点是「下载」+ 安全的文件名;
-    // 取消不提示;成败各一句
-    void exportImage() {
-        Rig rig;
-        shell::PerformanceController page(&rig.bridge, &rig.status, rig.ini);
-        QList<QPair<QByteArray, QString>> writes;
-        QStringList asked;
-        QString pick = u"/tmp/x/卡片.png"_s;
-        page.imageWriter = [&](const QByteArray& png, const QString& path) { writes.append({png, path}); return QString(); };
-        page.pickSavePath = [&](const QString& title, const QString& start, const QString& filter) { asked << title << start << filter; return pick; };
-        page.downloadsDir = [] { return u"/Users/u/Downloads"_s; };
-        const QByteArray png = QByteArray("\x89PNG\r\n\x1a\n", 8) + "fake";
-        const QString url = u"data:image/png;base64,"_s + QString::fromLatin1(png.toBase64());
-        // 不是 PNG 的 data URL、太大、坏的 base64:不写
-        QCOMPARE(page.exportImage(u"copy"_s, u"data:image/jpeg;base64,AAAA"_s, {})[u"error"_s].toString(), u"图片不合法"_s);
-        QCOMPARE(rig.status.banner(), u"拷贝失败:图片不合法"_s);
-        QCOMPARE(page.exportImage(u"copy"_s, u"data:image/png;base64,"_s + QString(12 * 1024 * 1024, u'A'), {})[u"error"_s].toString(), u"图片不合法"_s);
-        QCOMPARE(page.exportImage(u"copy"_s, u"data:image/png;base64,!!!"_s, {})[u"error"_s].toString(), u"图片不合法"_s);
-        QCOMPARE(page.exportImage(u"print"_s, url, {})[u"error"_s].toString(), u"未知操作"_s);
-        // 不是 PNG 的字节:弹保存框之前就拒(同 main.js 先 createFromDataURL)
-        QCOMPARE(page.exportImage(u"save"_s, u"data:image/png;base64,"_s + QString::fromLatin1(QByteArray("GIF89a").toBase64()), {})[u"error"_s].toString(), u"图片不合法"_s);
-        QVERIFY(asked.isEmpty());
-        QVERIFY(writes.isEmpty());
-        // 拷贝
-        QCOMPARE(page.exportImage(u"copy"_s, url, u"交易体检-2026-10-19"_s), (QJsonObject{{u"ok"_s, true}}));
-        QCOMPARE(writes.size(), 1);
-        QCOMPARE(writes[0].first, png);
-        QVERIFY(writes[0].second.isEmpty());
-        QCOMPARE(rig.status.banner(), u"已拷贝到剪贴板,可以直接粘贴"_s);
-        QVERIFY(asked.isEmpty());
-        // 存盘:对话框的起点是「下载」+ 安全的文件名
-        QCOMPARE(page.exportImage(u"save"_s, url, u"a/b:c"_s), (QJsonObject{{u"ok"_s, true}, {u"path"_s, pick}}));
-        QCOMPARE(asked, (QStringList{u"保存分享卡片"_s, u"/Users/u/Downloads/a_b_c.png"_s, u"PNG 图片 (*.png)"_s}));
-        QCOMPARE(writes.last().second, pick);
-        QCOMPARE(rig.status.banner(), u"已保存:/tmp/x/卡片.png"_s);
-        // 取消:不写、不提示
-        pick.clear();
-        rig.status.hideBanner();
-        QCOMPARE(page.exportImage(u"save"_s, url, {}), (QJsonObject{{u"ok"_s, false}, {u"canceled"_s, true}}));
-        QCOMPARE(writes.size(), 2);
-        // 写不进去:说一声
-        pick = u"/ro/x.png"_s;
-        page.imageWriter = [](const QByteArray&, const QString&) { return u"写不进去:/ro/x.png"_s; };
-        QCOMPARE(page.exportImage(u"save"_s, url, {})[u"error"_s].toString(), u"写不进去:/ro/x.png"_s);
-        QCOMPARE(rig.status.banner(), u"保存失败:写不进去:/ro/x.png"_s);
-    }
-
-    // 分享卡片走的路:界面把整张卡片抓成图写到 cardImagePath(),壳从那里读(读完删掉),同样只认 PNG
-    void exportCardReadsTheTempFile() {
-        Rig rig;
-        shell::PerformanceController page(&rig.bridge, &rig.status, rig.ini);
-        QList<QByteArray> writes;
-        page.imageWriter = [&](const QByteArray& png, const QString&) { writes.append(png); return QString(); };
-        const QString path = page.cardImagePath();
-        QVERIFY(path.endsWith(u".png"_s));
-        // 没有文件:不合法,不写
-        QFile::remove(path);
-        QCOMPARE(page.exportCard(u"copy"_s, {})[u"error"_s].toString(), u"图片不合法"_s);
-        // 不是 PNG:不合法,文件照样删掉
-        {
-            QFile f(path);
-            QVERIFY(f.open(QIODevice::WriteOnly));
-            f.write("GIF89a");
-        }
-        QCOMPARE(page.exportCard(u"copy"_s, {})[u"error"_s].toString(), u"图片不合法"_s);
-        QVERIFY(!QFile::exists(path));
-        QVERIFY(writes.isEmpty());
-        const QByteArray png = QByteArray("\x89PNG\r\n\x1a\n", 8) + "card";
-        {
-            QFile f(path);
-            QVERIFY(f.open(QIODevice::WriteOnly));
-            f.write(png);
-        }
-        QCOMPARE(page.exportCard(u"copy"_s, {}), (QJsonObject{{u"ok"_s, true}}));
-        QCOMPARE(writes, QList<QByteArray>{png});
-        QVERIFY(!QFile::exists(path));
-        // 超过 12 MB 的不读(同 data URL 那条路的上限)
-        {
-            QFile f(path);
-            QVERIFY(f.open(QIODevice::WriteOnly));
-            f.write(png + QByteArray(12 * 1024 * 1024, 'x'));
-        }
-        QCOMPARE(page.exportCard(u"copy"_s, {})[u"error"_s].toString(), u"图片不合法"_s);
-        QCOMPARE(writes.size(), 1);
-        QVERIFY(!QFile::exists(path));
-    }
-
     // 仓位计算器重挂(新挂上、或中位数变了)时权益与比例照本机记的重读;没有蝶(中位数是 null)时从没挂到挂上也算重挂
     void sizerRemountRereadsAndHandlesNullMedian() {
         Rig rig;
@@ -383,17 +258,14 @@ private slots:
     }
 
     void hideDropsLateReplies() {
-        Rig rig(u"review.performance=200,review.signals=200"_s);
+        Rig rig(u"review.performance=200"_s);
         shell::PerformanceController page(&rig.bridge, &rig.status, rig.ini);
         page.setVisible(true);
-        page.scoreSignals();
         QTRY_COMPARE(rig.calls(u"review.performance"_s), 1);
         page.setVisible(false);
         QTest::qWait(350);
         QVERIFY(!page.page()[u"hasData"_s].toBool());
         QVERIFY(!page.page()[u"loading"_s].toBool());
-        QVERIFY(!page.page()[u"signals"_s][u"loading"_s].toBool());
-        QCOMPARE(page.page()[u"signals"_s][u"button"_s].toString(), u"给信号打分"_s);
         QCOMPARE(specLines(page.equityChart()), 0);
     }
 };
