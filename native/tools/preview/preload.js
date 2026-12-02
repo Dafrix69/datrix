@@ -78,13 +78,6 @@ contextBridge.exposeInMainWorld('dafri', {
       params: { provider, __confirmed: true },
     }),
 
-  // ---- Discord 跟单:状态只读;bot token 只在这一次调用里存在(引擎写进系统凭证库,不落配置、不进日志)------
-  // 跟单的开关与上限在设置的 follow 段,走 patchSettings;打开、放宽之前先 confirm({ purpose: 'gate.follow', binding })
-  followStatus: () => ipcRenderer.invoke('rpc', { method: 'follow.status', params: {} }),
-  setFollowToken: (token) =>
-    ipcRenderer.invoke('rpc', { method: 'follow.set_token', params: { token: String(token), __confirmed: true } }),
-  reconnectFollow: () => ipcRenderer.invoke('rpc', { method: 'follow.reconnect', params: {} }),
-
   // ---- 重要事件(内置日程 + 公开日历 + 自定义;只提醒,不下单)--------------------------
   listEvents: (force) => ipcRenderer.invoke('rpc', { method: 'events.list', params: { force: Boolean(force) } }),
   setEventsConfig: (config) => ipcRenderer.invoke('rpc', { method: 'events.set_config', params: { config } }),

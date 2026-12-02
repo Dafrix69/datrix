@@ -37,7 +37,7 @@ QJsonValue numOrNull(const QVariant& v) {
 AccessController::AccessController(Bridge* bridge, StatusStore* status, LlmStore* llm, ShellActions* actions, QString settingsPath, QObject* parent)
     : QObject(parent), bridge_(bridge), status_(status), llm_(llm), actions_(actions), settingsPath_(std::move(settingsPath)) {
     const QString saved = QSettings(settingsPath_, QSettings::IniFormat).value(u"access/subtab"_s).toString();
-    if (saved == u"tws" || saved == u"accounts" || saved == u"llm" || saved == u"follow") sub_ = saved;
+    if (saved == u"tws" || saved == u"accounts" || saved == u"llm") sub_ = saved;
     if (status_) connect(status_, &StatusStore::statusChanged, this, [this] { if (visible_) rebuild(); });
     if (llm_)
         connect(llm_, &LlmStore::changed, this, [this] {
@@ -90,7 +90,7 @@ void AccessController::mount() {
     else if (sub_ == u"llm") {
         if (llm_) llm_->load();
         reseedLlm();
-    } else if (sub_ == u"follow") loadFollow(true);
+    }
 }
 
 void AccessController::rebuild() {
@@ -98,10 +98,7 @@ void AccessController::rebuild() {
     const QJsonValue status = st.isEmpty() ? QJsonValue(QJsonValue::Null) : QJsonValue(st);
     if (sub_ == u"tws") model_ = access::twsModel(state_, bits_, status);
     else if (sub_ == u"accounts") model_ = access::accountsModel(state_, status);
-    else if (sub_ == u"llm") model_ = access::llmModel(state_, llm_ ? llm_->catalog() : QJsonValue());
-    else {
-        model_ = access::followModel(state_, status, zone);
-    }
+    else model_ = access::llmModel(state_, llm_ ? llm_->catalog() : QJsonValue());
     emit changed();
 }
 
@@ -384,192 +381,6 @@ void AccessController::saveLlmKey() {
     });
 }
 
-// ---- Discord 跟单 --------------------------------------------------------------------------------------------
-
-void AccessController::loadFollow(bool resetForm) {
-    const int gen = generation_;
-    QPointer<AccessController> self(this);
-    bridge_->rpc(this, u"follow.status"_s, QJsonObject{}, [self, gen, resetForm](const EngineReply& r) {
-        if (!self || gen != self->generation_) return;
-        if (r.ok) {
-            self->state_[u"status"_s] = r.result;
-            // 平时刷新不动表单:人可能正填到一半
-            if (!self->state_[u"form"_s].isObject() || resetForm) self->state_[u"form"_s] = access::follow::toForm(r.result[u"config"_s]);
-            self->state_[u"loadError"_s] = QJsonValue::Null;
-        } else self->state_[u"loadError"_s] = r.error;
-        self->rebuild();
-    });
-}
-
-void AccessController::onEngineEvent(const QString& event, const QJsonValue&) {
-    if (event == u"follow" && visible_ && sub_ == u"follow") loadFollow(false);
-}
-
-void AccessController::setFollow(const QString& field, const QVariant& value) {
-    QJsonObject f = state_[u"form"_s].toObject();
-    if (f.isEmpty()) return;
-    if (field == u"maxRisk" || field == u"perDay" || field == u"maxAge") f[field] = numOrNull(value);
-    else if (field == u"localInbox" || field == u"trackFly") f[field] = value.toBool();
-    else f[field] = value.toString();
-    state_[u"form"_s] = f;
-    rebuild();
-}
-
-void AccessController::setFollowToken(const QString& text) {
-    state_[u"token"_s] = text;
-    rebuild();
-}
-
-void AccessController::setNewAuthor(const QString& text) {
-    state_[u"newAuthor"_s] = text;
-    rebuild();
-}
-
-void AccessController::saveFollowToken() {
-    const QString token = jsTrim(state_[u"token"_s].toString());
-    if (token.isEmpty()) return;
-    state_[u"busy"_s] = u"token"_s;
-    rebuild();
-    const int gen = generation_;
-    QPointer<AccessController> self(this);
-    bridge_->rpc(this, u"follow.set_token"_s, QJsonObject{{u"token"_s, token}, {u"__confirmed"_s, true}}, [self, gen](const EngineReply& r) {
-        if (!self) return;
-        if (r.ok) {
-            if (gen == self->generation_) {
-                self->state_[u"status"_s] = r.result;
-                self->state_[u"token"_s] = QString();
-            }
-            if (self->status_) self->status_->showInfo(u"bot token 已写入系统凭证库。"_s);
-        } else if (self->status_) self->status_->showError(u"没有存上:"_s + r.error);
-        if (gen != self->generation_) return;
-        self->state_[u"busy"_s] = QJsonValue::Null;
-        self->rebuild();
-    });
-}
-
-void AccessController::reconnectFollow() {
-    state_[u"busy"_s] = u"reconnect"_s;
-    rebuild();
-    const int gen = generation_;
-    QPointer<AccessController> self(this);
-    bridge_->rpc(this, u"follow.reconnect"_s, QJsonObject{}, [self, gen](const EngineReply& r) {
-        if (!self) return;
-        if (r.ok) {
-            if (gen == self->generation_) self->state_[u"status"_s] = r.result;
-        } else if (self->status_) self->status_->showError(u"重新连接失败:"_s + r.error);
-        if (gen != self->generation_) return;
-        self->state_[u"busy"_s] = QJsonValue::Null;
-        self->rebuild();
-    });
-}
-
-void AccessController::addAuthor(const QString& id) {
-    QJsonObject f = state_[u"form"_s].toObject();
-    if (f.isEmpty()) return;
-    if (id.isEmpty()) {
-        // 「手动添加」:加进去、框清空(加不进去时按钮本来就点不动)
-        state_[u"form"_s] = access::follow::addAuthor(f, state_[u"newAuthor"_s].toString());
-        state_[u"newAuthor"_s] = QString();
-    } else state_[u"form"_s] = access::follow::addAuthor(f, id);
-    rebuild();
-}
-
-void AccessController::removeAuthor(const QString& id) {
-    QJsonObject f = state_[u"form"_s].toObject();
-    if (f.isEmpty()) return;
-    QJsonArray kept;
-    for (const QJsonValue& a : f[u"authorIds"_s].toArray())
-        if (a.toString() != id) kept.append(a);
-    f[u"authorIds"_s] = kept;
-    state_[u"form"_s] = f;
-    rebuild();
-}
-
-void AccessController::toggleFollowAccount(const QString& alias, bool on) {
-    QJsonObject f = state_[u"form"_s].toObject();
-    if (f.isEmpty()) return;
-    QStringList picked;
-    for (const QJsonValue& a : f[u"accounts"_s].toArray()) picked << a.toString();
-    if (on && !picked.contains(alias)) picked << alias;
-    if (!on) picked.removeAll(alias);
-    // Checkbox.Group 交回来的次序是选项的次序(状态快照里账户的次序);不在选项里的(账户删了)排在后面
-    QStringList ordered;
-    for (const QJsonValue& a : (status_ ? status_->status() : QJsonObject{})[u"accounts"_s].toArray())
-        if (picked.contains(S(a[u"alias"_s]))) ordered << S(a[u"alias"_s]);
-    for (const QString& p : picked)
-        if (!ordered.contains(p)) ordered << p;
-    f[u"accounts"_s] = QJsonArray::fromStringList(ordered);
-    state_[u"form"_s] = f;
-    rebuild();
-}
-
-void AccessController::setFollowEnabled(bool on) {
-    QJsonObject f = state_[u"form"_s].toObject();
-    if (f.isEmpty()) return;
-    f[u"enabled"_s] = on;
-    state_[u"form"_s] = f;
-    rebuild();
-    // 关是当场生效的(和「设置」页的执行闸门一样);开只改表单,跟着「保存」走确认框
-    if (on || !T(state_[u"status"_s][u"config"_s][u"enabled"_s])) return;
-    const int gen = generation_;
-    QPointer<AccessController> self(this);
-    bridge_->rpc(this, u"settings.patch"_s, QJsonObject{{u"patch"_s, QJsonObject{{u"follow"_s, QJsonObject{{u"enabled"_s, false}}}}}, {u"__confirmed"_s, true}},
-                 [self, gen](const EngineReply& r) {
-                     if (!self) return;
-                     if (r.ok) {
-                         if (self->status_) self->status_->showInfo(u"已关闭自动跟单,当场生效。频道照常在听,只观察、不发单。"_s);
-                         if (gen == self->generation_) self->loadFollow(false);
-                         return;
-                     }
-                     if (gen == self->generation_) {
-                         QJsonObject back = self->state_[u"form"_s].toObject();
-                         back[u"enabled"_s] = true;
-                         self->state_[u"form"_s] = back;
-                         self->rebuild();
-                     }
-                     if (self->status_) self->status_->showError(u"没有关掉:"_s + r.error);
-                 });
-}
-
-void AccessController::saveFollow() {
-    const QJsonObject f = state_[u"form"_s].toObject();
-    if (f.isEmpty()) return;
-    state_[u"checked"_s] = true;
-    rebuild();
-    const QStringList problems = access::follow::formProblems(f);
-    if (!problems.isEmpty()) {
-        if (status_)
-            status_->showError(u"还不能保存:%1%2"_s.arg(problems.first(), problems.size() > 1 ? u"(另有 %1 处)"_s.arg(problems.size() - 1) : QString()));
-        return;
-    }
-    const QJsonObject next = access::follow::toConfig(f);
-    const int gen = generation_;
-    QPointer<AccessController> self(this);
-    const auto send = [self, gen, next] {
-        if (!self || gen != self->generation_) return;
-        self->state_[u"busy"_s] = u"save"_s;
-        self->rebuild();
-        self->bridge_->rpc(self, u"settings.patch"_s, QJsonObject{{u"patch"_s, QJsonObject{{u"follow"_s, next}}}, {u"__confirmed"_s, true}}, [self, gen, next](const EngineReply& r) {
-            if (!self) return;
-            if (r.ok) {
-                if (self->status_) self->status_->showInfo(next[u"enabled"_s].toBool() ? u"已保存:自动跟单开着。"_s : u"已保存:只观察,不发单。"_s);
-                if (gen == self->generation_) {
-                    self->state_[u"checked"_s] = false;
-                    self->loadFollow(true);
-                }
-            } else if (self->status_) self->status_->showError(u"保存失败(配置未改动):"_s + r.error);
-            if (gen != self->generation_) return;
-            self->state_[u"busy"_s] = QJsonValue::Null;
-            self->rebuild();
-        });
-    };
-    if (!next[u"enabled"_s].toBool()) return send();
-    // 从关到开、换频道、多信任一个人、换账户、调大上限、打开成交后自动建追踪(或换它的钟点):要一张确认凭据;只是往紧了改时 Bridge 不弹框、直接回 true
-    bridge_->confirm(this, QJsonObject{{u"purpose"_s, u"gate.follow"_s}, {u"binding"_s, next}, {u"title"_s, u"打开 Discord 自动跟单"_s}, {u"message"_s, QString()},
-                                       {u"confirmLabel"_s, u"我明白,打开跟单"_s}},
-                     [send](bool ok, const QString&) {
-                         if (ok) send();
-                     });
-}
+void AccessController::onEngineEvent(const QString&, const QJsonValue&) {}
 
 }  // namespace ibkr::shell

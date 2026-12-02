@@ -13,29 +13,6 @@
 
 namespace ibkr::shell::access {
 
-// ---- lib/followForm.ts ---------------------------------------------------------------------------
-namespace follow {
-/// 配置 → 表单:{ enabled, channelId, authorIds, accounts, maxAge, perDay, maxRisk, localInbox, localChannel, trackFly, trackExitAt }
-QJsonObject toForm(const QJsonValue& config);
-/// 保存之前要改的地方;空 = 可以存
-QStringList formProblems(const QJsonObject& form);
-/// 表单 → 要存的那一份(也是确认框绑的那一份)
-QJsonObject toConfig(const QJsonObject& form);
-/// 和已保存的那一份比,表单改过没有;saved 是 null 时不算改过
-bool isDirty(const QJsonObject& form, const QJsonValue& saved);
-/// 往信任名单里加一个 ID;形状不对、已经在里面,原样返回
-QJsonObject addAuthor(const QJsonObject& form, const QString& id);
-bool isAuthorId(const QString& id);
-bool isClock(const QString& text);
-/// 读窗口的程序此刻的样子 → { tone, text }
-QJsonObject readerText(const QJsonValue& reader, const QString& channel);
-QString outcomeLabel(const QString& outcome);
-/// success / default / warning / error
-QString outcomeTone(const QString& outcome);
-/// 处理完那一刻的盘口写成一行;没取到回空
-std::optional<QString> quoteLine(const QJsonValue& entry);
-}  // namespace follow
-
 /// 子页签
 QJsonArray subtabs();
 
@@ -43,7 +20,6 @@ QJsonArray subtabs();
 QJsonObject twsModel(const QJsonObject& st, const QJsonObject& bits, const QJsonValue& status);
 QJsonObject accountsModel(const QJsonObject& st, const QJsonValue& status);
 QJsonObject llmModel(const QJsonObject& st, const QJsonValue& catalog);
-QJsonObject followModel(const QJsonObject& st, const QJsonValue& status, const QTimeZone& zone = QTimeZone::systemTimeZone());
 
 /// SSR 抽出来的那一串字(页头 + 子页签 + 那一节)
 QStringList pageTexts(const QString& sub, const QJsonObject& model);

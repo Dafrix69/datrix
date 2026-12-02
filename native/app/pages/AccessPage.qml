@@ -1,7 +1,7 @@
 import QtQuick
 import Dafri.Kit
 
-// 接入(pages/Access.tsx):TWS、账户、大模型、Discord 跟单,四个子页签各是一节(lib/TwsPanel、AccountsPanel、LlmPanel、FollowPanel)。
+// 接入(pages/Access.tsx):TWS、账户、大模型,三个子页签各是一节(lib/TwsPanel、AccountsPanel、LlmPanel)。
 // 整条路都不接触任何券商的登录密码——登录在券商程序自己的窗口完成。内容最宽 880。
 // 状态与取数都在 C++(shell/access_controller),每一节怎么摆在 shell/access_rules;这里只摆
 ScrollPage {
@@ -19,17 +19,16 @@ ScrollPage {
         title: "接入"
         Segmented {
             options: [{ value: "tws", label: "TWS" }, { value: "accounts", label: "账户" },
-                      { value: "llm", label: "大模型" }, { value: "follow", label: "Discord 跟单" }]
+                      { value: "llm", label: "大模型" }]
             value: page.sub
             onActivated: function (v) { if (page.controller) page.controller.setSub(v) }
         }
     }
     Loader {
         width: parent.width
-        sourceComponent: page.sub === "tws" ? brokerPanel : page.sub === "accounts" ? accountsPanel : page.sub === "llm" ? llmPanel : followPanel
+        sourceComponent: page.sub === "tws" ? brokerPanel : page.sub === "accounts" ? accountsPanel : llmPanel
     }
     Component { id: brokerPanel; AccessParts.BrokerPanel { width: parent ? parent.width : 0; m: page.m; controller: page.controller } }
     Component { id: accountsPanel; AccessParts.AccountsPanel { width: parent ? parent.width : 0; m: page.m; controller: page.controller } }
     Component { id: llmPanel; AccessParts.LlmPanel { width: parent ? parent.width : 0; m: page.m; controller: page.controller } }
-    Component { id: followPanel; AccessParts.FollowPanel { width: parent ? parent.width : 0; m: page.m; controller: page.controller } }
 }
