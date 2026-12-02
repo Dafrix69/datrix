@@ -1,5 +1,5 @@
 [
-  {
+{
     "result": {
       "prompt_version": "v1.8.0",
       "prompt_fingerprint": "5a368bc6d0919d8e",
@@ -30,7 +30,7 @@
       ]
     }
   },
-  {
+{
     "result": {
       "protocol": "1.0",
       "now_et": "<VAR>",
@@ -97,7 +97,7 @@
       }
     }
   },
-  {
+{
     "result": {
       "path": "<VAR>",
       "llm": {
@@ -204,19 +204,19 @@
       }
     }
   },
-  {
+{
     "error": {
       "code": -32006,
       "message": "账户与连接配置不允许从界面修改:accounts"
     }
   },
-  {
+{
     "error": {
       "code": -32007,
       "message": "配置校验失败,已回滚:limits.max_order_notional 不能小于 0.01(收到 -1.0)"
     }
   },
-  {
+{
     "result": {
       "path": "<VAR>",
       "llm": {
@@ -323,13 +323,13 @@
       }
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "不允许修改的字段:bogus"
     }
   },
-  {
+{
     "result": {
       "providers": [
         {
@@ -382,7 +382,7 @@
       "key_configured": "<VAR>"
     }
   },
-  {
+{
     "result": {
       "providers": [
         {
@@ -435,44 +435,44 @@
       "key_configured": "<VAR>"
     }
   },
-  {
+{
     "result": {
       "engaged": false,
       "reason": "",
       "at": "<VAR>"
     }
   },
-  {
+{
     "result": {
       "engaged": true,
       "cancelled": 0
     }
   },
-  {
+{
     "result": {
       "engaged": true,
       "reason": "契约测试",
       "at": "<VAR>"
     }
   },
-  {
+{
     "result": {
       "engaged": false
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "指令为空"
     }
   },
-  {
+{
     "error": {
       "code": -32004,
       "message": "尚未连接TWS / IB Gateway,拒绝执行。"
     }
   },
-  {
+{
     "result": {
       "submitted": [],
       "queued": [],
@@ -525,7 +525,7 @@
       "executed": false
     }
   },
-  {
+{
     "result": {
       "executed": false,
       "llm": {
@@ -605,19 +605,19 @@
       ]
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "账户别名 '长线' 不在别名表中(可用:模拟、主账户)。"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "accounts 必须是账户别名数组"
     }
   },
-  {
+{
     "result": {
       "records": [
         {
@@ -741,18 +741,18 @@
       ]
     }
   },
-  {
+{
     "error": {
       "code": -32005,
       "message": "记录不存在"
     }
   },
-  {
+{
     "result": {
       "pending": []
     }
   },
-  {
+{
     "result": {
       "sector": {
         "id": "<ID>",
@@ -763,19 +763,19 @@
       }
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "板块已存在:AI 算力"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "股票代码不合法:bad$"
     }
   },
-  {
+{
     "result": {
       "sector": {
         "id": "<ID>",
@@ -799,7 +799,7 @@
       }
     }
   },
-  {
+{
     "result": {
       "sector": {
         "id": "<ID>",
@@ -813,13 +813,13 @@
       ]
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "NVDA 不在该板块中"
     }
   },
-  {
+{
     "result": {
       "sectors": [
         {
@@ -832,13 +832,13 @@
       ]
     }
   },
-  {
+{
     "result": {
       "connected": "<MACHINE>",
       "quotes": {}
     }
   },
-  {
+{
     "result": {
       "sector": {
         "id": "<ID>",
@@ -862,19 +862,19 @@
       }
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "AMD 不在该板块中"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "TSLA 不在该板块中"
     }
   },
-  {
+{
     "result": {
       "sector": {
         "id": "<ID>",
@@ -892,7 +892,7 @@
       }
     }
   },
-  {
+{
     "result": {
       "deleted": "<ID>",
       "dropped": [
@@ -900,19 +900,19 @@
       ]
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "板块不存在:<ID>"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "标的代码不合法:'bad$'"
     }
   },
-  {
+{
     "result": {
       "watch": {
         "id": "<ID>",
@@ -933,13 +933,13 @@
       }
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "已经在盯 IREN 了"
     }
   },
-  {
+{
     "result": {
       "watches": [
         {
@@ -975,41 +975,41 @@
       "cross_confirm": "immediate"
     }
   },
-  {
+{
     "result": {
       "fired": [],
       "checked": []
     }
   },
-  {
+{
     "result": {
       "deleted": "<ID>"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "没有这个警告:<ID>"
     }
   },
-  {
+{
     "result": {
       "tracks": []
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "没有这个追踪"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "没有这个追踪"
     }
   },
-  {
+{
     "result": {
       "hosted": [],
       "blocked": [],
@@ -1030,49 +1030,37 @@
       }
     }
   },
-  {
+{
     "error": {
       "code": -32018,
       "message": "读取持仓需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
     }
   },
-  {
+{
     "error": {
       "code": -32017,
       "message": "计算期权墙需要TWS / IB Gateway:请先在「TWS 连接」面板连接引擎。"
     }
   },
-  {
-    "error": {
-      "code": -32010,
-      "message": "当前券商接入不是富途,无需解锁。"
-    }
-  },
-  {
-    "error": {
-      "code": -32602,
-      "message": "勾了「已经是 md5」,但填的不是 32 位十六进制字符串"
-    }
-  },
-  {
+{
     "error": {
       "code": -32602,
       "message": "只支持 ibkr、futu"
     }
   },
-  {
+{
     "error": {
       "code": -32006,
       "message": "配置里还没有 富途证券(OpenD) 的连接和账户。请在 config/settings.json 里加上,再回来切换:\n{\n  \"connections\": {\n    \"futu\": {\n      \"broker\": \"futu\",\n      \"host\": \"127.0.0.1\",\n      \"port\": 11111\n    }\n  },\n  \"accounts\": [\n    {\n      \"alias\": \"富途模拟\",\n      \"account_id\": \"8801234(富途账号,一串数字)\",\n      \"is_paper\": true,\n      \"connection\": \"futu\"\n    }\n  ]\n}"
     }
   },
-  {
+{
     "error": {
       "code": -32602,
       "message": "未定义的连接:nope"
     }
   },
-  {
+{
     "result": {
       "current": "ibkr",
       "connected": "<MACHINE>",
@@ -1128,59 +1116,7 @@
       }
     }
   },
-  {
-    "result": {
-      "ports": "<MACHINE>",
-      "apps": "<MACHINE>",
-      "guide": [
-        {
-          "step": 1,
-          "title": "下载并解压 OpenD",
-          "detail": "去富途 OpenAPI 官网下载 FutuOpenD(海外版叫 moomooOpenD)。它是绿色包,解压到哪都行,但别放在中文或带空格的深层目录里。"
-        },
-        {
-          "step": 2,
-          "title": "启动 OpenD 并登录",
-          "detail": "在 OpenD 自己的窗口里输入富途账号密码(或在 FutuOpenD.xml 里配好)。本软件不接触、也不保存你的富途凭证。没登录成功时 API 不会响应。"
-        },
-        {
-          "step": 3,
-          "title": "核对 API 端口",
-          "detail": "OpenD 的 api_port 要和本软件配置里的端口一致(当前配置:11111)。OpenD 默认 11111;改过就同步改这边。"
-        },
-        {
-          "step": 4,
-          "title": "只信任本机",
-          "detail": "OpenD 的 ip 只填 127.0.0.1,不要绑到 0.0.0.0(§9.2:API 端口绝不暴露到局域网)。"
-        },
-        {
-          "step": 5,
-          "title": "确认行情权限",
-          "detail": "富途的美股行情要单独开通:LV1 够用报价与 K 线,多档盘口要 LV2,**期权链还要单独的美股期权行情权限**。没权限时报价为空,AUTO_MID 定价会直接拒单——这是刻意的,不会拿坏报价去下真单。"
-        },
-        {
-          "step": 6,
-          "title": "知道它做不了什么",
-          "detail": "富途 OpenAPI **不支持美股指数**(SPX / NDX / VIX / RUT):快照、订阅、K 线三条路都会回「暂不支持美股指数」。涉及指数的行情、K 线、条件单会被明确拒绝,不会静默换成 ETF——点数和乘数都不一样。另外它没有原生条件单,所有条件单由本软件盯盘,软件关掉就不会触发。"
-        },
-        {
-          "step": 7,
-          "title": "实盘还要交易解锁",
-          "detail": "模拟盘不需要。实盘下单前要用交易密码解锁一次,密码只存 Keychain / DPAPI,不写配置文件、不进日志。"
-        },
-        {
-          "step": 8,
-          "title": "回到这里点「检测连接」",
-          "detail": "检测会真握手一次并读回账户列表,同时核对账户别名与 is_paper 是否对得上真实账号——is_paper 写反等于把实盘闸门关掉,必须在这一步暴露。"
-        }
-      ],
-      "connections": {},
-      "connected": "<MACHINE>",
-      "active": false,
-      "sdk_installed": "<MACHINE>"
-    }
-  },
-  {
+{
     "result": {
       "ports": "<MACHINE>",
       "apps": "<MACHINE>",
@@ -1231,14 +1167,14 @@
       "connected": "<MACHINE>"
     }
   },
-  {
+{
     "result": {
       "fired": [],
       "prices": {},
       "synced": 0
     }
   },
-  {
+{
     "result": {
       "path": "<VAR>",
       "records": 5
