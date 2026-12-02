@@ -1,6 +1,5 @@
 #include "orchestrate/services/events.h"
 
-#include "analysis/cross_market.h"
 #include "analysis/econ_calendar.h"
 #include "orchestrate/services/public_fetch.h"
 #include "orchestrate/services/svc_util.h"
@@ -22,7 +21,6 @@ using util::RpcError;
 using util::Task;
 namespace js = util::js;
 namespace ec = analysis::econ_calendar;
-namespace cm = analysis::cross_market;
 
 namespace {
 
@@ -232,89 +230,6 @@ Task<> EventsService::refreshFeed() {
     co_await run;
 }
 
-// ---- 跨市场跟跌套利 --------------------------------------------------------------
-/// 美股当日涨跌从行情带那一路读(连着 TWS 是流式,否则公开源);ETF 的报价连着券商问券商,否则走公开源。都失败时原因记下来,不炸
-Task<> EventsService::refreshCross(double nowArg, OJson config) {
-    if (crossInflight_ && !crossInflight_->done()) co_return co_await Task<>(*crossInflight_);
-    Task<> run = [](EventsService* self, double now, OJson config) -> Task<> {
-        try {
-            auto r = self->routerPort();
-            const auto router = (r && r->hasSessions()) ? r : nullptr;
-            // macroBoard 的 router 面是同步的:异步的流式报价先取好再交给它;取不到就这一轮走公开源
-            OJson live = js::object();
-            if (router) {
-                try {
-                    live = co_await router->streamQuotes(analysis::macro::liveTickers());
-                } catch (...) {
-                    live = js::object();
-                }
-            }
-            analysis::macro::BoardOptions opts;
-            opts.timeout = 4;
-            if (router) opts.streamQuotes = [live](const QStringList&) { return live; };
-            opts.fetcher = self->fetcher;
-            opts.now = [self] { return self->now() / 1000; };
-            const OJson board = co_await analysis::macro::macroBoard(opts);
-            const OJson* spx = nullptr;
-            for (const OJson& row : js::prop(&board, u"rows"_s)->items)
-                if (js::str(js::prop(&row, u"key"_s)) == u"^GSPC") {
-                    spx = &row;
-                    break;
-                }
-            const OJson* pct = js::prop(spx, u"change_pct"_s);
-            std::optional<double> usPct;
-            if (!js::nullish(pct)) usPct = js::num(pct);
-            OJson quotes = js::object();
-            const auto copyQuotes = [&quotes](const OJson& got) {
-                for (const QString& symbol : js::keys(&got)) {
-                    const OJson* q = js::prop(&got, symbol);
-                    OJson entry = js::object({{u"symbol"_s, js::S(symbol)}});
-                    if (const OJson* l = js::prop(q, u"last"_s)) entry.set(u"last"_s, *l);
-                    if (const OJson* c = js::prop(q, u"change_pct"_s)) entry.set(u"change_pct"_s, *c);
-                    quotes.set(symbol, entry);
-                }
-            };
-            if (router) {
-                // 连着券商:router 是上面取到的那一个(TS 里同一个局部变量)
-                copyQuotes(co_await router->stockQuotes(cm::crossSymbols()));
-            } else {
-                copyQuotes(co_await analysis::macro::publicQuotes(cm::crossSymbols(), 4, self->fetcher));
-            }
-            if (!usPct) {
-                const OJson* err = js::prop(spx, u"error"_s);
-                throw util::JsError(js::truthy(err) ? u"标普 500 的涨跌取不到:%1"_s.arg(js::str(err)) : u"标普 500 的涨跌取不到"_s);
-            }
-            QStringList missing;
-            for (const QString& s : cm::crossSymbols()) {
-                const OJson* c = js::prop(js::prop(&quotes, s), u"change_pct"_s);  // quotes[s]?.change_pct === null || === undefined
-                if (!c || c->type == OJson::Null) missing.append(s);
-            }
-            self->crossEvent_ = cm::evaluateCrossMarket(usPct, quotes, now, cm::Cfg{js::num(js::prop(&config, u"cross_market_pct"_s)), js::num(js::prop(&config, u"cross_lag_pct"_s))});
-            self->crossError_ = missing.isEmpty() ? std::nullopt : std::optional<QString>(u"这几只的报价取不到:%1"_s.arg(missing.join(u'、')));
-        } catch (...) {
-            self->crossError_ = sliceUnits(errMessage(std::current_exception()), 200);
-        }
-        self->crossAt_ = self->now();
-    }(this, nowArg, std::move(config));
-    crossInflight_ = run;
-    co_await run;
-}
-
-Task<EventsService::CrossResult> EventsService::cross(double nowArg, OJson config) {
-    const bool inWindow = js::truthy(js::prop(&config, u"cross_market"_s)) && cm::crossWindow(nowArg).has_value();
-    if (!inWindow) {
-        crossEvent_ = OJson::null();
-        co_return CrossResult{OJson::null(), js::object({{u"in_window"_s, js::B(false)}, {u"at"_s, js::NOrNull(crossAt_)}, {u"error"_s, js::Null()}})};
-    }
-    if (!crossAt_ || nowArg - *crossAt_ >= kCrossTtlMs) {
-        // 还没判过、或上次没判出事:同步等这一次(有时限);判出过事的旧值先给、新值后台取——界面在窗口里一分钟问一次
-        if (!crossAt_ || crossEvent_.type == OJson::Null) co_await refreshCross(nowArg, config);
-        else util::detach(refreshCross(nowArg, config));
-    }
-    co_return CrossResult{crossEvent_, js::object({{u"in_window"_s, js::B(true)}, {u"at"_s, js::NOrNull(crossAt_)},
-                                                    {u"error"_s, crossError_ ? js::S(*crossError_) : js::Null()}})};
-}
-
 // ---- 清单 ------------------------------------------------------------------
 Task<OJson> EventsService::list(bool force) {
     const OJson cfg = config();
@@ -351,8 +266,8 @@ Task<OJson> EventsService::list(bool force) {
     for (const OJson& e : events)
         if (js::str(js::prop(&e, u"source"_s)) == u"feed") ++feedCount;
     const OJson status = js::object({{u"at"_s, js::NOrNull(feedAt_)}, {u"error"_s, feedOn && feedError_ ? js::S(*feedError_) : js::Null()}, {u"count"_s, js::N(feedCount)}});
-    const CrossResult c = co_await cross(nowMs, cfg);
-    co_return js::object({{u"events"_s, js::array(events)}, {u"cross"_s, c.event}, {u"cross_status"_s, c.status}, {u"config"_s, cfg}, {u"feed"_s, status}, {u"at"_s, js::N(nowMs)}});
+    const OJson crossStatus = js::object({{u"in_window"_s, js::B(false)}, {u"at"_s, js::Null()}, {u"error"_s, js::Null()}});
+    co_return js::object({{u"events"_s, js::array(events)}, {u"cross"_s, js::Null()}, {u"cross_status"_s, crossStatus}, {u"config"_s, cfg}, {u"feed"_s, status}, {u"at"_s, js::N(nowMs)}});
 }
 
 }  // namespace ibkr::orchestrate

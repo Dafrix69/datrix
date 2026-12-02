@@ -48,7 +48,6 @@ void EventsStore::onEngineEvent(const QString& event) {
 
 QJsonArray EventsStore::allEvents() const {
     QJsonArray all = list_.value("events"_L1).toArray();
-    if (list_.value("cross"_L1).isObject()) all.append(list_.value("cross"_L1));
     return all;
 }
 
@@ -57,29 +56,8 @@ void EventsStore::load(bool force) {
     inFlight_ = true;
     bridge_->rpc(this, u"events.list"_s, QJsonObject{{u"force"_s, force}}, [this](const EngineReply& r) {
         if (r.ok) {
-            const QString before = list_.value("cross"_L1).toObject().value("id"_L1).toString();
             list_ = r.result.toObject();
             failure_.clear();
-            // 跨市场跟跌(P0):引擎在美股盘中判出来一条新的,当场报;之后由挂顶与提前提醒接手
-            const QJsonObject cross = list_.value("cross"_L1).toObject();
-            const QString id = cross.value("id"_L1).toString();
-            if (!cross.isEmpty() && id != before && !fired_.contains(id + u":new"_s)) {
-                fired_.insert(id + u":new"_s);
-                const QJsonObject detail = cross.value("cross"_L1).toObject();
-                const QString direction = detail.value("direction"_L1).toString(u"down"_s);
-                const double t = now();
-                emit announce(QJsonObject{
-                                  {u"id"_s, u"event:"_s + id},
-                                  {u"kind"_s, u"event"_s},
-                                  {u"symbol"_s, detail.value("markets"_L1).toArray().at(0).toObject().value("symbol"_L1).toString()},
-                                  {u"title"_s, u"P0 "_s + cross.value("title"_L1).toString()},
-                                  {u"body"_s, events::leadBody(cross, 0, t, tz)},
-                                  {u"tone"_s, direction},
-                                  {u"at"_s, t},
-                                  {u"page"_s, u"trade"_s},
-                              },
-                              direction);
-            }
         } else {
             failure_ = r.error;
         }
@@ -108,151 +86,6 @@ void EventsStore::checkLeads(double t) {
     }
 }
 
-bool EventsStore::inSession(double t) const {
-    const int hour = etTime(t).time().hour();
-    return hour >= 4 && hour < 20;
-}
-
-void EventsStore::sweepSectors(double t) {
-    if (sweeping_) return;
-    sweeping_ = true;
-    const auto withSectors = [this, t] {
-        const QJsonObject cfg = list_.value("config"_L1).toObject();
-        const double minStocks = cfg.value("sector_min_stocks"_L1).toDouble();
-        bool any = false;
-        for (const QJsonValue& s : sectors_)
-            if (double(s.toObject().value("stocks"_L1).toArray().size()) >= minStocks) any = true;
-        if (cfg.isEmpty() || !any) {
-            sweeping_ = false;
-            return;
-        }
-        bridge_->rpc(this, u"quality.list"_s, QJsonObject{}, [this, t](const EngineReply& r) {
-            if (r.ok) finishSweep(t, r.result.toObject().value("stocks"_L1).toArray());
-            else qWarning("板块联动检查失败:%s", qPrintable(r.error));
-            sweeping_ = false;
-        });
-    };
-    if (t - sectorsAt_ >= kSectorsRefreshMs) {
-        bridge_->rpc(this, u"sectors.list"_s, QJsonObject{}, [this, t, withSectors](const EngineReply& r) {
-            if (!r.ok) {
-                qWarning("板块联动检查失败:%s", qPrintable(r.error));
-                sweeping_ = false;
-                return;
-            }
-            const QJsonValue s = r.result.toObject().value("sectors"_L1);
-            sectors_ = s.isArray() ? s.toArray() : QJsonArray();
-            sectorsAt_ = t;
-            withSectors();
-        });
-    } else {
-        withSectors();
-    }
-}
-
-void EventsStore::finishSweep(double t, const QJsonArray& quality) {
-    const QJsonObject cfg = list_.value("config"_L1).toObject();
-    QList<events::StockChange> stocks;
-    for (const QJsonValue& v : quality) {
-        const QJsonObject s = v.toObject();
-        stocks.append({s.value("symbol"_L1).toString(), s.value("metrics"_L1).toObject().value("change_pct"_L1), s.value("metrics_at"_L1)});
-    }
-    QList<events::SectorInput> sectors;
-    for (const QJsonValue& v : sectors_) {
-        QStringList symbols;
-        for (const QJsonValue& x : v.toObject().value("stocks"_L1).toArray()) symbols.append(x.toObject().value("symbol"_L1).toString());
-        sectors.append({v.toObject().value("name"_L1).toString(), symbols});
-    }
-    const double movePct = cfg.value("sector_move_pct"_L1).toDouble();
-    const double minStocks = cfg.value("sector_min_stocks"_L1).toDouble();
-    const auto changes = events::freshChanges(stocks, t);
-    const QJsonArray found = events::sectorMoves(sectors, changes, {minStocks, cfg.value("sector_share"_L1).toDouble(), movePct});
-    const bool premarket = events::isPremarket(t);
-    const QString today = events::etDateOf(t);
-    for (const QJsonValue& v : found) {
-        const QJsonObject m = v.toObject();
-        if (!premarket) continue;
-        const QString sector = m.value("sector"_L1).toString();
-        QStringList symbols;
-        // 固定盘前中位实际使用的成分股;后续缺任意一只时不换样本作比较。
-        for (const events::SectorInput& s : sectors)
-            if (s.name == sector)
-                for (const QString& symbol : s.symbols) {
-                    const auto change = changes.constFind(symbol);
-                    if (change != changes.cend() && change->has_value() && !symbols.contains(symbol)) symbols.append(symbol);
-                }
-        premarketRallies_.insert(today + u':' + sector, {today, sector, m.value("median"_L1).toDouble(), symbols});
-    }
-    checkFades(t, changes, minStocks);
-    const auto same = [](const QJsonObject& a, const QJsonObject& b) {
-        return a.value("sector"_L1) == b.value("sector"_L1) && a.value("direction"_L1) == b.value("direction"_L1);
-    };
-    QJsonArray next;
-    for (const QJsonValue& v : found) {
-        QJsonObject m = v.toObject();
-        QJsonObject old;
-        for (const QJsonValue& p : moves_)
-            if (same(p.toObject(), m)) old = p.toObject();
-        m.insert(u"since"_s, old.isEmpty() ? t : old.value("since"_L1).toDouble());
-        m.insert(u"seenAt"_s, t);
-        next.append(m);
-        if (old.isEmpty()) {
-            const QString direction = m.value("direction"_L1).toString();
-            emit announce(QJsonObject{
-                              {u"id"_s, u"sector:%1:%2:%3"_s.arg(m.value("sector"_L1).toString(), direction, jsNumberToString(t))},
-                              {u"kind"_s, u"event"_s},
-                              {u"symbol"_s, m.value("movers"_L1).toArray().at(0).toObject().value("symbol"_L1).toString()},
-                              {u"title"_s, events::sectorMoveTitle(m, premarket)},
-                              {u"body"_s, events::sectorMoveBody(m, movePct, premarket)},
-                              {u"tone"_s, direction},
-                              {u"at"_s, t},
-                              {u"page"_s, u"sectors"_s},
-                          },
-                          direction);
-        }
-    }
-    // 条件消失的还挂一会儿:人回来还看得见刚才发生了什么
-    for (const QJsonValue& p : moves_) {
-        bool still = false;
-        for (const QJsonValue& n : next)
-            if (same(n.toObject(), p.toObject())) still = true;
-        if (!still && t - p.toObject().value("seenAt"_L1).toDouble() < kSectorLingerMs) next.append(p);
-    }
-    moves_ = next;
-    rebuild();
-}
-
-void EventsStore::checkFades(double t, const QMap<QString, std::optional<double>>& changes, double minStocks) {
-    const int minute = events::etMinuteOf(t);
-    if (minute < events::kFadeCheckFrom) return;
-    const QString today = events::etDateOf(t);
-    for (auto it = premarketRallies_.begin(); it != premarketRallies_.end();) {
-        const PremarketRally r = *it;
-        if (r.date != today || minute >= events::kFadeCheckUntil) {
-            it = premarketRallies_.erase(it);
-            continue;
-        }
-        const std::optional<double> current = events::sectorMedian(r.symbols, changes, std::max(minStocks, double(r.symbols.size())));
-        if (!current) {  // 这一轮行情不够,下一轮再看
-            ++it;
-            continue;
-        }
-        const QString key = it.key();
-        it = premarketRallies_.erase(it);
-        const QString verdict = events::fadeVerdict(r.median, *current);
-        emit announce(QJsonObject{
-                          {u"id"_s, u"fade:"_s + key},
-                          {u"kind"_s, u"event"_s},
-                          {u"symbol"_s, r.symbols.value(0)},
-                          {u"title"_s, events::fadeTitle(r.sector, verdict)},
-                          {u"body"_s, events::fadeBody(r.median, *current, verdict)},
-                          {u"tone"_s, verdict == u"unknown" ? u"info"_s : verdict == u"faded" || verdict == u"still_down" ? u"down"_s : u"up"_s},
-                          {u"at"_s, t},
-                          {u"page"_s, u"sectors"_s},
-                      },
-                      QString());
-    }
-}
-
 void EventsStore::checkSessionMarks(double t) {
     if (list_.isEmpty() || !list_.value("config"_L1).toObject().value("enabled"_L1).toBool()) return;
     const QString market = status_ ? status_->status().value("market_status"_L1).toString() : QString();
@@ -275,17 +108,9 @@ void EventsStore::checkSessionMarks(double t) {
 void EventsStore::tick() {
     const double t = now();
     now_ = t;
-    // 跨市场的窗口里(美股盘中到 A 股开盘后一小时)一分钟问一次:差距在盘中随时会出现;平时五分钟
-    const double every = list_.value("cross_status"_L1).toObject().value("in_window"_L1).toBool() ? kSectorSweepMs : kListRefreshMs;
-    if (t - loadedAt_ >= every) load();
+    if (t - loadedAt_ >= kListRefreshMs) load();
     checkLeads(t);
     checkSessionMarks(t);
-    const bool enabled = list_.value("config"_L1).toObject().value("enabled"_L1).toBool();
-    const bool connected = status_ && status_->status().value("broker_connected"_L1).toBool();
-    if (enabled && connected && inSession(t) && t - sweepAt_ >= kSectorSweepMs) {
-        sweepAt_ = t;
-        sweepSectors(t);
-    }
     rebuild();
 }
 
@@ -295,24 +120,6 @@ void EventsStore::rebuild() {
     const bool enabled = list_.isEmpty() || !config.contains("enabled"_L1) ? true : config.value("enabled"_L1).toBool();
     const events::Pinned pinned = !list_.isEmpty() && enabled ? events::pinnedEvents(allEvents(), t) : events::Pinned{};
 
-    QJsonArray moves;
-    for (const QJsonValue& v : moves_) {
-        const QJsonObject m = v.toObject();
-        const QString direction = m.value("direction"_L1).toString();
-        const double median = m.value("median"_L1).toDouble();
-        QStringList movers;
-        for (const QJsonValue& x : m.value("movers"_L1).toArray())
-            movers.append(x.toObject().value("symbol"_L1).toString() + u' ' + signedNum(x.toObject().value("pct"_L1).toDouble()) + u'%');
-        const QString count = jsNumberToString(m.value("count"_L1).toDouble());
-        const QString total = jsNumberToString(m.value("total"_L1).toDouble());
-        moves.append(QJsonObject{
-            {u"key"_s, m.value("sector"_L1).toString() + u':' + direction},
-            {u"direction"_s, direction},
-            {u"title"_s, u"板块联动:%1 集体%2"_s.arg(m.value("sector"_L1).toString(), direction == u"down" ? u"下跌"_s : u"上涨"_s)},
-            {u"meta"_s, u"%1/%2 只 · 中位 %3%"_s.arg(count, total, signedNum(median))},
-            {u"tip"_s, u"%1 只里 %2 只同向超线,中位 %3%:%4"_s.arg(total, count, signedNum(median), movers.join(u"、"_s))},
-        });
-    }
     QJsonArray items;
     for (const QJsonValue& v : pinned.events) {
         const QJsonObject e = v.toObject();
@@ -344,8 +151,8 @@ void EventsStore::rebuild() {
         });
     }
     strip_ = QJsonObject{
-        {u"hidden"_s, !enabled || (pinned.events.isEmpty() && moves_.isEmpty())},
-        {u"moves"_s, moves},
+        {u"hidden"_s, !enabled || pinned.events.isEmpty()},
+        {u"moves"_s, QJsonArray{}},
         {u"items"_s, items},
         {u"more"_s, pinned.more},
     };
