@@ -74,9 +74,6 @@ struct Rig {
         set(u"llm.test"_s, QJsonObject{{u"ok"_s, true}, {u"model"_s, u"claude-opus-5"_s}, {u"latency_ms"_s, 500}, {u"structured_mode"_s, u"json_schema"_s}});
         set(u"llm.patch"_s, QJsonObject{{u"ok"_s, true}});
         set(u"keychain.set"_s, QJsonObject{{u"ok"_s, true}});
-        set(u"follow.status"_s, seedOf(u"跟单:默认"_s, u"follow"_s, u"status"_s));
-        set(u"follow.set_token"_s, seedOf(u"跟单:默认"_s, u"follow"_s, u"status"_s));
-        set(u"settings.get"_s, QJsonObject{{u"follow"_s, seedOf(u"跟单:默认"_s, u"follow"_s, u"status"_s)[u"config"_s]}});
         set(u"settings.patch"_s, QJsonObject{{u"ok"_s, true}});
         status.refresh();
         QTRY_VERIFY(status.status()[u"broker_connected"_s].toBool());
@@ -234,62 +231,6 @@ private slots:
         QTRY_COMPARE(rig.calls(u"keychain.set"_s), 1);
         QCOMPARE(rig.params(u"keychain.set"_s).first(), u"{\"provider\":\"anthropic\",\"secret\":\"sk-new\"}"_s);
         QTRY_COMPARE(page.model()[u"apiKey"_s].toString(), QString());
-    }
-
-    void followLoadsClosesAndSaves() {
-        Rig rig;
-        shell::AccessController page(&rig.bridge, &rig.status, &rig.llm, &rig.actions, rig.ini);
-        page.setSub(u"follow"_s);
-        page.setVisible(true);
-        QVERIFY(page.model()[u"loading"_s].toBool());
-        QTRY_VERIFY(page.model()[u"link"_s].isObject());
-        // 引擎报 follow:重读,填到一半的表单不动
-        page.setFollow(u"perDay"_s, 7);
-        page.onEngineEvent(u"follow"_s, QJsonObject{});
-        QTRY_COMPARE(rig.calls(u"follow.status"_s), 2);
-        QTest::qWait(60);
-        QCOMPARE(page.model()[u"perDay"_s].toDouble(), 7.0);
-        QVERIFY(page.model()[u"dirty"_s].toBool());
-        // 关:当场 settings.patch,只带 enabled = false
-        page.setFollowEnabled(false);
-        QTRY_COMPARE(rig.calls(u"settings.patch"_s), 1);
-        QCOMPARE(rig.params(u"settings.patch"_s).first(), u"{\"patch\":{\"follow\":{\"enabled\":false}}}"_s);
-        QTRY_COMPARE(rig.status.banner(), u"已关闭自动跟单,当场生效。频道照常在听,只观察、不发单。"_s);
-        // 有毛病:不发,说第一处与另有几处
-        page.setFollow(u"maxAge"_s, QVariant());
-        page.setFollow(u"trackExitAt"_s, u"99"_s);
-        page.saveFollow();
-        QCOMPARE(rig.status.banner(), u"还不能保存:到点平仓的钟点要写成美东时间的 HH:MM(如 15:45),或者空着(另有 1 处)"_s);
-        QCOMPARE(page.model()[u"problems"_s].toArray().size(), 2);
-        QCOMPARE(rig.calls(u"settings.patch"_s), 1);
-        // 开着保存:不弹框,带着整份
-        page.setFollow(u"maxAge"_s, 30);
-        page.setFollow(u"trackExitAt"_s, u"15:45"_s);
-        page.setFollowEnabled(true);
-        page.saveFollow();
-        QTRY_COMPARE(rig.calls(u"settings.patch"_s), 2);
-        QCOMPARE(rig.asker.boxes.size(), 0);
-        QVERIFY(rig.params(u"settings.patch"_s).last().contains(u"\"max_orders_per_day\":7"_s));
-        QTRY_COMPARE(rig.status.banner(), u"已保存:自动跟单开着。"_s);
-        // token:空着不发;存完清掉
-        page.setFollowToken(u" tok "_s);
-        page.saveFollowToken();
-        QTRY_COMPARE(rig.calls(u"follow.set_token"_s), 1);
-        QCOMPARE(rig.params(u"follow.set_token"_s).first(), u"{\"token\":\"tok\"}"_s);
-        QTRY_COMPARE(page.model()[u"token"_s].toString(), QString());
-        // 信任:从「手动添加」框加,框清掉;形状不对的加不进去
-        page.setNewAuthor(u"local:新人"_s);
-        QVERIFY(page.model()[u"canAdd"_s].toBool());
-        page.addAuthor(QString());
-        QCOMPARE(page.model()[u"newAuthor"_s].toString(), QString());
-        QCOMPARE(page.model()[u"authors"_s].toArray().last()[u"id"_s].toString(), u"local:新人"_s);
-        page.removeAuthor(u"local:新人"_s);
-        page.setNewAuthor(u"12"_s);
-        QVERIFY(!page.model()[u"canAdd"_s].toBool());
-        // 账户勾选:次序跟着选项
-        page.toggleFollowAccount(u"主账户"_s, true);
-        page.toggleFollowAccount(u"模拟"_s, true);
-        QCOMPARE(page.model()[u"accounts"_s][0][u"checked"_s].toBool(), true);
     }
 };
 

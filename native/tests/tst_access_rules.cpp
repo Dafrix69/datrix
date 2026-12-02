@@ -72,8 +72,7 @@ QJsonObject modelOf(const QJsonObject& c) {
     const QJsonValue status = c[u"status"_s];
     if (sub == u"tws") return access::twsModel(st, bits, status);
     if (sub == u"accounts") return access::accountsModel(st, status);
-    if (sub == u"llm") return access::llmModel(st, c[u"llm"_s]);
-    return access::followModel(st, status, kZone);
+    return access::llmModel(st, c[u"llm"_s]);
 }
 
 }  // namespace
@@ -197,52 +196,7 @@ private slots:
         QCOMPARE(switches, want(c, u"switches"_s));
         QCOMPARE(segments, want(c, u"segments"_s));
         QCOMPARE(primers, want(c, u"primers"_s));
-        if (sub != u"follow") QCOMPARE(inputs, want(c, u"inputs"_s));
-    }
-
-    void followForms_data() {
-        QTest::addColumn<QJsonObject>("c");
-        int i = 0;
-        for (const QJsonValue& p : fixture()[u"follow"_s][u"forms"_s].toArray()) QTest::newRow(qPrintable(QString::number(i++))) << p.toObject();
-    }
-    void followForms() {
-        QFETCH(QJsonObject, c);
-        const QJsonObject form = c[u"form"_s].toObject();
-        QStringList want;
-        for (const QJsonValue& p : c[u"problems"_s].toArray()) want << p.toString();
-        QCOMPARE(access::follow::formProblems(form), want);
-        QJsonObject cfg = c[u"config"_s].toObject();
-        cfg.remove(u"__keys"_s);
-        QCOMPARE(access::follow::toConfig(form), cfg);
-        QJsonObject saved;
-        for (const QJsonValue& p : fixture()[u"pages"_s].toArray())
-            if (p[u"name"_s].toString() == u"跟单:默认") saved = p[u"seed"_s][u"follow"_s][u"status"_s][u"config"_s].toObject();
-        QCOMPARE(access::follow::isDirty(form, saved), c[u"dirty"_s].toBool());
-        QCOMPARE(access::follow::isDirty(form, QJsonValue::Null), c[u"dirtyNull"_s].toBool());
-    }
-
-    void followAuthors() {
-        QJsonObject base;
-        for (const QJsonValue& p : fixture()[u"pages"_s].toArray())
-            if (p[u"name"_s].toString() == u"跟单:默认") base = access::follow::toForm(p[u"seed"_s][u"follow"_s][u"status"_s][u"config"_s]);
-        for (const QJsonValue& c : fixture()[u"follow"_s][u"authors"_s].toArray())
-            QCOMPARE(access::follow::addAuthor(base, c[u"id"_s].toString())[u"authorIds"_s].toArray(), c[u"after"_s].toArray());
-    }
-
-    void followReaders() {
-        for (const QJsonValue& c : fixture()[u"follow"_s][u"readers"_s].toArray()) {
-            QJsonObject want = c[u"out"_s].toObject();
-            want.remove(u"__keys"_s);
-            QCOMPARE(access::follow::readerText(c[u"reader"_s], c[u"channel"_s].toString()), want);
-        }
-    }
-
-    void followQuotes() {
-        for (const QJsonValue& c : fixture()[u"follow"_s][u"quotes"_s].toArray()) {
-            const auto got = access::follow::quoteLine(c[u"entry"_s]);
-            if (c[u"out"_s].isNull()) QVERIFY(!got);
-            else QCOMPARE(got.value_or(u"(无)"_s), c[u"out"_s].toString());
-        }
+        QCOMPARE(inputs, want(c, u"inputs"_s));
     }
 };
 

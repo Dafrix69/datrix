@@ -56,19 +56,6 @@ public:
     Q_INVOKABLE void testLlm();
     Q_INVOKABLE void saveLlm();
     Q_INVOKABLE void saveLlmKey();
-    // ---- Discord 跟单
-    Q_INVOKABLE void setFollow(const QString& field, const QVariant& value);
-    Q_INVOKABLE void setFollowToken(const QString& text);
-    Q_INVOKABLE void setNewAuthor(const QString& text);
-    Q_INVOKABLE void saveFollowToken();
-    Q_INVOKABLE void reconnectFollow();
-    /// id 空 = 加「手动添加」框里的那个
-    Q_INVOKABLE void addAuthor(const QString& id);
-    Q_INVOKABLE void removeAuthor(const QString& id);
-    Q_INVOKABLE void toggleFollowAccount(const QString& alias, bool on);
-    /// 开关:关是当场生效的,开只改表单
-    Q_INVOKABLE void setFollowEnabled(bool on);
-    Q_INVOKABLE void saveFollow();
 
     void onEngineEvent(const QString& event, const QJsonValue& data);
 
@@ -96,7 +83,6 @@ private:
     void reseedLlm();
     QJsonObject llmPatch() const;
     QString llmInvalid() const;
-    void loadFollow(bool resetForm);
 
     Bridge* bridge_;
     StatusStore* status_;

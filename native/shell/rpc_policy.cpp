@@ -23,7 +23,6 @@ const QSet<QString>& allowedRpc() {
         u"tracker.list"_s, u"tracker.add"_s, u"tracker.update"_s, u"tracker.delete"_s, u"tracker.poll"_s,
         u"tracker.reconcile"_s, u"tracker.close_now"_s, u"tracker.target_preview"_s,
         u"keychain.set"_s, u"data.export"_s, u"data.backups"_s, u"data.backup"_s,
-        u"follow.status"_s, u"follow.set_token"_s, u"follow.reconnect"_s,
         u"events.list"_s, u"events.set_config"_s, u"events.add"_s, u"events.remove"_s,
     };
     return set;
@@ -33,7 +32,7 @@ const QSet<QString>& sensitiveRpc() {
     static const QSet<QString> set{
         u"instruction.submit"_s, u"settings.patch"_s, u"broker.connect"_s, u"keychain.set"_s, u"tws.launch"_s, u"llm.patch"_s,
         u"broker.select"_s,
-        u"tracker.add"_s, u"tracker.update"_s, u"tracker.close_now"_s, u"follow.set_token"_s,
+        u"tracker.add"_s, u"tracker.update"_s, u"tracker.close_now"_s,
     };
     return set;
 }
