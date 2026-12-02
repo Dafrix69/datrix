@@ -29,14 +29,12 @@ struct PageInput {
     /// store/sectors 的 sectors / quotes
     QJsonArray sectors;
     QJsonObject quotes;
-    /// store/quality 的快照(stocks / config / monitor / feed / error / loadedAt)
-    QJsonObject quality;
     /// store/alerts 的快照(watches / feed / busy / lastCheck / touchConfig / crossConfirm)
     QJsonObject alerts;
     QJsonObject status;
     bool popupOn = true;
     bool soundOn = true;
-    /// 选股着的板块、拨着开关的那一行(symbol → price / anomaly)、正在改标签的那一只、弹窗「查看」指认的那一只
+    /// 拨着开关的那一行(symbol → price)、正在改标签的那一只、弹窗「查看」指认的那一只
     QJsonObject busy;
     QString editingTag;
     /// 改的是哪个板块里的那一只(同一只股在两个板块里时只开一处);空 = 不分板块(对拍那边的种子)

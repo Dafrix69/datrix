@@ -441,21 +441,19 @@ int main(int argc, char* argv[]) {
     shell::ChecklistStore checklist(QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // SPX 走到 25 的整数倍时提醒:两秒一轮,不看当前在哪一页(store/spot.ts 的 startSpotLoop)
     shell::SpotStore spot(&bridge, &store, &alerter, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
-    // 三路引擎推来的提醒(日内剧本、异动、情报),同样不看当前在哪一页
+    // 引擎推来的提醒(日内剧本),同样不看当前在哪一页
     shell::PlaybookStore playbook(&bridge, &alerter, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
     // 交易指令页右栏两面的接线(蝴蝶测算、日内剧本)
     shell::FlyController flyPage(&flyStore, &spot, &store, &events, &playbook, &composer);
-    shell::QualityStore quality(&bridge, &store, &alerter);
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &playbook, [&playbook](const QString& name, const QJsonValue& data) { playbook.onEngineEvent(name, data); });
-    QObject::connect(&engine, &shell::EngineClient::engineEvent, &quality, [&quality](const QString& name, const QJsonValue& data) { quality.onEngineEvent(name, data); });
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &alerts, [&alerts](const QString& name, const QJsonValue& data) { alerts.onEngineEvent(name, data); });
     QObject::connect(&engine, &shell::EngineClient::engineEvent, &events, [&events](const QString& name, const QJsonValue&) { events.onEngineEvent(name); });
     // 条款文本:开发时读仓库里的 docs/legal/,打包后读 .app 里的 Resources/legal
     shell::ConsentModel consentModel(&consent, legalDir, QCoreApplication::applicationVersion());
     QObject::connect(&consentModel, &shell::ConsentModel::quitRequested, &app, &QCoreApplication::quit);
     // 板块页:板块与行情(store/sectors.ts)、页面接线;价位条的字宽同持仓追踪
-    shell::SectorsStore sectors(&bridge, &store, &alerts, &quality);
-    shell::SectorsController sectorsPage(&sectors, &alerts, &quality, &store, &alerter);
+    shell::SectorsStore sectors(&bridge, &store, &alerts);
+    shell::SectorsController sectorsPage(&sectors, &alerts, &store, &alerter);
     sectorsPage.measure = trackerPage.measure;
     // 绩效体检页:范围、品种、天数、仓位计算器的权益与比例记在本机;按建议填入经确认框走 settings.patch
     shell::PerformanceController performancePage(&bridge, &store, QDir(userDataDir).filePath(u"qt-settings.ini"_s));
@@ -570,7 +568,6 @@ int main(int argc, char* argv[]) {
                               {u"checklist"_s, QVariant::fromValue<QObject*>(withEngine ? &checklist : nullptr)},
                               {u"spot"_s, QVariant::fromValue<QObject*>(withEngine ? &spot : nullptr)},
                               {u"playbook"_s, QVariant::fromValue<QObject*>(withEngine ? &playbook : nullptr)},
-                              {u"quality"_s, QVariant::fromValue<QObject*>(withEngine ? &quality : nullptr)},
                               {u"updates"_s, QVariant::fromValue<QObject*>(&updates)},
                               // 自检不读不写同意记录:没有引擎就没有钱路径,也不该把同意页挡在第一帧上
                               {u"consent"_s, QVariant::fromValue<QObject*>(withEngine ? &consentModel : nullptr)},
@@ -588,17 +585,6 @@ int main(int argc, char* argv[]) {
         if (maximized) mainWindow->showMaximized();
         escapeWatcher.setWindow(mainWindow);
         popupController.attach(mainWindow->findChild<QQuickWindow*>(u"alertPopup"_s), mainWindow);
-        // "人就在这一页、窗口也在前台"(React 版 getTab() === page && document.hasFocus())
-        // 两样都用 QPointer:qml 比这几个 store 先析构,store 晚到的回调里再问一次也不能碰到已经没了的对象
-        const auto seeing = [nav = QPointer<QObject>(qml.singletonInstance<QObject*>(u"Dafri.Shell"_s, u"Nav"_s)), window = QPointer<QQuickWindow>(mainWindow)](const QString& page) {
-            return nav && window && window->isActive() && nav->property("current").toString() == page;
-        };
-        quality.seeing = seeing;
-        // 原版挂在主窗口上(document.hasFocus() / window 'focus'):确认框、提醒小窗拿到焦点不算
-        sectorsPage.windowActive = [window = QPointer<QQuickWindow>(mainWindow)] { return window && window->isActive(); };
-        QObject::connect(qApp, &QGuiApplication::focusWindowChanged, &sectorsPage, [&sectorsPage, window = QPointer<QQuickWindow>(mainWindow)](QWindow* w) {
-            if (w && w == window) sectorsPage.windowFocused();
-        });
         desktop.attach(mainWindow);
     }
 
@@ -613,7 +599,6 @@ int main(int argc, char* argv[]) {
         alerts.start();
         spot.start();
         playbook.start();
-        quality.start();
         llm.load();
         records.load();
         pendingList.load();
@@ -636,7 +621,6 @@ int main(int argc, char* argv[]) {
             alerts.start();
             spot.start();
             playbook.start();
-            quality.start();
             llm.load();
         records.load();
         pendingList.load();

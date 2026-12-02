@@ -23,7 +23,6 @@ namespace ibkr::shell {
 
 class Alerter;
 class AlertsStore;
-class QualityStore;
 class SectorsStore;
 class StatusStore;
 
@@ -36,10 +35,9 @@ class SectorsController : public QObject {
 
 public:
     static constexpr int kQuotesMs = 30'000;
-    static constexpr int kPoolMs = 5'000;
     static constexpr int kSaveDelayMs = 600;
 
-    SectorsController(SectorsStore* sectors, AlertsStore* alerts, QualityStore* quality, StatusStore* status, Alerter* alerter, QObject* parent = nullptr);
+    SectorsController(SectorsStore* sectors, AlertsStore* alerts, StatusStore* status, Alerter* alerter, QObject* parent = nullptr);
 
     QJsonObject page() const { return page_; }
     QJsonObject discipline() const;
@@ -48,8 +46,6 @@ public:
     Q_INVOKABLE QObject* rowsModel(const QString& sectorId) const { return rows_.value(sectorId, nullptr); }
 
     Q_INVOKABLE void setVisible(bool on);
-    /// 窗口回到前台:原版挂了 window 'focus' 的监听,人一回来就算看过异动(不等下一个 5 秒)
-    void windowFocused();
     Q_INVOKABLE void refreshQuotes();
     /// 新建板块(成了发 sectorCreated,输入框清空)
     Q_INVOKABLE void createSector(const QString& name);
@@ -67,8 +63,6 @@ public:
     Q_INVOKABLE void setSoundEnabled(bool on);
     Q_INVOKABLE void testPopup();
     Q_INVOKABLE void previewTone();
-    /// 触发条件改了一项(part 只带改的那几个键):先跟手,600 毫秒后存
-    Q_INVOKABLE void patchConditions(const QJsonObject& part);
     /// 碰均线:now = 开关、选均线这种一下就定的,立刻存
     Q_INVOKABLE void patchTouch(const QJsonObject& part, bool now = false);
     Q_INVOKABLE void setCrossConfirm(bool barClose);
@@ -79,9 +73,7 @@ public:
 
     std::function<double()> now;
     QTimeZone zone = QTimeZone::systemTimeZone();
-    /// 窗口在前台(document.hasFocus()):在前台时每一轮清掉异动未读
-    std::function<bool()> windowActive;
-    int quotesMs = kQuotesMs, poolMs = kPoolMs, saveDelayMs = kSaveDelayMs, focusMs = 2200;
+    int quotesMs = kQuotesMs, saveDelayMs = kSaveDelayMs, focusMs = 2200;
     levels::Measure measure = levels::measureFixed;
 
 signals:
@@ -95,16 +87,14 @@ private:
     /// 进页那一段(读板块→行情、价位、异动,清未读,节拍从头数);连上 / 断开时也跑这一段
     void mount();
     void rebuild();
-    void flushConditions();
     void flushTouch();
     bool connected() const;
 
     SectorsStore* sectors_;
     AlertsStore* alerts_;
-    QualityStore* quality_;
     StatusStore* status_;
     Alerter* alerter_;
-    QTimer quotesTimer_, poolTimer_, tick_, condTimer_, touchTimer_, focusTimer_;
+    QTimer quotesTimer_, touchTimer_, focusTimer_;
     bool visible_ = false;
     int generation_ = 0;
 
@@ -115,10 +105,10 @@ private:
     QHash<QString, KeyedListModel*> rows_;
     bool tagDone_ = false;
     QString focusSymbol_;
-    /// 触发条件 / 碰均线:页面上那一份(跟手的草稿)与还没存的改动
-    QJsonValue condDraft_ = QJsonValue::Null, touchDraft_ = QJsonValue::Null;
-    QJsonObject condDirty_, touchDirty_;
-    QJsonValue lastCondConfig_, lastTouchConfig_;
+    /// 碰均线:页面上那一份(跟手的草稿)与还没存的改动
+    QJsonValue touchDraft_ = QJsonValue::Null;
+    QJsonObject touchDirty_;
+    QJsonValue lastTouchConfig_;
 
     QJsonObject page_;
 };

@@ -186,16 +186,7 @@ contextBridge.exposeInMainWorld('dafri', {
   closePositionNow: (id) =>
     ipcRenderer.invoke('rpc', { method: 'tracker.close_now', params: { id, __confirmed: true } }),
 
-  // ---- 优质股追踪(读行情、存本地清单与阈值:只提醒,不下单)------------------
-  listQuality: () => ipcRenderer.invoke('rpc', { method: 'quality.list', params: {} }),
-  addQuality: (symbol, note) =>
-    ipcRenderer.invoke('rpc', { method: 'quality.add', params: { symbol, note: note || '' } }),
-  // spec:{ id, enabled?, note? }
-  updateQuality: (spec) => ipcRenderer.invoke('rpc', { method: 'quality.update', params: spec }),
-  removeQuality: (id) => ipcRenderer.invoke('rpc', { method: 'quality.remove', params: { id } }),
-  setQualityConfig: (config) =>
-    ipcRenderer.invoke('rpc', { method: 'quality.set_config', params: { config } }),
-  // 置顶弹窗(不抢焦点),异动与价位提醒共用;内容由主进程逐字段清洗
+  // 置顶弹窗(不抢焦点),价位提醒用;内容由主进程逐字段清洗
   showPopup: (items, updown) => ipcRenderer.invoke('popup-show', { items, updown }),
 
   // ---- 外观 ------------------------------------------------------------
