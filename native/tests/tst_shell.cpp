@@ -131,8 +131,6 @@ private slots:
             QVERIFY(all.contains(QStringLiteral("未满两年")));
         } else {
             QVERIFY(all.contains(QStringLiteral("核电(2)")));
-            QVERIFY(all.contains(QStringLiteral("财报提醒")));
-            QVERIFY(all.contains(QStringLiteral("2026-11-18")));
             QVERIFY(all.contains(QStringLiteral("整数关口步长")));
         }
     }

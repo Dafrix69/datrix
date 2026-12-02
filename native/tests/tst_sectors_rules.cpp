@@ -64,7 +64,6 @@ private slots:
         in.status = snap[u"status"_s].toObject();
         in.popupOn = snap[u"popup"_s].toBool();
         in.soundOn = snap[u"sound"_s].toBool();
-        for (const QJsonValue& id : seed[u"picking"_s].toArray()) in.picking.insert(id.toString());
         in.busy = seed[u"busy"_s].toObject();
         in.editingTag = seed[u"editingTag"_s].toString();
         in.nowMs = fixture()[u"now"_s].toDouble();
@@ -118,7 +117,6 @@ private slots:
         for (const QJsonValue& b : c[u"buttons"_s].toArray())
             if (b[u"loading"_s].toBool()) wantLoading << b[u"text"_s].toString();
         for (const QJsonValue& s : page[u"sectors"_s].toArray()) {
-            if (s[u"picking"_s].toBool()) loading << s[u"pickLabel"_s].toString();
             for (const QJsonValue& r : s[u"rows"_s].toArray()) {
                 const QJsonObject lv = r[u"levels"_s].toObject();
                 if (!lv[u"computing"_s].toBool()) continue;

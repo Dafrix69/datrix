@@ -226,7 +226,6 @@ ScrollPage {
             anchors.right: parent.right; anchors.rightMargin: 17
             y: 9
             spacing: 4
-            Button { small: true; padding: 6; implicitHeight: 22; text: sc.s.pickLabel || ""; busy: !!sc.s.picking; onClicked: if (page.controller) page.controller.pick(sc.s.id) }
             Button { small: true; padding: 6; implicitHeight: 22; kind: "text"; text: "删除"; onClicked: if (page.controller) page.controller.deleteSector(sc.s.id, sc.s.name) }
         }
         Column {
@@ -413,11 +412,6 @@ ScrollPage {
                     Button { anchors.right: parent.right; small: true; padding: 6; implicitHeight: 22; kind: "text"; text: "移除"; onClicked: if (page.controller) page.controller.removeStock(pr.r.sector, pr.r.symbol) }
                 }
             }
-        }
-        EarningsPanel {
-            width: pr.width
-            report: page.controller && page.controller.earnings ? (page.controller.earnings[pr.r.symbol] || {}) : ({})
-            onRefresh: if (page.controller) page.controller.refreshEarnings(pr.r.symbol)
         }
         Levels { visible: !!pr.r.levels; width: pr.width; lv: pr.r.levels || ({}) }
         Rectangle { visible: !pr.last; width: pr.width; height: 1; color: Theme.separator }

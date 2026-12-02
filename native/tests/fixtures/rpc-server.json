@@ -59,9 +59,7 @@
     "sectors.add",
     "sectors.add_stock",
     "sectors.delete",
-    "sectors.earnings",
     "sectors.list",
-    "sectors.pick",
     "sectors.quotes",
     "sectors.remove_stock",
     "sectors.set_tag",
@@ -141,7 +139,6 @@
     "sectors.add_stock": "local",
     "sectors.delete": "local",
     "sectors.list": "local",
-    "sectors.pick": "trade",
     "sectors.quotes": "read",
     "sectors.remove_stock": "local",
     "sectors.set_tag": "local",
@@ -165,8 +162,7 @@
     "constructor": "trade",
     "toString": "trade",
     "x.throw_rpc": "trade",
-    "options.entry_context": "read",
-    "sectors.earnings": "read"
+    "options.entry_context": "read"
   },
   "sets": {
     "local": [

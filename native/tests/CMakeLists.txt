@@ -215,10 +215,4 @@ target_link_libraries(tst_earnings PRIVATE ibkr_util Qt6::Test)
 ibkr_test(tst_entry_market)
 target_link_libraries(tst_entry_market PRIVATE ibkr_shell ibkr_execution Qt6::Test)
 
-if(IBKR_BUILD_UI)
-    ibkr_test(tst_earnings_ui)
-    target_link_libraries(tst_earnings_ui PRIVATE ibkr_kit ibkr_kitplugin Qt6::Quick Qt6::Qml Qt6::Test)
-    target_compile_definitions(tst_earnings_ui PRIVATE EARNINGS_QML_PATH="${CMAKE_SOURCE_DIR}/app/pages/EarningsPanel.qml")
-    set_tests_properties(tst_earnings_ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
-endif()
 

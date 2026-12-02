@@ -30,7 +30,6 @@ class StatusStore;
 class SectorsController : public QObject {
     Q_OBJECT
     Q_PROPERTY(QJsonObject page READ page NOTIFY pageChanged)
-    Q_PROPERTY(QJsonObject earnings READ earnings NOTIFY earningsChanged)
     Q_PROPERTY(QJsonObject discipline READ discipline CONSTANT)
     /// 板块卡片(按 id 原地更新:5 秒一轮的重读不把卡片里敲了一半的代码、滚到一半的列表清掉)
     Q_PROPERTY(QObject* cards READ cards CONSTANT)
@@ -43,9 +42,7 @@ public:
     SectorsController(SectorsStore* sectors, AlertsStore* alerts, QualityStore* quality, StatusStore* status, Alerter* alerter, QObject* parent = nullptr);
 
     QJsonObject page() const { return page_; }
-    QJsonObject earnings() const;
     QJsonObject discipline() const;
-    Q_INVOKABLE void refreshEarnings(const QString& symbol);
     QObject* cards() { return &cards_; }
     /// 某个板块的成分股行(按代码原地更新);没有这个板块是 null
     Q_INVOKABLE QObject* rowsModel(const QString& sectorId) const { return rows_.value(sectorId, nullptr); }
@@ -57,7 +54,6 @@ public:
     /// 新建板块(成了发 sectorCreated,输入框清空)
     Q_INVOKABLE void createSector(const QString& name);
     Q_INVOKABLE void deleteSector(const QString& id, const QString& name);
-    Q_INVOKABLE void pick(const QString& sectorId);
     /// 手动添加(去两头空白转大写;成了发 stockAdded(sectorId),那张卡片的两个输入框清空)
     Q_INVOKABLE void addStock(const QString& sectorId, const QString& symbol, const QString& tag);
     Q_INVOKABLE void removeStock(const QString& sectorId, const QString& symbol);
@@ -90,7 +86,6 @@ public:
 
 signals:
     void pageChanged();
-    void earningsChanged();
     void sectorCreated();
     void stockAdded(const QString& sectorId);
     /// 把这一只的行滚到眼前
@@ -113,7 +108,6 @@ private:
     bool visible_ = false;
     int generation_ = 0;
 
-    QSet<QString> picking_;
     QJsonObject busy_;
     QString editingTag_, editingSector_;
     bool lastConnected_ = false;

@@ -37,7 +37,6 @@ struct PageInput {
     bool popupOn = true;
     bool soundOn = true;
     /// 选股着的板块、拨着开关的那一行(symbol → price / anomaly)、正在改标签的那一只、弹窗「查看」指认的那一只
-    QSet<QString> picking;
     QJsonObject busy;
     QString editingTag;
     /// 改的是哪个板块里的那一只(同一只股在两个板块里时只开一处);空 = 不分板块(对拍那边的种子)
