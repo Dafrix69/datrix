@@ -50,15 +50,15 @@
 
 ```
 Datrix(Qt 6 / QML 界面)──stdio JSON-RPC──▶ 交易引擎 ibkr-engine(C++ 子进程)──▶ TWS / IB Gateway(127.0.0.1)
-   发起方只有界面自己                         ├─ 解析:本地速记 → 大模型                ├─ 富途 OpenD(桥待真机联调)
-   发单前先过条款同意                          ├─ 校验层 → 下单层                       └─ 公开数据源(指数、宏观)
+   发起方只有界面自己                         ├─ 解析:本地速记 → 大模型                └─ 公开数据源(指数、宏观)
+   发单前先过条款同意                          ├─ 校验层 → 下单层
                                               └─ append-only SQLite + 熔断文件
 ```
 
 - 引擎与界面之间没有监听端口,只有 stdio。RPC 分三条道:本地读写即来即答,行情类读请求并发,下单类请求严格顺序。
-- 没同意条款之前,发单、授权自动平仓、打开 Discord 跟单由界面进程拒绝。
-- API Key 与富途解锁密码存系统凭证库(macOS Keychain / Windows 凭据管理器),不落配置文件。
-- 引擎行为由 `native/spec/baseline/` 里的录制基线(96 步 RPC 回放)与 `native/tests/` 的 QtTest 钉着,全部离线。
+- 没同意条款之前,发单与授权自动平仓由界面进程拒绝。
+- API Key 与推送 token 存系统凭证库(macOS Keychain / Windows 凭据管理器),不落配置文件。
+- 引擎行为由 `native/spec/baseline/` 里的录制基线(56 步 RPC 回放)与 `native/tests/` 的 QtTest 钉着,全部离线。
 
 ## 安装
 
@@ -78,7 +78,7 @@ Datrix(Qt 6 / QML 界面)──stdio JSON-RPC──▶ 交易引擎 ibkr-engine(
 
 ```bash
 git clone https://github.com/Dafrix69/IBKR-Assistant.git datrix && cd datrix
-brew install qtbase qtdeclarative qtwebsockets qtsvg qttools cmake ninja
+brew install qtbase qtdeclarative qtsvg qttools cmake ninja
 cd native && cmake --preset mac-debug && cmake --build --preset mac-debug && ctest --preset mac-debug
 ```
 

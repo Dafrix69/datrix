@@ -12,13 +12,13 @@ Electron 版与 TS 引擎已删;下文提到的 `desktop/…`、`engine-ts/…`�
 | `engine/transport/` | stdio 上的 JSON-RPC:`rpc_server`(读行、三条道、回执与事件、收尾,同 `rpc/server.ts` 的传输与生命周期,线上行为对着 TS 现跑的输出)、`context`(同 `rpc/context.ts`)、`cli`(同 `cli.ts` 里不要引擎的命令)。`system.status` 只有形状是对的 |
 | `shell/` | 界面那个进程里不画界面的那一半(只用 Qt Core):`engine_client`(拉起引擎子进程、请求与回执、先死后生的重启,同 `desktop/rpc-client.js`)、`engine_supervisor`(配置 / 交易库坏了不重启、别的退避重启、心跳、条件单轮询,同 `main.js`)、`status_store`(状态快照,同 `store/status.ts`)、`instance_guard`(Electron 版开着不拉引擎、Qt 版只开一个)、`fatal_line` |
 | `app/` | Qt Quick 界面。默认拉同一次编出来的 C++ 引擎 `ibkr-engine` |
-| `spec/` | `contract/`:引擎与界面的契约类型(原 `engine-ts/src/contract`,测试当数据读);`baseline/`:录制基线(96 步 RPC 回放、大模型输出的 schema `baseline/llm`,引擎运行时也读它) |
-| `tools/` | `tws-positions`(连 TWS 读一次持仓,可录报文)、`tws-replay`(回放录像)、`preview/`(预览引擎:node 跑的假数据,`--engine preview`)、`discord-window-follow.swift`(跟单本地收件读窗口的程序)、`make_icon.swift`(应用图标) |
+| `spec/` | `contract/`:引擎与界面的契约类型(原 `engine-ts/src/contract`,测试当数据读);`baseline/`:录制基线(56 步 RPC 回放、大模型输出的 schema `baseline/llm`,引擎运行时也读它) |
+| `tools/` | `tws-positions`(连 TWS 读一次持仓,可录报文)、`tws-replay`(回放录像)、`preview/`(预览引擎:node 跑的假数据,`--engine preview`)、`make_icon.swift`(应用图标) |
 | `tests/` | QtTest,全部离线。`fixtures/` 里的期望值原来由 TS / React 原版现算(生成器随原版一起删了),往后改口径就手改期望值 |
 
 ## 在 VS Code 里改、编、跑
 
-1. 先装工具链(一次):`brew install qtbase qtdeclarative qtwebsockets qtsvg qttools cmake ninja`
+1. 先装工具链(一次):`brew install qtbase qtdeclarative qtsvg qttools cmake ninja`
 2. VS Code 里「文件 → 打开文件夹」选 **`IBKR-Assistant/native`** 这个目录(不是仓库根),右下角提示装推荐扩展时点安装:
    CMake Tools、clangd、CodeLLDB、Qt QML、Qt C++。
 3. CMake Tools 会自己按 `CMakePresets.json` 配置;第一次问选哪个预设时选 **macOS Debug**(`mac-debug`)。
@@ -36,7 +36,7 @@ Electron 版与 TS 引擎已删;下文提到的 `desktop/…`、`engine-ts/…`�
    - 断点直接点行号左边;CodeLLDB 会停在那里。
 6. 预设还有 `mac-release`、`mac-asan`(AddressSanitizer + UBSan)、`mac-tsan`(ThreadSanitizer),状态栏里切。
 7. Windows:先装 Visual Studio 2022 Build Tools 的 C++ x64/x86 工具与 Windows SDK,以及 CMake(至少 3.25)、Ninja。
-   Qt 用在线安装器或 aqt 装 MSVC 2022 x64 版,包括 qtbase、qtdeclarative、qtsvg、qttools、qtshadertools;Discord 网关还要 qtwebsockets。
+   Qt 用在线安装器或 aqt 装 MSVC 2022 x64 版,包括 qtbase、qtdeclarative、qtsvg、qttools、qtshadertools。
    把环境变量 `QT_ROOT_DIR` 设成那一份(如 `C:\Qt\6.10.3\msvc2022_64`),预设选 `win-debug`。
    命令行要先进入 VS 的 x64 Developer PowerShell,再把下文三条命令的 `mac-debug` 换成 `win-debug`;
    运行前把 `QT_ROOT_DIR\bin` 加进 PATH。「运行和调试」里的 Windows 两项会自动加它(编译目录里没有 Qt 的 DLL)。

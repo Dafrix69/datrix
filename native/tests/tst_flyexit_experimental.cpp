@@ -1,7 +1,6 @@
 // flyexit 的实验参数(zone_stop_sigma_k、b_keep_band、trail_capture_*、trail_arm_capture):没有 TS 原版,期望值按下面每条路径手算。
 // 没给时行为不变这一半,由 tst_flyexit 与各处黄金基线一字不改地通过来钉;这里只钉"给了之后改了什么、只改了那一处"。
 // 每条路径每一分钟都给真实蝶价(没有模型价),EM 用默认的 36。
-#include "analysis/fly_exit_sweep_spec.h"
 #include "analysis/flyexit.h"
 #include "util/jsobj.h"
 
@@ -62,13 +61,6 @@ private slots:
         QCOMPARE(p.get(u"zone_stop_sigma_k"_s)->n, 1.5);
         QVERIFY(!p.get(u"b_keep_band"_s));        // 0 不是正数,同别的参数一样不收
         QVERIFY(!p.get(u"trail_arm_capture"_s));  // null 当没给
-    }
-
-    void sweepGridAcceptsThem() {
-        const OJson grid = js::object({{u"zone_stop_sigma_k"_s, js::array({js::N(1), js::N(2)})}});
-        const auto sets = analysis::sweep::replaySets(&grid);
-        QCOMPARE(sets.size(), 3);  // 参照组 + 两个取值
-        QCOMPARE(analysis::sweep::replayLabel(sets[1]), u"zone_stop_sigma_k=1"_s);
     }
 
     // 标的 10:30–10:35 跑到 K+18(> 0.8W = 16),之后回到中心;蝶价一直是 D,碰不到价格止损与回撤
