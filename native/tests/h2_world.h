@@ -244,25 +244,6 @@ private:
     Answers* a_;
 };
 
-class AnomalyStub : public AnomalyOps {
-public:
-    explicit AnomalyStub(Answers* a) : a_(a) {}
-    ibkr::analysis::anomaly::Config config() override {
-        const OJson v = a_->ask(u"anomaly"_s, u"config"_s, js::array());
-        return ibkr::analysis::anomaly::normalizeAnomalyConfig(&v);
-    }
-    OJson monitor() override { return a_->ask(u"anomaly"_s, u"monitor"_s, js::array()); }
-    std::optional<OJson> metricsOf(const QString& symbol) override {
-        const OJson v = a_->ask(u"anomaly"_s, u"metricsOf"_s, js::array({js::S(symbol)}));
-        if (v.type == OJson::Null) return std::nullopt;
-        return v;
-    }
-    void forget(const QString& symbol) override { a_->ask(u"anomaly"_s, u"forget"_s, js::array({js::S(symbol)})); }
-
-private:
-    Answers* a_;
-};
-
 class EventsStub : public EventsOps {
 public:
     EventsStub(World* w, Answers* a) : w_(w), a_(a) {}
@@ -517,7 +498,7 @@ private:
 struct H2State : Handlers2Ports {
     H2State(World& w, Host& host, const OJson& script)
         : world(&w), host_(&host), answers(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); }), context(&host), parser_(std::make_shared<H2Parser>(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); })), pool_(&answers), alerts_(&w, &answers),
-          anomaly_(&answers), events_(&w, &answers), follow_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
+          events_(&w, &answers), follow_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
           similar_(&w, &answers), stockTrips_(&w, &answers), fillSync_(&w, &answers), flyPlanner_(&w, &answers), ivRecorder_(&answers),
           playbook_(&answers) {}
 
@@ -532,7 +513,6 @@ struct H2State : Handlers2Ports {
     std::shared_ptr<ibkr::parsing::providers::Parser> parser(const ibkr::contract::LLMConfig&) override { return parser_; }
     PoolOps& pool() override { return pool_; }
     AlertsOps& alerts() override { return alerts_; }
-    AnomalyOps& anomaly() override { return anomaly_; }
     EventsOps& events() override { return events_; }
     FollowOps& follow() override { return follow_; }
     MarketOps& market() override { return market_; }
@@ -550,7 +530,6 @@ private:
     std::shared_ptr<H2Parser> parser_;
     PoolStub pool_;
     AlertsStub alerts_;
-    AnomalyStub anomaly_;
     EventsStub events_;
     FollowStub follow_;
     MarketStub market_;

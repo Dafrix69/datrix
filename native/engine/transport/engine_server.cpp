@@ -7,7 +7,6 @@
 #include "execution/qualify_gate.h"
 #include "orchestrate/engine.h"
 #include "orchestrate/services/alerts_service.h"
-#include "orchestrate/services/anomaly_service.h"
 #include "analysis/guard_rules.h"
 #include "execution/account_feeds.h"
 #include "orchestrate/services/assignment_watch.h"
@@ -151,7 +150,6 @@ struct EngineServer::Impl {
     // 带状态的编排
     std::unique_ptr<orch::MarketDataService> market;
     std::unique_ptr<orch::AlertsService> alerts;
-    std::unique_ptr<orch::AnomalyService> anomaly;
     std::unique_ptr<orch::PoolService> pool;
     std::unique_ptr<orch::StockTripsService> stockTrips;
     std::unique_ptr<orch::FillSyncService> fillSync;
@@ -406,10 +404,8 @@ void EngineServer::install() {
 
     i.market = std::make_unique<orch::MarketDataService>(h);
     i.alerts = std::make_unique<orch::AlertsService>(h, *i.market);
-    i.anomaly = std::make_unique<orch::AnomalyService>(h, *i.alerts);
     orch::PoolPorts poolPorts;
     poolPorts.forgetAlert = [a = i.alerts.get()](const QString& s) { a->forget(s); };
-    poolPorts.forgetAnomaly = [a = i.anomaly.get()](const QString& s) { a->forget(s); };
     i.pool = std::make_unique<orch::PoolService>(h, std::move(poolPorts));
     i.stockTrips = std::make_unique<orch::StockTripsService>(h);
     i.fillSync = std::make_unique<orch::FillSyncService>(h);
@@ -440,7 +436,6 @@ void EngineServer::install() {
     cs.macroFetcher = [](const QString& url, double timeoutMs) { return orch::publicFetch(url, timeoutMs, u"dafri-trading/0.2 (macro board)"_s, u"数据源"_s); };
     cs.pool = i.pool.get();
     cs.alerts = i.alerts.get();
-    cs.anomaly = i.anomaly.get();
     cs.events = i.events.get();
     cs.follow = i.follow.get();
     cs.market = i.market.get();
@@ -498,7 +493,6 @@ void EngineServer::install() {
     i.server.hooks.onServe = [p = &i] {
         if (p->test) return;  // 契约回放不经 serve():一个后台循环都不起
         // 优质股异动监控在引擎里按节拍跑,不靠界面驱动
-        p->anomaly->start();
         // 当日到期期权 IV 的记录同理
         p->ivRecorder->start();
         // 期权主动成交的记盘同理
@@ -518,7 +512,6 @@ void EngineServer::install() {
     };
     i.server.hooks.onShutdown = [p = &i] {
         if (p->test) return;
-        p->anomaly->stop();
         p->ivRecorder->stop();
         p->flowRecorder->stop();
         p->playbook->stop();

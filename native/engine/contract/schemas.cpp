@@ -147,12 +147,6 @@ ParamsSchema poolSetWatch() {
     return obj({{u"symbol"_s, str()}, {u"price"_s, optional(boolean())}, {u"anomaly"_s, optional(boolean())}});
 }
 
-// ---------------------------------------------------------------- quality.ts
-ParamsSchema qualityAdd() { return obj({{u"symbol"_s, str()}, {u"note"_s, optional(str())}, {u"company"_s, optional(str())}}); }
-ParamsSchema qualityUpdate() { return obj({{u"id"_s, str()}, {u"enabled"_s, optional(boolean())}, {u"note"_s, optional(str())}}); }
-ParamsSchema qualityRemove() { return obj({{u"id"_s, str()}}); }
-ParamsSchema qualitySetConfig() { return obj({{u"config"_s, recordUnknown()}}); }
-
 // ---------------------------------------------------------------- records.ts
 ParamsSchema recordsList() { return obj({{u"limit"_s, optional(numOrStr())}}); }
 ParamsSchema recordsGet() { return obj({{u"id"_s, optional(str())}}); }
@@ -348,11 +342,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
 
             {u"positions.list"_s, none},
 
-            {u"quality.list"_s, none},
-            {u"quality.add"_s, qualityAdd()},
-            {u"quality.update"_s, qualityUpdate()},
-            {u"quality.remove"_s, qualityRemove()},
-            {u"quality.set_config"_s, qualitySetConfig()},
 
             {u"review.performance"_s, reviewPerformance()},
 

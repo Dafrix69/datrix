@@ -6,7 +6,6 @@
 // tst_golden_rpc.cpp 的 96 步棘轮要等引擎装配(main.cpp 登记 makeHandlers2 + 造这些 service)之后才会涨;这里先证明"本簇的 handler + 真 service"答得和 TS 一样。
 #include "domain/config.h"
 #include "orchestrate/services/alerts_service.h"
-#include "orchestrate/services/anomaly_service.h"
 #include "orchestrate/services/events.h"
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
@@ -261,10 +260,8 @@ private slots:
         GoldenHost host(ibkr::domain::loadSettings(settingsPath), &store);
         orch::MarketDataService market(host);
         orch::AlertsService alerts(host, market);
-        orch::AnomalyService anomaly(host, alerts);
         orch::PoolPorts poolPorts;
         poolPorts.forgetAlert = [&alerts](const QString& s) { alerts.forget(s); };
-        poolPorts.forgetAnomaly = [&anomaly](const QString& s) { anomaly.forget(s); };
         orch::PoolService pool(host, poolPorts);
         orch::EventsService events(host);
         orch::StockTripsService stockTrips(host);
@@ -283,7 +280,6 @@ private slots:
         services.macroFetcher = [](const QString&, double) -> Task<OJson> { throw ibkr::util::JsError(u"golden: 不联网"_s); };
         services.pool = &pool;
         services.alerts = &alerts;
-        services.anomaly = &anomaly;
         services.events = &events;
         services.follow = &follow;
         services.market = &market;

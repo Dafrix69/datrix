@@ -41,7 +41,6 @@ const LaneTable& defaultLaneTable() {
             // 盯盘与托管对账的节拍器在引擎里(TradingEngine.startTrackerLoop),这两个请求只是读它最新一轮的结果——不该排在下单、大模型解析后面等
             u"tracker.poll"_s, u"tracker.reconcile"_s,
             // 优质股追踪:同步 SQLite + 读异动循环留在内存里的指标,取行情是循环自己的事(startAnomalyLoop)
-            u"quality.list"_s, u"quality.add"_s, u"quality.update"_s, u"quality.remove"_s, u"quality.set_config"_s,
             // 备份清单是读一个目录;出一份备份是一条 VACUUM INTO(几十毫秒到一两秒),不该排在下单、解析后面
             u"data.backups"_s, u"data.backup"_s,
             // 股票池上的两个开关:建 / 删两张表里的一行,同步 SQLite,价位与行情都是别的循环的事

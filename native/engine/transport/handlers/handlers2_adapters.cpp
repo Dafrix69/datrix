@@ -52,22 +52,6 @@ private:
     orchestrate::AlertsService* s_;
 };
 
-class AnomalyAdapter : public AnomalyOps {
-public:
-    explicit AnomalyAdapter(orchestrate::AnomalyService* s) : s_(s) {}
-    analysis::anomaly::Config config() override { return s_->config(); }
-    OJson monitor() override { return s_->monitor(); }
-    std::optional<OJson> metricsOf(const QString& symbol) override {
-        const auto hit = s_->metricsOf(symbol);
-        if (!hit) return std::nullopt;
-        return hit->toJson();
-    }
-    void forget(const QString& symbol) override { s_->forget(symbol); }
-
-private:
-    orchestrate::AnomalyService* s_;
-};
-
 class EventsAdapter : public EventsOps {
 public:
     explicit EventsAdapter(orchestrate::EventsService* s) : s_(s) {}
@@ -196,7 +180,7 @@ private:
 class ConcretePorts : public Handlers2Ports {
 public:
     explicit ConcretePorts(ConcreteServices s)
-        : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), anomaly_(s_.anomaly), events_(s_.events), follow_(s_.follow), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
+        : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), events_(s_.events), follow_(s_.follow), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
           tradeHistory_(s_.tradeHistory), similar_(s_.similarContext), stockTrips_(s_.stockTrips), fillSync_(s_.fillSync),
           flyPlanner_(s_.flyPlanner), ivRecorder_(s_.ivRecorder), playbook_(s_.playbook) {}
 
@@ -208,7 +192,6 @@ public:
     std::shared_ptr<parsing::providers::Parser> parser(const contract::LLMConfig& llm) override { return s_.parser(llm); }
     PoolOps& pool() override { return pool_; }
     AlertsOps& alerts() override { return alerts_; }
-    AnomalyOps& anomaly() override { return anomaly_; }
     EventsOps& events() override { return events_; }
     FollowOps& follow() override { return follow_; }
     MarketOps& market() override { return market_; }
@@ -224,7 +207,6 @@ private:
     ConcreteServices s_;
     PoolAdapter pool_;
     AlertsAdapter alerts_;
-    AnomalyAdapter anomaly_;
     EventsAdapter events_;
     FollowAdapter follow_;
     MarketAdapter market_;
