@@ -17,7 +17,6 @@
 #include "orchestrate/services/events.h"
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
-#include "orchestrate/services/follow_service.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/flow_recorder.h"
 #include "orchestrate/services/market_data.h"
@@ -162,7 +161,6 @@ struct EngineServer::Impl {
     std::unique_ptr<orch::IvRecorderService> ivRecorder;
     std::unique_ptr<orch::FlowRecorderService> flowRecorder;
     std::unique_ptr<orch::PlaybookService> playbook;
-    std::unique_ptr<orch::FollowService> follow;
     std::unique_ptr<orch::EventsService> events;
     std::vector<std::unique_ptr<HandlerBase>> domains;
     QTimer* warmTimer = nullptr;
@@ -349,8 +347,6 @@ void EngineServer::Impl::reload() {
     settings = domain::loadSettings(settingsPath.value_or(QString()));
     dropEngine();
     if (router) engine();
-    // 跟单的频道可能刚填上 / 刚清掉:让 Discord 连接跟上(没起过就什么都不做)
-    util::detach(follow->sync());
 }
 
 EnginePort& EngineServer::Impl::enginePortNow() {
@@ -422,7 +418,6 @@ void EngineServer::install() {
     i.flowRecorder = std::make_unique<orch::FlowRecorderService>(h);
     // 日内剧本的跨式也走测算那批自己的行情流;期权墙走共用的那份缓存
     i.playbook = std::make_unique<orch::PlaybookService>(h, *i.flyPlanner->marks, *i.market);
-    i.follow = std::make_unique<orch::FollowService>(h);
     // 重要事件:内置日程 + 公开日历 + 自定义,只给界面一份清单;提醒的节拍在界面里
     i.events = std::make_unique<orch::EventsService>(h);
 
@@ -437,7 +432,6 @@ void EngineServer::install() {
     cs.pool = i.pool.get();
     cs.alerts = i.alerts.get();
     cs.events = i.events.get();
-    cs.follow = i.follow.get();
     cs.market = i.market.get();
     cs.tradeHistory = i.tradeHistory.get();
     cs.similarContext = i.similarContext.get();
@@ -458,11 +452,6 @@ void EngineServer::install() {
     i.domains.push_back(std::move(tracker));
     i.domains.push_back(std::make_unique<ConnectionHandlers>(*i.ctx, *i.ports));
     i.domains.push_back(std::make_unique<SettingsHandlers>(*i.ctx, *i.ports));
-    // 跟单建追踪走 tracker.add 的同一个 handler,记盘口用蝴蝶测算那批自己的行情流:services 不认识 handler,在这里接上
-    orch::FollowWiring wiring;
-    wiring.addTrack = [trackerPtr](OJson params) { return trackerPtr->trackerAdd(std::move(params)); };
-    wiring.marks = i.flyPlanner->marks.get();
-    i.follow->attach(std::move(wiring));
     // 交易纪律守护的默认止损同样走 tracker.add;净值先认人填的(risk_budget.equity_usd),再认券商报的
     orch::GuardWiring guardWiring;
     guardWiring.addTrack = [trackerPtr](OJson params) { return trackerPtr->trackerAdd(std::move(params)); };
@@ -515,7 +504,6 @@ void EngineServer::install() {
         p->ivRecorder->stop();
         p->flowRecorder->stop();
         p->playbook->stop();
-        p->follow->stop();
         p->fillSync->stop();
         p->assignmentWatch->stop();
         p->guard->stop();
@@ -531,8 +519,6 @@ void EngineServer::startBackground() {
     if (i.test) return;
     // 启动即连券商(broker.auto_connect)。只在这个真正的入口里起:测试里直接 serve() 的那几条不许连真券商
     i.brokerLink->start();
-    // Discord 跟单同理,只在这里起:配了频道、凭证库里有 bot token 才会去连,没配就一个包都不发
-    i.follow->start();
     // 券商成交的后台同步同理,只在这里起
     i.fillSync->start();
     // 到期日空头腿的指派提醒同理,只在这里起:它要读真的持仓与现价

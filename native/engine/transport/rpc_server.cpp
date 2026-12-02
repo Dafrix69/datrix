@@ -52,7 +52,6 @@ const LaneTable& defaultLaneTable() {
             // 存 API Key / 富途解锁密码:写系统凭证库(子进程,可能等 macOS 弹窗,最多 20 秒)。和下单状态无关,不该让一个没人点的弹窗把排在后面的下单、立即平仓挡住
             u"keychain.set"_s, u"futu.set_password"_s,
             // Discord 跟单:状态是读内存与本地库;存 token 写系统凭证库(同上);重新连接只是换一条 WebSocket。都不碰下单状态
-            u"follow.status"_s, u"follow.set_token"_s, u"follow.reconnect"_s,
             // 重要事件的口径与自定义事件:一次 app_prefs 写
             u"events.set_config"_s, u"events.add"_s, u"events.remove"_s,
         };

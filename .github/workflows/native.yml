@@ -26,7 +26,6 @@ jobs:
       - uses: jurplel/install-qt-action@v4
         with:
           version: "6.10.3"
-          modules: qtwebsockets  # Discord 网关(ibkr_discord_ws)与它的回环测试要用
           cache: true
       - name: MSVC 的编译环境
         if: runner.os == 'Windows'

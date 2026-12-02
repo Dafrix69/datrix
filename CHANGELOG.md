@@ -8,6 +8,8 @@
 
 ## [未发布]
 
+- **去掉 Discord 跟单(`follow.*`、`discord-window-follow`、`Qt6::WebSockets`,R10)**:删掉 Discord 跟单服务、网关、速记跟单解析、macOS 读窗口 Swift 程序、CI/CMake 的 WebSockets 依赖及 `follow.*` 接口（旧配置里的 `follow` 段与本地库 `follow_log` 历史表保留不动）。
+
 - **去掉富途 OpenD 残留接口(`futu.*`,R9)**:删掉 `futu.scan` / `futu.diagnose` / `futu.launch` / `futu.unlock` / `futu.set_password` 五个接口与文档（旧配置文件里的 `futu` 段继续兼容不报错）。
 
 - **去掉板块 AI 选股与板块财报历史反应(`sectors.pick`、`sectors.earnings`,R8)**:删掉股票池里的「AI 选股」按钮与 `sector_picks_schema.json`、成分股财报历史跳空/涨跌面板 `EarningsPanel.qml` 及 `sectors.earnings` 接口（持仓追踪的「财报止盈」D14 保留不动）。

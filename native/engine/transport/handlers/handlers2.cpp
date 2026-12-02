@@ -2,7 +2,6 @@
 
 #include "transport/handlers/alerts.h"
 #include "transport/handlers/events.h"
-#include "transport/handlers/follow.h"
 #include "transport/handlers/market.h"
 #include "transport/handlers/review.h"
 #include "transport/handlers/sectors.h"
@@ -15,7 +14,6 @@ std::vector<std::unique_ptr<HandlerBase>> makeHandlers2(RpcContext& ctx, Handler
     out.push_back(std::make_unique<MarketHandlers>(ctx, ports));
     out.push_back(std::make_unique<AlertsHandlers>(ctx, ports));
     out.push_back(std::make_unique<ReviewHandlers>(ctx, ports));
-    out.push_back(std::make_unique<FollowHandlers>(ctx, ports));
     out.push_back(std::make_unique<EventsHandlers>(ctx, ports));
     return out;
 }

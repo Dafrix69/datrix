@@ -55,11 +55,6 @@ target_link_libraries(tst_positions PRIVATE ibkr_domain Qt6::Test)
 ibkr_test(tst_day_logs)
 target_link_libraries(tst_day_logs PRIVATE ibkr_domain Qt6::Test)
 
-ibkr_test(tst_follow_inbox)
-target_link_libraries(tst_follow_inbox PRIVATE ibkr_domain Qt6::Test)
-
-ibkr_test(tst_follow_reader)
-target_link_libraries(tst_follow_reader PRIVATE ibkr_domain Qt6::Test)
 
 ibkr_test(tst_tracker_rules)
 target_link_libraries(tst_tracker_rules PRIVATE ibkr_analysis Qt6::Test)
@@ -81,10 +76,6 @@ ibkr_test(tst_exec_quality)
 target_link_libraries(tst_exec_quality PRIVATE ibkr_analysis Qt6::Test)
 ibkr_test(tst_shorthand)
 target_link_libraries(tst_shorthand PRIVATE ibkr_parsing Qt6::Test)
-ibkr_test(tst_follow)
-target_link_libraries(tst_follow PRIVATE ibkr_parsing Qt6::Test)
-ibkr_test(tst_follow_credit)
-target_link_libraries(tst_follow_credit PRIVATE ibkr_orchestrate Qt6::Test)
 
 ibkr_test(tst_iron_fly)
 target_link_libraries(tst_iron_fly PRIVATE ibkr_orchestrate Qt6::Test)
@@ -163,7 +154,7 @@ endforeach()
 
 # analysis 层分组搬时,各组的测试列在 parts/<组>.cmake 里
 if(NOT IBKR_SKIP_PARTS)  # 分组还在搬的时候,主构建可以先不带它们(-DIBKR_SKIP_PARTS=ON)
-    foreach(part review market intel sweep ibwire twsmisc ibsession validator llm execsupport contract transport broker svc1 svc2 engine engine_core handlers2 handlers1)
+    foreach(part review market intel ibwire twsmisc ibsession validator llm execsupport contract transport broker svc1 svc2 engine engine_core handlers2 handlers1)
         include(${CMAKE_CURRENT_SOURCE_DIR}/parts/${part}.cmake OPTIONAL)
     endforeach()
 endif()

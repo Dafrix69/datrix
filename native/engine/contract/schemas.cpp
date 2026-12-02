@@ -70,9 +70,6 @@ ParamsSchema eventsAdd() {
 }
 ParamsSchema eventsRemove() { return obj({{u"id"_s, str()}}); }
 
-// ---------------------------------------------------------------- follow.ts
-ParamsSchema followSetToken() { return obj({{u"token"_s, str()}})->strict(); }
-
 // ---------------------------------------------------------------- instruction.ts
 ParamsSchema instructionSubmit() {
     return obj({
@@ -311,9 +308,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"tws.launch"_s, launchSchema},
 
 
-            {u"follow.status"_s, none},
-            {u"follow.set_token"_s, followSetToken()},
-            {u"follow.reconnect"_s, none},
 
             {u"options.wall"_s, optionsWall()},
             {u"options.entry_context"_s, none},

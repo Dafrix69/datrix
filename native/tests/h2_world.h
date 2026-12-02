@@ -260,27 +260,6 @@ private:
     Answers* a_;
 };
 
-class FollowStub : public FollowOps {
-public:
-    FollowStub(World* w, Answers* a) : w_(w), a_(a) {}
-    Task<OJson> status() override {
-        const OJson v = a_->ask(u"follow"_s, u"status"_s, js::array());
-        return later<OJson>(w_, [v] { return v; });
-    }
-    Task<> setToken(QString token) override {
-        a_->ask(u"follow"_s, u"setToken"_s, js::array({js::S(token)}));
-        co_await w_->tick();
-    }
-    Task<> sync(bool restart) override {
-        a_->ask(u"follow"_s, u"sync"_s, js::array({js::B(restart)}));
-        co_await w_->tick();
-    }
-
-private:
-    World* w_;
-    Answers* a_;
-};
-
 class MarketStub : public MarketOps {
 public:
     MarketStub(World* w, Answers* a) : w_(w), a_(a) {}
@@ -498,7 +477,7 @@ private:
 struct H2State : Handlers2Ports {
     H2State(World& w, Host& host, const OJson& script)
         : world(&w), host_(&host), answers(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); }), context(&host), parser_(std::make_shared<H2Parser>(&w, script, [&host]() -> ibkr::domain::TradeStore& { return host.svcEngine().store(); })), pool_(&answers), alerts_(&w, &answers),
-          events_(&w, &answers), follow_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
+          events_(&w, &answers), market_(&w, &answers), tradeHistory_(&w, &answers),
           similar_(&w, &answers), stockTrips_(&w, &answers), fillSync_(&w, &answers), flyPlanner_(&w, &answers), ivRecorder_(&answers),
           playbook_(&answers) {}
 
@@ -514,7 +493,6 @@ struct H2State : Handlers2Ports {
     PoolOps& pool() override { return pool_; }
     AlertsOps& alerts() override { return alerts_; }
     EventsOps& events() override { return events_; }
-    FollowOps& follow() override { return follow_; }
     MarketOps& market() override { return market_; }
     TradeHistoryOps& tradeHistory() override { return tradeHistory_; }
     SimilarContextOps& similarContext() override { return similar_; }
@@ -531,7 +509,6 @@ private:
     PoolStub pool_;
     AlertsStub alerts_;
     EventsStub events_;
-    FollowStub follow_;
     MarketStub market_;
     TradeHistoryStub tradeHistory_;
     SimilarContextStub similar_;

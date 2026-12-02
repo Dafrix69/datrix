@@ -10,7 +10,6 @@ target_sources(ibkr_transport PRIVATE
     transport/handlers/sectors.h transport/handlers/sectors.cpp
     transport/handlers/events.h transport/handlers/events.cpp
     transport/handlers/alerts.h transport/handlers/alerts.cpp
-    transport/handlers/follow.h transport/handlers/follow.cpp
     transport/handlers/market.h transport/handlers/market.cpp
 )
 target_link_libraries(ibkr_transport PUBLIC ibkr_orchestrate)

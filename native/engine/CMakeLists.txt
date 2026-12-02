@@ -61,8 +61,6 @@ qt_add_library(ibkr_domain STATIC
     domain/day_logs.h domain/day_logs.cpp
     domain/terrain_log.h domain/terrain_log.cpp
     domain/option_flow_log.h domain/option_flow_log.cpp
-    domain/follow_inbox.h domain/follow_inbox.cpp
-    domain/follow_reader.h domain/follow_reader.cpp
 )
 target_link_libraries(ibkr_domain PUBLIC ibkr_util ibkr_sqlite3 Qt6::Network)  # Network:QHostAddress(base_url 的 IPv6 主机)
 
@@ -81,7 +79,7 @@ qt_add_library(ibkr_analysis STATIC
 target_link_libraries(ibkr_analysis PUBLIC ibkr_domain)
 # analysis 层分几组同时搬:每组的源文件列在 analysis/parts/<组>.cmake 里(target_sources),各改各的,不碰这个文件
 if(NOT IBKR_SKIP_PARTS)  # 分组还在搬的时候,主构建可以先不带它们(-DIBKR_SKIP_PARTS=ON)
-    foreach(part review market intel sweep)
+    foreach(part review market intel)
         include(${CMAKE_CURRENT_SOURCE_DIR}/analysis/parts/${part}.cmake OPTIONAL)
     endforeach()
 endif()
@@ -90,7 +88,6 @@ endif()
 qt_add_library(ibkr_parsing STATIC
     parsing/shorthand.h parsing/shorthand.cpp
     parsing/prompts.h parsing/prompts.cpp
-    parsing/follow.h parsing/follow.cpp
 )
 target_link_libraries(ibkr_parsing PUBLIC ibkr_analysis)
 # parsing 层分组同时搬时,各组的源文件列在 parsing/parts/<组>.cmake 里

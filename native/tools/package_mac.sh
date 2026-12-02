@@ -38,7 +38,6 @@ else
 fi
 
 # 本地收件读窗口的程序:编好放在引擎旁边,界面拉引擎时把位置告诉它(DAFRI_INBOX_READER)。只链系统框架,不经 macdeployqt
-swiftc -O tools/discord-window-follow.swift -o "$app/Contents/MacOS/discord-window-follow"
 
 # Qt 的库与插件带进包里;引擎是另一个可执行文件,也要改它的引用
 macdeployqt "$app" -qmldir="$native/app" -executable="$app/Contents/MacOS/ibkr-engine" -always-overwrite
