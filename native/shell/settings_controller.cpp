@@ -174,7 +174,7 @@ void SettingsController::save() {
 void SettingsController::setEvent(const QString& key, const QVariant& value) {
     if (!eventsDraft_.isObject()) return;
     const QJsonObject d = eventsDraft_.toObject();
-    if (key == u"enabled" || key == u"feed" || key == u"cross_market") return patchEvents(QJsonObject{{key, value.toBool()}}, true);
+    if (key == u"enabled" || key == u"feed") return patchEvents(QJsonObject{{key, value.toBool()}}, true);
     const QJsonValue v = numOrNull(value);
     if (key == u"lead1" || key == u"lead2") {
         const QJsonArray leads = d[u"lead_minutes"_s].toArray();
@@ -187,9 +187,7 @@ void SettingsController::setEvent(const QString& key, const QVariant& value) {
         return patchEvents(QJsonObject{{u"lead_minutes"_s, next}}, false);
     }
     if (v.isNull()) return;  // 这几格清空了不算数(原版 if (v !== null))
-    if (key == u"sector_share") return patchEvents(QJsonObject{{key, v.toDouble() / 100}}, false);
-    static const QStringList numbers{u"min_stars"_s, u"cross_market_pct"_s, u"cross_lag_pct"_s, u"sector_move_pct"_s, u"sector_min_stocks"_s};
-    if (numbers.contains(key)) patchEvents(QJsonObject{{key, v}}, false);
+    if (key == u"min_stars") patchEvents(QJsonObject{{key, v}}, false);
 }
 
 void SettingsController::patchEvents(const QJsonObject& part, bool now) {

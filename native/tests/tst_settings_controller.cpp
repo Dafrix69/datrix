@@ -192,15 +192,14 @@ private slots:
         QVERIFY(page.model()[u"events"_s].isArray());
         // 数字框:防抖合并成一次
         page.setEvent(u"min_stars"_s, 3);
-        page.setEvent(u"sector_share"_s, 70);
         page.setEvent(u"lead2"_s, QVariant());
         QTest::qWait(60);
         QCOMPARE(rig.calls(u"events.set_config"_s), 0);
         QTRY_COMPARE(rig.calls(u"events.set_config"_s), 1);
         QCOMPARE(rig.lastParams(u"events.set_config"_s)[u"config"_s].toObject(),
-                 (QJsonObject{{u"min_stars"_s, 3}, {u"sector_share"_s, 0.7}, {u"lead_minutes"_s, QJsonArray{60}}}));
+                 (QJsonObject{{u"min_stars"_s, 3}, {u"lead_minutes"_s, QJsonArray{60}}}));
         // 清空了的那几格不算数
-        page.setEvent(u"cross_lag_pct"_s, QVariant());
+        page.setEvent(u"min_stars"_s, QVariant());
         QTest::qWait(250);
         QCOMPARE(rig.calls(u"events.set_config"_s), 1);
         // 开关当场存
@@ -208,10 +207,10 @@ private slots:
         QTRY_COMPARE(rig.calls(u"events.set_config"_s), 2);
         QCOMPARE(rig.lastParams(u"events.set_config"_s)[u"config"_s].toObject(), (QJsonObject{{u"feed"_s, false}}));
         // 离开页面:没存的补存
-        page.setEvent(u"sector_min_stocks"_s, 5);
+        page.setEvent(u"min_stars"_s, 5);
         page.setVisible(false);
         QTRY_COMPARE(rig.calls(u"events.set_config"_s), 3);
-        QCOMPARE(rig.lastParams(u"events.set_config"_s)[u"config"_s].toObject(), (QJsonObject{{u"sector_min_stocks"_s, 5}}));
+        QCOMPARE(rig.lastParams(u"events.set_config"_s)[u"config"_s].toObject(), (QJsonObject{{u"min_stars"_s, 5}}));
         // 失败:横幅
         page.setVisible(true);
         rig.set(u"events.set_config"_s, QJsonObject{{u"__error"_s, u"最低星级要在 1 到 5 之间"_s}});
