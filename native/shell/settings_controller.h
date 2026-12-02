@@ -36,8 +36,7 @@ public:
     /// 按账户覆盖的一格
     Q_INVOKABLE void setAccountLimit(const QString& alias, const QString& key, const QVariant& value);
     Q_INVOKABLE void save();
-    /// 重要事件的一格:enabled / feed / cross_market(当场存),min_stars / lead1 / lead2 / cross_market_pct / cross_lag_pct /
-    /// sector_move_pct / sector_share(百分数)/ sector_min_stocks(防抖存)
+    /// 重要事件的一格:enabled / feed(当场存),min_stars / lead1 / lead2(防抖存)
     Q_INVOKABLE void setEvent(const QString& key, const QVariant& value);
     Q_INVOKABLE void loadBackups();
     Q_INVOKABLE void backupNow();

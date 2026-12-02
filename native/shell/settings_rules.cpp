@@ -268,14 +268,12 @@ const QString kProtectHint3 = u"被挡下的单停在「仅校验未发送」,�
 const QString kAccountsHint = u"只填要和上面不一样的那几项,空着的用上面的。"_s;
 const QString kBudgetHint = u"一单占账户权益太多时,在订单卡片上多一句提醒;只提醒,不拦单,平仓单不受影响。权益填了就用填的;空着的 IBKR 美元账户用券商报的净值。"_s;
 const QString kConfigHint = u"账户在「接入 → 账户」里配。连接(端口、client id)只能手动编辑配置文件,改完重启交易引擎生效。"_s;
-const QString kEventsHint = u"今天要公布的数(CPI、非农、FOMC…)一直挂在顶栏下面,直到公布过了一阵;公布前弹窗提醒,「应对」能把一句对冲指令写进指令框。板块联动:一个板块里多数成分股同向走出一大截时也挂上去。"_s;
+const QString kEventsHint = u"今天要公布的数(CPI、非农、FOMC…)一直挂在顶栏下面,直到公布过了一阵;公布前弹窗提醒,「应对」能把一句对冲指令写进指令框。"_s;
 const QString kDataHint = u"每天第一次打开、每次升级之前,软件会自动给交易库留一份备份(每日 7 份、升级前 3 份、手动 5 份,旧的自动清掉)。备份和交易库在同一块盘上:换电脑、防硬盘损坏,请把备份目录另拷一份到别处。"_s;
 
 QJsonArray eventsRows(const QJsonObject& d) {
     const bool on = d.value("enabled"_L1).toBool();
-    const bool cross = d.value("cross_market"_L1).toBool();
     const QJsonArray leads = d.value("lead_minutes"_L1).toArray();
-    const QJsonValue share = d.value("sector_share"_L1);
     return QJsonArray{
         switchRow(u"enabled"_s, u"sf-bell"_s, u"orange"_s, u"重要事件"_s, u"关了就不挂、不提醒、不拉日历"_s, on),
         switchRow(u"feed"_s, u"sf-scan"_s, u"blue"_s, u"公开日历"_s,
@@ -286,13 +284,6 @@ QJsonArray eventsRows(const QJsonObject& d) {
                   d.value("min_stars"_L1), 1, 5, 1, {}, !on),
         numberRow(u"lead1"_s, u"sf-clock"_s, u"orange"_s, u"第一次提前提醒"_s, u"分钟;空着 = 不要这一档"_s, leads.size() > 0 ? leads.at(0) : QJsonValue(), 1, 1440, 5, u"不要"_s, !on),
         numberRow(u"lead2"_s, u"sf-clock"_s, u"orange"_s, u"第二次提前提醒"_s, u"分钟"_s, leads.size() > 1 ? leads.at(1) : QJsonValue(), 1, 1440, 5, u"不要"_s, !on),
-        switchRow(u"cross_market"_s, u"sf-antenna"_s, u"purple"_s, u"跨市场跟跌套利(P0)"_s,
-                  u"美股大动而韩股(EWY)、A 股(ASHR)的美股 ETF 没同步时,从美股盘中起挂到顶上并弹窗,到 A 股开盘后一小时;「应对」默认卖空 KORU / YINN"_s, cross, !on),
-        numberRow(u"cross_market_pct"_s, u"sf-updown"_s, u"purple"_s, u"跨市场:美股涨跌幅"_s, u"% 标普 500 较昨收,超过它才看"_s, d.value("cross_market_pct"_L1), 0.3, 10, 0.1, {}, !on || !cross),
-        numberRow(u"cross_lag_pct"_s, u"sf-updown"_s, u"purple"_s, u"跨市场:差距"_s, u"个点:ETF 比指数少跌(少涨)这么多才算没跟"_s, d.value("cross_lag_pct"_L1), 0.2, 10, 0.1, {}, !on || !cross),
-        numberRow(u"sector_move_pct"_s, u"sf-updown"_s, u"red"_s, u"板块联动:涨跌幅"_s, u"% 较昨收,同向超过它才算"_s, d.value("sector_move_pct"_L1), 0.5, 50, 0.5, {}, !on),
-        numberRow(u"sector_share"_s, u"sf-layers"_s, u"red"_s, u"板块联动:比例"_s, u"% 的成分股同向超线"_s, QJsonValue(jsRound(jsNumber(share) * 100)), 30, 100, 10, {}, !on),
-        numberRow(u"sector_min_stocks"_s, u"sf-layers"_s, u"red"_s, u"板块联动:最少只数"_s, u"有行情的成分股少于它的板块不看"_s, d.value("sector_min_stocks"_L1), 2, 30, 1, {}, !on),
     };
 }
 
