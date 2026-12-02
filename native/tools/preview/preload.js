@@ -70,26 +70,12 @@ contextBridge.exposeInMainWorld('dafri', {
   launchTws: (app) =>
     ipcRenderer.invoke('rpc', { method: 'tws.launch', params: { app, __confirmed: true } }),
 
-  // ---- 富途 OpenD 检测(同样只读探测,不涉及任何富途凭证)-----------------
+  // ---- 券商目录 ---------------------------------------------------------
   brokerCatalog: () => ipcRenderer.invoke('rpc', { method: 'broker.catalog', params: {} }),
   selectBroker: (provider) =>
     ipcRenderer.invoke('rpc', {
       method: 'broker.select',
       params: { provider, __confirmed: true },
-    }),
-  diagnoseFutu: (connections) =>
-  launchFutu: () =>
-    ipcRenderer.invoke('rpc', {
-      params: { app: 'opend', __confirmed: true },
-    }),
-  // 明文密码只在这一次调用里存在:引擎算完 md5 就丢,不落配置、不进日志
-  setFutuPassword: (password, alreadyMd5) =>
-    ipcRenderer.invoke('rpc', {
-      params: { password, already_md5: Boolean(alreadyMd5), __confirmed: true },
-    }),
-  unlockFutu: (connection) =>
-    ipcRenderer.invoke('rpc', {
-      params: { connection, __confirmed: true },
     }),
 
   // ---- Discord 跟单:状态只读;bot token 只在这一次调用里存在(引擎写进系统凭证库,不落配置、不进日志)------
