@@ -40,7 +40,6 @@ public:
     static constexpr double kLookbackMs = 24 * 60 * 60'000.0;
     static constexpr double kHorizonMs = 14 * 24 * 60 * 60'000.0;
     static constexpr int kMaxCustom = 50;
-    static constexpr double kCrossTtlMs = 60'000;
 
     explicit EventsService(SvcHost& host);
 
@@ -74,22 +73,12 @@ private:
     QList<util::OJson> customEvents();
     bool feedStale(double now) const;
     util::Task<> refreshFeed();
-    util::Task<> refreshCross(double now, util::OJson config);
-    struct CrossResult {
-        util::OJson event;
-        util::OJson status;
-    };
-    util::Task<CrossResult> cross(double now, util::OJson config);
     double now() const { return nowFn(); }
 
     QList<util::OJson> feedRows_;
     std::optional<double> feedAt_, feedTriedAt_;
     std::optional<QString> feedError_;
     std::optional<util::Task<>> inflight_;
-    util::OJson crossEvent_ = util::OJson::null();
-    std::optional<double> crossAt_;
-    std::optional<QString> crossError_;
-    std::optional<util::Task<>> crossInflight_;
 };
 
 }  // namespace ibkr::orchestrate

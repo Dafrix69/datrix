@@ -34,9 +34,6 @@ class EventsStore : public QObject {
 
 public:
     static constexpr double kListRefreshMs = 5 * 60'000;
-    static constexpr double kSectorSweepMs = 60'000;
-    static constexpr double kSectorsRefreshMs = 10 * 60'000;
-    static constexpr double kSectorLingerMs = 30 * 60'000;
 
     EventsStore(Bridge* bridge, StatusStore* status, QObject* parent = nullptr);
 
@@ -87,12 +84,8 @@ signals:
 private:
     QJsonArray allEvents() const;
     void checkLeads(double t);
-    void sweepSectors(double t);
-    void finishSweep(double t, const QJsonArray& quality);
-    void checkFades(double t, const QMap<QString, std::optional<double>>& changes, double minStocks);
     void checkSessionMarks(double t);
     void rebuild();
-    bool inSession(double t) const;
 
     Bridge* bridge_;
     StatusStore* status_;
@@ -100,23 +93,11 @@ private:
     QJsonObject list_;  // 空 = 还没拉到
     QString failure_;
     double now_ = 0;
-    /// 正在集体走的板块:SectorMove + since + seenAt
-    QJsonArray moves_;
-    /// 盘前集体涨跌的板块:「美东日期:板块」→ 最近一次触发时的中位与实际有报价的成分股
-    struct PremarketRally {
-        QString date;
-        QString sector;
-        double median = 0;
-        QStringList symbols;
-    };
-    QMap<QString, PremarketRally> premarketRallies_;
     bool inFlight_ = false;
     double loadedAt_ = 0;
     QSet<QString> fired_;
-    QJsonArray sectors_;
     double sectorsAt_ = -1e18;
     double sweepAt_ = -1e18;
-    bool sweeping_ = false;
     QJsonObject strip_;
 };
 
