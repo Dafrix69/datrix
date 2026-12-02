@@ -331,27 +331,6 @@ private slots:
         QCOMPARE(rig.quality.unread(), 1);
     }
 
-    // 选股跑着的时候断线又连上:只重刷,不算重新挂上——回包照样落地,「选股中…」会收掉
-    void reconnectKeepsInFlight() {
-        Rig rig(u"sectors.pick=400"_s);
-        rig.set(u"sectors.pick"_s, obj(R"({"skipped":[]})"));
-        shell::SectorsController page(&rig.sectors, &rig.alerts, &rig.quality, &rig.status, nullptr);
-        page.setVisible(true);
-        QTRY_COMPARE(page.page()[u"sectors"_s].toArray().size(), 1);
-        page.pick(u"s1"_s);
-        QVERIFY(page.page()[u"sectors"_s][0][u"picking"_s].toBool());
-        const int lists = rig.calls(u"sectors.list"_s);
-        for (const char* st : {R"({"broker_connected":false})", R"({"broker_connected":true})"}) {
-            rig.set(u"system.status"_s, obj(st));
-            bool done = false;
-            rig.status.refresh([&] { done = true; });
-            QTRY_VERIFY(done);
-        }
-        QTRY_VERIFY(rig.calls(u"sectors.list"_s) >= lists + 2);  // 两次翻转各重刷一遍
-        QTRY_VERIFY_WITH_TIMEOUT(!page.page()[u"sectors"_s][0][u"picking"_s].toBool(), 3000);
-        QCOMPARE(page.page()[u"sectors"_s][0][u"pickLabel"_s].toString(), u"AI 重新选股"_s);
-    }
-
     // 存不上:引擎重读回来和原来一样,框里也得退回引擎那份(不能让人以为改成了)
     void rejectedSaveRevertsDraft() {
         Rig rig;

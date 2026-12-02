@@ -32,7 +32,6 @@ contextBridge.exposeInMainWorld('dafri', {
   listSectors: () => ipcRenderer.invoke('rpc', { method: 'sectors.list', params: {} }),
   addSector: (name) => ipcRenderer.invoke('rpc', { method: 'sectors.add', params: { name } }),
   deleteSector: (id) => ipcRenderer.invoke('rpc', { method: 'sectors.delete', params: { id } }),
-  pickSector: (id) => ipcRenderer.invoke('rpc', { method: 'sectors.pick', params: { id } }),
   sectorQuotes: () => ipcRenderer.invoke('rpc', { method: 'sectors.quotes', params: {} }),
   addSectorStock: (id, symbol, tag) =>
     ipcRenderer.invoke('rpc', { method: 'sectors.add_stock', params: { id, symbol, tag: tag || '' } }),

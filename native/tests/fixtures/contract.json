@@ -59,9 +59,7 @@
     "sectors.add",
     "sectors.add_stock",
     "sectors.delete",
-    "sectors.earnings",
     "sectors.list",
-    "sectors.pick",
     "sectors.quotes",
     "sectors.remove_stock",
     "sectors.set_tag",
@@ -163,7 +161,6 @@
     "sectors.add_stock": false,
     "sectors.delete": false,
     "sectors.list": false,
-    "sectors.pick": false,
     "sectors.quotes": false,
     "sectors.remove_stock": false,
     "sectors.set_tag": false,
@@ -182,8 +179,7 @@
     "tws.diagnose": false,
     "tws.launch": false,
     "tws.scan": false,
-    "options.entry_context": false,
-    "sectors.earnings": true
+    "options.entry_context": false
   },
   "cases": [
     {
@@ -34039,242 +34035,6 @@
       "m": "sectors.list",
       "t": "{\"__proto__\":1}",
       "o": {}
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"id\":\"$SECTOR_ID\"}",
-      "o": {
-        "id": "$SECTOR_ID"
-      }
-    },
-    {
-      "m": "sectors.pick",
-      "t": "null",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 null",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received null"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "[]",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 array",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received array"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "[1]",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 array",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received array"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "[{}]",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 array",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received array"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "\"x\"",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 string",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received string"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "\"\"",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 string",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received string"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "5",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 number",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received number"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "0",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 number",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received number"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "true",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 boolean",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received boolean"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "false",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 boolean",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received boolean"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "__undefined__",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:缺少 params",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Required"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "1e999",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:params 应为 object,收到 number",
-      "i": [
-        [
-          "invalid_type",
-          [],
-          "Expected object, received number"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"__proto__\":{\"a\":1}}",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:缺少 id",
-      "i": [
-        [
-          "invalid_type",
-          [
-            "id"
-          ],
-          "Required"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"a\":1,\"a\":2}",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:缺少 id",
-      "i": [
-        [
-          "invalid_type",
-          [
-            "id"
-          ],
-          "Required"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"id\":\"s1\"}",
-      "o": {
-        "id": "s1"
-      }
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{}",
-      "c": -32602,
-      "e": "sectors.pick 的参数不对:缺少 id",
-      "i": [
-        [
-          "invalid_type",
-          [
-            "id"
-          ],
-          "Required"
-        ]
-      ]
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"id\":\"s1\",\"a、b\":\"0\"}",
-      "o": {
-        "id": "s1"
-      }
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"id\":\"s1\",\"01\":\"  12  \"}",
-      "o": {
-        "id": "s1"
-      }
-    },
-    {
-      "m": "sectors.pick",
-      "t": "{\"id\":\"a\\nb\"}",
-      "o": {
-        "id": "a\nb"
-      }
     },
     {
       "m": "sectors.quotes",

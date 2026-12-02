@@ -71,17 +71,6 @@ function main() {
     let req;
     try { req = JSON.parse(line); } catch { write({ jsonrpc: '2.0', id: null, error: { code: -32700, message: '无法解析的 JSON' } }); return; }
     const id = req.id ?? null;
-    if (req.method === 'sectors.earnings') {
-      const symbol = req.params?.symbol || 'NVDA';
-      const result = symbol === 'NVDA' ? {
-        symbol, source: 'IBKR WSH', at: Date.now(), status: 'available', message: '',
-        upcoming: {date:'2026-11-18',timing:'AFTER MARKET',status:'CONFIRMED',days_until:26},
-        history: [{date:'2026-08-26',timing:'AFTER MARKET',status:'CONFIRMED',gap:2.1,day1:3.4,day5:-1.2,missing:''},
-          {date:'2026-05-27',timing:'UNSPECIFIED',status:'CONFIRMED',gap:null,day1:null,day5:null,missing:'发布时间缺失'}],
-        basis:'演示数据，非真实财报或行情。美东日期，相对财报前一交易日收盘。'
-      } : {symbol,source:'IBKR WSH',at:Date.now(),status:'missing',message:'演示：IBKR WSH 财报数据缺失',history:[]};
-      write({jsonrpc:'2.0',id,result}); return;
-    }
     if (req.method === 'options.entry_context') {
       write({jsonrpc:'2.0',id,result:{at:Date.now(),SPX:{error:'演示：实时分钟线缺失'},SPY:{error:'演示：实时分钟线缺失'}}}); return;
     }

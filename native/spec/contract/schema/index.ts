@@ -18,7 +18,6 @@ import {
 import { EventsAddParamsSchema, EventsListParamsSchema, EventsRemoveParamsSchema, EventsSetConfigParamsSchema } from "./events.js";
 import { FollowSetTokenParamsSchema } from "./follow.js";
 import { InstructionSubmitParamsSchema } from "./instruction.js";
-import { EarningsParamsSchema } from "./sectors.js";
 import { NoParamsSchema } from "./kit.js";
 import type { ParamsSchema } from "./kit.js";
 import { LlmPatchParamsSchema, LlmTestParamsSchema } from "./llm.js";
@@ -107,8 +106,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "sectors.list": NoParamsSchema,
   "sectors.add": SectorsAddParamsSchema,
   "sectors.delete": SectorsIdParamsSchema,
-  "sectors.pick": SectorsIdParamsSchema,
-  "sectors.earnings": EarningsParamsSchema,
   "sectors.quotes": NoParamsSchema,
   "sectors.add_stock": SectorsAddStockParamsSchema,
   "sectors.remove_stock": SectorsRemoveStockParamsSchema,

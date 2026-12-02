@@ -320,13 +320,11 @@ QJsonObject pageModel(const PageInput& in) {
         const QJsonObject s = sv.toObject();
         const QString id = S(s.value("id"_L1));
         const QJsonArray stocks = arr(s.value("stocks"_L1));
-        const bool picking = in.picking.contains(id);
         QJsonArray rows;
         for (const QJsonValue& st : stocks) rows.append(rowModel(in, id, st.toObject()));
         cards.append(QJsonObject{
             {u"id"_s, id}, {u"name"_s, S(s.value("name"_L1))},
             {u"title"_s, u"%1(%2)"_s.arg(S(s.value("name"_L1))).arg(stocks.size())},
-            {u"pickLabel"_s, picking ? u"选股中…"_s : stocks.isEmpty() ? u"AI 选股"_s : u"AI 重新选股"_s}, {u"picking"_s, picking},
             {u"empty"_s, stocks.isEmpty()}, {u"rows"_s, rows},
             {u"meta"_s, QJsonObject{{u"text"_s, u"更新于 %1 · AI 结果仅供参考"_s.arg(orders::fmtTimeShort(s.value("updated_at"_L1), in.nowMs, in.zone))},
                                     {u"title"_s, records::fmtTime(s.value("updated_at"_L1), in.zone)}}},
@@ -426,7 +424,7 @@ QStringList pageTexts(const QJsonObject& page) {
     const QJsonArray sectors = page[u"sectors"_s].toArray();
     if (sectors.isEmpty()) t << u"还没有板块。输入一个主题试试,比如「AI 算力」。"_s;
     for (const QJsonValue& s : sectors) {
-        t << s[u"title"_s].toString() << s[u"pickLabel"_s].toString() << u"删除"_s;
+        t << s[u"title"_s].toString() << u"删除"_s;
         if (s[u"empty"_s].toBool()) {
             t << u"还没有成分股:点「AI 选股」生成,或在下面手动添加。加进来的股默认盯价位、盯异动。"_s;
         } else {

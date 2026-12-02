@@ -156,8 +156,6 @@ export interface RpcMethods {
   "sectors.list": { params: NoParams; result: { sectors: Sector[] } };
   "sectors.add": { params: SectorsAddParams; result: { sector: Sector } };
   "sectors.delete": { params: SectorsIdParams; result: SectorsDeleteResult };
-  "sectors.pick": { params: SectorsIdParams; result: SectorsPickResult };
-  "sectors.earnings": { params: { symbol: string }; result: import("./sectors.js").EarningsResult };
   "sectors.quotes": { params: NoParams; result: SectorsQuotesResult };
   "sectors.add_stock": { params: SectorsAddStockParams; result: SectorsAddStockResult };
   "sectors.remove_stock": { params: SectorsRemoveStockParams; result: SectorsRemoveStockResult };

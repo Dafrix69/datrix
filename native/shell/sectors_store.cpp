@@ -83,37 +83,6 @@ void SectorsStore::load(Done done) {
     });
 }
 
-void SectorsStore::refreshEarnings(const QString& symbol) {
-    QStringList symbols;
-    if (!symbol.isEmpty()) symbols << symbol;
-    else for (const auto& s : sectors_) for (const auto& stock : s[u"stocks"_s].toArray()) symbols << stock[u"symbol"_s].toString();
-    for (const auto& s : symbols) {
-        const auto old = earnings_[s].toObject();
-        const double age = QDateTime::currentMSecsSinceEpoch() - old["at"].toDouble();
-        if (s.isEmpty() || earningsQueue_.contains(s) || old["status"] == "loading") continue;
-        if (symbol.isEmpty() && age >= 0 && age < 300000) continue;
-        earningsQueue_ << s;
-    }
-    nextEarnings();
-}
-
-void SectorsStore::nextEarnings() {
-    if (earningsBusy_ || earningsQueue_.isEmpty()) return;
-    const QString symbol = earningsQueue_.takeFirst();
-    earningsBusy_ = true;
-    earnings_[symbol] = QJsonObject{{"status","loading"},{"message",u"正在读取 IBKR 财报日历…"_s}};
-    emit earningsChanged();
-    QPointer<SectorsStore> self(this);
-    bridge_->rpc(this, u"sectors.earnings"_s, QJsonObject{{"symbol",symbol}}, [self,symbol](const EngineReply& r) {
-        if (!self) return;
-        self->earnings_[symbol] = r.ok ? r.result.toObject() : QJsonObject{{"status","missing"},{"message",r.error},
-            {"at",double(QDateTime::currentMSecsSinceEpoch())}};
-        self->earningsBusy_ = false;
-        emit self->earningsChanged();
-        self->nextEarnings();
-    });
-}
-
 void SectorsStore::refreshQuotes(Done done) {
     QPointer<SectorsStore> self(this);
     bridge_->rpc(this, u"sectors.quotes"_s, QJsonObject{}, [self, done](const EngineReply& r) {
@@ -121,7 +90,6 @@ void SectorsStore::refreshQuotes(Done done) {
         if (r.ok) {
             const QJsonObject res = r.result.toObject();
             self->quotes_ = res.value("quotes"_L1).toObject();
-            self->refreshEarnings();
             emit self->changed();
             bool anyStocks = false;
             for (const QJsonValue& s : std::as_const(self->sectors_)) anyStocks = anyStocks || !s[u"stocks"_s].toArray().isEmpty();
@@ -267,28 +235,6 @@ void SectorsStore::setTag(const QString& sectorId, const QString& symbol, const 
         }
         self->replaceSector(r.result.toObject().value("sector"_L1), [done] {
             if (done) done(true);
-        });
-    });
-}
-
-void SectorsStore::pick(const QString& id, Done done) {
-    QPointer<SectorsStore> self(this);
-    bridge_->rpc(this, u"sectors.pick"_s, QJsonObject{{u"id"_s, id}}, [self, done](const EngineReply& r) {
-        if (!self) return;
-        if (!r.ok) {
-            self->error(u"AI 选股失败:"_s + r.error);
-            if (done) done();
-            return;
-        }
-        const QJsonValue skipped = r.result.toObject().value("skipped"_L1);
-        self->load([self, skipped, done] {
-            if (!self) return;
-            self->refreshQuotes([self, skipped, done] {
-                if (!self) return;
-                // 一次十几只很容易吃满 30 只上限:哪几只没开上,照原话说
-                self->reportSkipped(u"这一批里有几只没开上监控:"_s, skipped);
-                self->reloadBoth(done);
-            });
         });
     });
 }

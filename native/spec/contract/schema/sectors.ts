@@ -33,4 +33,3 @@ export const SectorsSetTagParamsSchema: ParamsSchema<SectorsSetTagParams> = z.ob
   tag: optional(z.string()),
 });
 
-export const EarningsParamsSchema = z.object({symbol: z.string()}).strict();

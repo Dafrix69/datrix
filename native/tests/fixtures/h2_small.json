@@ -84,8 +84,6 @@
     "sectors.list",
     "sectors.add",
     "sectors.delete",
-    "sectors.pick",
-    "sectors.earnings",
     "sectors.quotes",
     "sectors.add_stock",
     "sectors.remove_stock",

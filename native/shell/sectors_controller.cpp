@@ -21,7 +21,6 @@ SectorsController::SectorsController(SectorsStore* sectors, AlertsStore* alerts,
     : QObject(parent), sectors_(sectors), alerts_(alerts), quality_(quality), status_(status), alerter_(alerter) {
     now = [] { return double(QDateTime::currentMSecsSinceEpoch()); };
     windowActive = [] { return true; };
-    connect(sectors_, &SectorsStore::earningsChanged, this, &SectorsController::earningsChanged);
     connect(sectors_, &SectorsStore::changed, this, &SectorsController::rebuild);
     // 引擎那份变了(保存回执 / 别处改过 / 每 5 秒重读),且本地没有待存的改动,页面上那份就跟上
     // 只在引擎那份真换了的时候(原版的 effect 依赖是 config 本身):5 秒一轮的重读或清未读不动它,保存回执回来之前不闪回旧值
@@ -100,7 +99,6 @@ void SectorsController::setVisible(bool on) {
             flushTouch();
         }
         // 页面自己的状态(选股着、拨着的开关、改着的标签、指认的那一只)随卸载一起没了
-        picking_.clear();
         busy_ = {};
         editingTag_.clear();
         editingSector_.clear();
@@ -143,18 +141,6 @@ void SectorsController::createSector(const QString& name) {
 }
 
 void SectorsController::deleteSector(const QString& id, const QString& name) { sectors_->deleteSector(id, name); }
-
-void SectorsController::pick(const QString& sectorId) {
-    picking_.insert(sectorId);
-    rebuild();
-    const int gen = generation_;
-    QPointer<SectorsController> self(this);
-    sectors_->pick(sectorId, [self, gen, sectorId] {
-        if (!self || gen != self->generation_) return;
-        self->picking_.remove(sectorId);
-        self->rebuild();
-    });
-}
 
 void SectorsController::addStock(const QString& sectorId, const QString& symbol, const QString& tag) {
     const QString s = jsTrim(symbol).toUpper();
@@ -291,9 +277,7 @@ QJsonObject SectorsController::levelStrip(const QJsonArray& levelList, const QVa
     return levels::buildLevelStrip(levelList, s, width, measure);
 }
 
-QJsonObject SectorsController::earnings() const { return sectors_->earnings(); }
 QJsonObject SectorsController::discipline() const { return events::tradingDiscipline(); }
-void SectorsController::refreshEarnings(const QString& symbol) { sectors_->refreshEarnings(symbol); }
 
 void SectorsController::rebuild() {
     sectors::PageInput in;
@@ -306,7 +290,6 @@ void SectorsController::rebuild() {
     in.status = status_ ? status_->status() : QJsonObject{};
     in.popupOn = alerter_ ? alerter_->popupOn() : true;
     in.soundOn = alerter_ ? alerter_->soundOn() : true;
-    in.picking = picking_;
     in.busy = busy_;
     in.editingTag = editingTag_;
     in.editingSector = editingSector_;
