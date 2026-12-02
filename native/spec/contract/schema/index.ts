@@ -12,8 +12,6 @@ import {
   AlertsCreateParamsSchema, AlertsDeleteParamsSchema, AlertsRefreshParamsSchema, AlertsSetTouchConfigParamsSchema,
 } from "./alerts.js";
 import {
-  BrokerConnectParamsSchema, BrokerSelectParamsSchema, DiagnoseParamsSchema, FutuSetPasswordParamsSchema,
-  FutuUnlockParamsSchema, LaunchParamsSchema,
 } from "./connection.js";
 import { EventsAddParamsSchema, EventsListParamsSchema, EventsRemoveParamsSchema, EventsSetConfigParamsSchema } from "./events.js";
 import { FollowSetTokenParamsSchema } from "./follow.js";
@@ -69,11 +67,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "tws.diagnose": DiagnoseParamsSchema,
   "tws.launch": LaunchParamsSchema,
 
-  "futu.scan": NoParamsSchema,
-  "futu.diagnose": DiagnoseParamsSchema,
-  "futu.launch": LaunchParamsSchema,
-  "futu.unlock": FutuUnlockParamsSchema,
-  "futu.set_password": FutuSetPasswordParamsSchema,
 
   "follow.status": NoParamsSchema,
   "follow.set_token": FollowSetTokenParamsSchema,

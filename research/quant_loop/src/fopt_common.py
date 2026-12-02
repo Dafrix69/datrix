@@ -14,10 +14,13 @@ split-adjusted.
 import os, glob
 import pandas as pd
 
-TD = os.path.expanduser('~/Data/thetadata')
-BARS = os.path.expanduser('~/Data/tws_etf')
+_ROOT = os.environ.get('MARKETDATA_DIR') or (
+    r'G:\marketdata' if os.path.isdir(r'G:\marketdata\thetadata') else os.path.expanduser('~/Data')
+)
+TD = os.path.join(_ROOT, 'thetadata')
+BARS = os.path.join(_ROOT, 'tws_etf')
 LO, HI = pd.Timestamp('2023-07-03'), pd.Timestamp('2026-11-05')
-CACHE = os.path.expanduser('~/Data/fopt_cache')          # derived panels go here (ThetaData licence: not in the repo)
+CACHE = os.path.join(_ROOT, 'fopt_cache')                # derived panels go here (ThetaData licence: not in the repo)
 
 
 def opt_files(kind, root='QQQ'):

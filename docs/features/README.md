@@ -64,5 +64,4 @@
 | [地形记录](terrain-replay.md) | 记盘待定(已删回放界面与 `options.terrain`):SPX GEX 地形观察底账与失败帧 |
 | [期权主动成交记盘](option-flow.md) | R7(记盘待定):SPX 近平值期权每次成交量增量与前后盘口的底账 |
 | [板块提醒中的交易纪律](sector-discipline.md) | R8(待瘦身):快照与收盘确认的边界、退出计划与风险预算、同组股票涨跌的对称复核 |
-| [富途 OpenD](futu-opend.md) | R9(待删):Qt 版不接富途残留与旧配置处理 |
 | [Discord 跟单](follow.md) | R10(待删):bot 读频道 / 本地收件与窗口脚本 |

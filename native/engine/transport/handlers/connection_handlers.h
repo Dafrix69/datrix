@@ -31,8 +31,6 @@ private:
     Task<OJson> twsScan();
     Task<OJson> twsDiagnose(OJson params);
     OJson twsLaunch(const OJson& params);
-    Task<OJson> futuSetPassword(OJson params);
-    OJson futuUnlock(const OJson& params);
 
     Handlers1Ports& ports_;
 };

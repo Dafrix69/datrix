@@ -12,7 +12,6 @@ const QSet<QString>& allowedRpc() {
         u"pending.list"_s, u"pending.poll"_s, u"breaker.state"_s, u"breaker.halt"_s, u"breaker.resume"_s,
         u"broker.catalog"_s, u"broker.select"_s, u"broker.connect"_s, u"broker.disconnect"_s,
         u"tws.scan"_s, u"tws.diagnose"_s, u"tws.launch"_s,
-        u"futu.scan"_s, u"futu.diagnose"_s, u"futu.launch"_s, u"futu.unlock"_s, u"futu.set_password"_s,
         u"llm.catalog"_s, u"llm.patch"_s, u"llm.test"_s, u"settings.get"_s, u"settings.patch"_s,
         u"sectors.list"_s, u"sectors.add"_s, u"sectors.delete"_s, u"sectors.quotes"_s,
         u"sectors.add_stock"_s, u"sectors.remove_stock"_s, u"sectors.set_tag"_s, u"pool.set_watch"_s,
@@ -34,7 +33,7 @@ const QSet<QString>& allowedRpc() {
 const QSet<QString>& sensitiveRpc() {
     static const QSet<QString> set{
         u"instruction.submit"_s, u"settings.patch"_s, u"broker.connect"_s, u"keychain.set"_s, u"tws.launch"_s, u"llm.patch"_s,
-        u"broker.select"_s, u"futu.launch"_s, u"futu.unlock"_s, u"futu.set_password"_s,
+        u"broker.select"_s,
         u"tracker.add"_s, u"tracker.update"_s, u"tracker.close_now"_s, u"follow.set_token"_s,
     };
     return set;

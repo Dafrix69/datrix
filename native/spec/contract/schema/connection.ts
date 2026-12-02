@@ -6,7 +6,6 @@
 import { z } from "zod";
 
 import type {
-  BrokerConnectParams, BrokerSelectParams, DiagnoseParams, FutuSetPasswordParams, FutuUnlockParams, LaunchParams,
 } from "../connection.js";
 import { optional, requiredButReportedByHandler } from "./kit.js";
 import type { ParamsSchema } from "./kit.js";
@@ -30,11 +29,9 @@ export const LaunchParamsSchema: ParamsSchema<LaunchParams> = z.object({
   app: z.unknown(),
 });
 
-export const FutuUnlockParamsSchema: ParamsSchema<FutuUnlockParams> = z.object({
   connection: optional(z.string()),
 });
 
-export const FutuSetPasswordParamsSchema: ParamsSchema<FutuSetPasswordParams> = z.object({
   // 不带密码时老 handler 报「交易解锁密码为空」(golden-rpc 钉着同一条路上的 md5 那句),不换成 schema 的「缺少 password」
   password: requiredButReportedByHandler(),
   already_md5: z.unknown(),
