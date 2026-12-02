@@ -37,9 +37,6 @@ import type {
   BreakerHaltParams, BreakerHaltResult, BreakerResumeResult, BreakerState, SystemSelftest, SystemStatus,
 } from "./system.js";
 import type {
-  AnomalyConfig, QualityAddParams, QualityList, QualityRemoveParams, QualitySetConfigParams, QualityStock,
-  QualityUpdateParams,
-} from "./quality.js";
 import type {
   Sector, SectorsAddParams, SectorsAddStockParams, SectorsAddStockResult, SectorsDeleteResult, SectorsIdParams,
   SectorsPickResult, SectorsQuotesResult, SectorsRemoveStockParams, SectorsRemoveStockResult, SectorsSetTagParams,
@@ -66,7 +63,6 @@ export type * from "./options.js";
 export type * from "./performance.js";
 export type * from "./pool.js";
 export type * from "./positions.js";
-export type * from "./quality.js";
 export type * from "./records.js";
 export type * from "./sectors.js";
 export type * from "./settings.js";
@@ -144,11 +140,6 @@ export interface RpcMethods {
 
   "positions.list": { params: NoParams; result: { positions: PositionRow[] } };
 
-  "quality.list": { params: NoParams; result: QualityList };
-  "quality.add": { params: QualityAddParams; result: { stock: QualityStock } };
-  "quality.update": { params: QualityUpdateParams; result: { stock: QualityStock } };
-  "quality.remove": { params: QualityRemoveParams; result: { deleted: string } };
-  "quality.set_config": { params: QualitySetConfigParams; result: { config: AnomalyConfig } };
 
   /** 绩效体检:已了结交易的美元账本 → 胜率、盈亏比、期望值、R 与 SQN、回撤、分组与行为规则。不调模型 */
   "review.performance": { params: ReviewPerformanceParams; result: ReviewPerformanceResult };

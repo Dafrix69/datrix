@@ -25,8 +25,6 @@ import { MacroBoardParamsSchema } from "./market.js";
 import { FlyPlanParamsSchema, IvRecorderSetParamsSchema, OptionsSpotParamsSchema, OptionsWallParamsSchema, PlaybookSetParamsSchema } from "./options.js";
 import { PoolSetWatchParamsSchema } from "./pool.js";
 import {
-  QualityAddParamsSchema, QualityRemoveParamsSchema, QualitySetConfigParamsSchema, QualityUpdateParamsSchema,
-} from "./quality.js";
 import { RecordsGetParamsSchema, RecordsListParamsSchema } from "./records.js";
 import { ReviewPerformanceParamsSchema } from "./review.js";
 import {
@@ -95,11 +93,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
 
   "positions.list": NoParamsSchema,
 
-  "quality.list": NoParamsSchema,
-  "quality.add": QualityAddParamsSchema,
-  "quality.update": QualityUpdateParamsSchema,
-  "quality.remove": QualityRemoveParamsSchema,
-  "quality.set_config": QualitySetConfigParamsSchema,
 
   "review.performance": ReviewPerformanceParamsSchema,
 

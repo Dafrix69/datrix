@@ -4,7 +4,6 @@
 #pragma once
 
 #include "orchestrate/services/alerts_service.h"
-#include "orchestrate/services/anomaly_service.h"
 #include "orchestrate/services/events.h"
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
@@ -35,7 +34,6 @@ struct ConcreteServices {
 
     orchestrate::PoolService* pool = nullptr;
     orchestrate::AlertsService* alerts = nullptr;
-    orchestrate::AnomalyService* anomaly = nullptr;
     orchestrate::EventsService* events = nullptr;
     orchestrate::FollowService* follow = nullptr;
     orchestrate::MarketDataService* market = nullptr;

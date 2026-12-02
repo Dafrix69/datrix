@@ -4,5 +4,4 @@ target_sources(ibkr_analysis PRIVATE
     analysis/alerts.h analysis/alerts.cpp
     analysis/macro.h analysis/macro.cpp
     analysis/market.h analysis/market.cpp
-    analysis/anomaly.h analysis/anomaly.cpp
 )

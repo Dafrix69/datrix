@@ -14,7 +14,6 @@ public:
     std::shared_ptr<ibkr::parsing::providers::Parser> parser(const ibkr::contract::LLMConfig&) override { qFatal("NullPorts"); }
     ibkr::rpc::PoolOps& pool() override { qFatal("NullPorts"); }
     ibkr::rpc::AlertsOps& alerts() override { qFatal("NullPorts"); }
-    ibkr::rpc::AnomalyOps& anomaly() override { qFatal("NullPorts"); }
     ibkr::rpc::EventsOps& events() override { qFatal("NullPorts"); }
     ibkr::rpc::FollowOps& follow() override { qFatal("NullPorts"); }
     ibkr::rpc::MarketOps& market() override { qFatal("NullPorts"); }

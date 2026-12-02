@@ -15,7 +15,6 @@
 // 由 handler 按 TS 调用处的样子填满(例:market.paBars 三个参数的调用处,C++ 传 force=false、indexProxy=false;JS 测试替身也补成五个)。
 #pragma once
 
-#include "analysis/anomaly.h"
 #include "analysis/macro.h"
 #include "analysis/ma_touch.h"
 #include "analysis/performance.h"
@@ -75,16 +74,6 @@ public:
     virtual void touchConfigChanged() = 0;
     virtual util::Task<util::OJson> refresh(util::OJson params) = 0;
     virtual util::Task<util::OJson> poll() = 0;
-};
-
-class AnomalyOps {
-public:
-    virtual ~AnomalyOps() = default;
-    virtual analysis::anomaly::Config config() = 0;
-    virtual util::OJson monitor() = 0;
-    /// {metrics, at, error};没有这只回空
-    virtual std::optional<util::OJson> metricsOf(const QString& symbol) = 0;
-    virtual void forget(const QString& symbol) = 0;
 };
 
 class EventsOps {
@@ -182,7 +171,6 @@ public:
 
     virtual PoolOps& pool() = 0;
     virtual AlertsOps& alerts() = 0;
-    virtual AnomalyOps& anomaly() = 0;
     virtual EventsOps& events() = 0;
     virtual FollowOps& follow() = 0;
     virtual MarketOps& market() = 0;
