@@ -353,19 +353,6 @@
   "capture": {}
  },
 {
-  "method": "futu.unlock",
-  "params": {},
-  "capture": {}
- },
-{
-  "method": "futu.set_password",
-  "params": {
-   "password": "xyz",
-   "already_md5": true
-  },
-  "capture": {}
- },
-{
   "method": "broker.select",
   "params": {
    "provider": "schwab"
@@ -390,11 +377,6 @@
  },
 {
   "method": "broker.catalog",
-  "params": {},
-  "capture": {}
- },
-{
-  "method": "futu.scan",
   "params": {},
   "capture": {}
  },
