@@ -78,17 +78,6 @@ private:
     orchestrate::EventsService* s_;
 };
 
-class FollowAdapter : public FollowOps {
-public:
-    explicit FollowAdapter(orchestrate::FollowService* s) : s_(s) {}
-    Task<OJson> status() override { return s_->status(); }
-    Task<> setToken(QString token) override { return s_->setToken(std::move(token)); }
-    Task<> sync(bool restart) override { return s_->sync(restart); }
-
-private:
-    orchestrate::FollowService* s_;
-};
-
 class MarketAdapter : public MarketOps {
 public:
     MarketAdapter(orchestrate::MarketDataService* s, std::function<analysis::macro::Fetcher()> fetcher) : s_(s), fetcher_(std::move(fetcher)) {}
@@ -180,7 +169,7 @@ private:
 class ConcretePorts : public Handlers2Ports {
 public:
     explicit ConcretePorts(ConcreteServices s)
-        : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), events_(s_.events), follow_(s_.follow), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
+        : s_(std::move(s)), pool_(s_.pool), alerts_(s_.alerts), events_(s_.events), market_(s_.market, [this] { return s_.macroFetcher ? s_.macroFetcher : s_.events->fetcher; }),
           tradeHistory_(s_.tradeHistory), similar_(s_.similarContext), stockTrips_(s_.stockTrips), fillSync_(s_.fillSync),
           flyPlanner_(s_.flyPlanner), ivRecorder_(s_.ivRecorder), playbook_(s_.playbook) {}
 
@@ -193,7 +182,6 @@ public:
     PoolOps& pool() override { return pool_; }
     AlertsOps& alerts() override { return alerts_; }
     EventsOps& events() override { return events_; }
-    FollowOps& follow() override { return follow_; }
     MarketOps& market() override { return market_; }
     TradeHistoryOps& tradeHistory() override { return tradeHistory_; }
     SimilarContextOps& similarContext() override { return similar_; }
@@ -208,7 +196,6 @@ private:
     PoolAdapter pool_;
     AlertsAdapter alerts_;
     EventsAdapter events_;
-    FollowAdapter follow_;
     MarketAdapter market_;
     TradeHistoryAdapter tradeHistory_;
     SimilarContextAdapter similar_;

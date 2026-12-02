@@ -9,7 +9,6 @@
 #include "orchestrate/services/events.h"
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
-#include "orchestrate/services/follow_service.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/market_data.h"
 #include "orchestrate/services/playbook_service.h"
@@ -271,7 +270,6 @@ private slots:
         orch::FlyPlannerService flyPlanner(host);
         orch::IvRecorderService ivRecorder(host, flyPlanner.marks);
         orch::PlaybookService playbook(host, *flyPlanner.marks, market);
-        orch::FollowService follow(host);
 
         ibkr::rpc::ConcreteServices services;
         services.store = [&store]() -> ibkr::domain::TradeStore& { return store; };
@@ -281,7 +279,6 @@ private slots:
         services.pool = &pool;
         services.alerts = &alerts;
         services.events = &events;
-        services.follow = &follow;
         services.market = &market;
         services.tradeHistory = &tradeHistory;
         services.similarContext = &similarContext;

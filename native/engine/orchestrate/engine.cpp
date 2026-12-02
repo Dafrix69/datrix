@@ -8,7 +8,6 @@
 #include "execution/auto_mid.h"
 #include "orchestrate/closing.h"
 #include "orchestrate/engine_impl.h"
-#include "orchestrate/services/follow_service.h"
 #include "orchestrate/session_hours.h"
 #include "parsing/shorthand.h"
 #include "util/awake_clock.h"
@@ -325,8 +324,7 @@ Task<EngineResult> TradingEngine::handleInstruction(QString instruction, QString
         const QString userMessage = prompts::renderUser(bundle, settings, instruction, at, QString(), &snap);
         std::optional<QString> llmError;
         try {
-            // 跟单那一趟:解析器一被叫到就拒(抛的不是 LLMError,原样抛回)
-            if (scope.localOnly) throw FollowLocalOnlyError();
+            if (scope.localOnly) throw util::JsError(u"跟单只认本地速记,这一条没有被完整接住,没有交给大模型"_s);
             response = co_await parser->parse(bundle, userMessage);
         } catch (const domain::LLMError& exc) {
             llmError = exc.message();

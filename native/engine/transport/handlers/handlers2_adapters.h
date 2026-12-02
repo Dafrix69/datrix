@@ -7,7 +7,6 @@
 #include "orchestrate/services/events.h"
 #include "orchestrate/services/fill_sync.h"
 #include "orchestrate/services/fly_planner.h"
-#include "orchestrate/services/follow_service.h"
 #include "orchestrate/services/iv_recorder.h"
 #include "orchestrate/services/market_data.h"
 #include "orchestrate/services/playbook_service.h"
@@ -35,7 +34,6 @@ struct ConcreteServices {
     orchestrate::PoolService* pool = nullptr;
     orchestrate::AlertsService* alerts = nullptr;
     orchestrate::EventsService* events = nullptr;
-    orchestrate::FollowService* follow = nullptr;
     orchestrate::MarketDataService* market = nullptr;
     orchestrate::TradeHistoryService* tradeHistory = nullptr;
     orchestrate::SimilarContextService* similarContext = nullptr;

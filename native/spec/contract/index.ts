@@ -17,7 +17,6 @@ import type {
 import type {
   EconEvent, EventsAddParams, EventsConfig, EventsList, EventsListParams, EventsRemoveParams, EventsSetConfigParams,
 } from "./events.js";
-import type { FollowSetTokenParams, FollowStatus } from "./follow.js";
 import type { LlmCatalog, LlmPatchParams, LlmTestParams, LlmTestResult } from "./llm.js";
 import type { MacroBoard, MacroBoardParams, MacroExtras } from "./macro.js";
 import type {
@@ -53,7 +52,6 @@ import type {
 export type * from "./alerts.js";
 export type * from "./connection.js";
 export type * from "./events.js";
-export type * from "./follow.js";
 export type * from "./macro.js";
 export type * from "./instruction.js";
 export type * from "./llm.js";
@@ -106,11 +104,8 @@ export interface RpcMethods {
 
 
   /** Discord 跟单此刻的样子:配置、连接、今天跟了几单、最近的信号、频道里最近的消息 */
-  "follow.status": { params: NoParams; result: FollowStatus };
   /** 存 bot token(系统凭证库)并用它重新连接;回执是之后的 follow.status */
-  "follow.set_token": { params: FollowSetTokenParams; result: FollowStatus };
   /** 丢掉现在的 Discord 连接重来;回执是之后的 follow.status */
-  "follow.reconnect": { params: NoParams; result: FollowStatus };
 
   "options.wall": { params: OptionsWallParams; result: OptionWall };
   /** 蝴蝶测算:开仓之前估「标的在某个时刻走到某个点位」时这只蝶值多少、赚多少。只算不下单 */

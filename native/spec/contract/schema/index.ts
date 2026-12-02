@@ -14,7 +14,6 @@ import {
 import {
 } from "./connection.js";
 import { EventsAddParamsSchema, EventsListParamsSchema, EventsRemoveParamsSchema, EventsSetConfigParamsSchema } from "./events.js";
-import { FollowSetTokenParamsSchema } from "./follow.js";
 import { InstructionSubmitParamsSchema } from "./instruction.js";
 import { NoParamsSchema } from "./kit.js";
 import type { ParamsSchema } from "./kit.js";
@@ -68,9 +67,6 @@ export const PARAMS_SCHEMAS: { readonly [M in RpcMethodName]: ParamsSchema<RpcPa
   "tws.launch": LaunchParamsSchema,
 
 
-  "follow.status": NoParamsSchema,
-  "follow.set_token": FollowSetTokenParamsSchema,
-  "follow.reconnect": NoParamsSchema,
 
   "options.wall": OptionsWallParamsSchema,
   "options.entry_context": NoParamsSchema,

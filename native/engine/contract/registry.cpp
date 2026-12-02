@@ -11,7 +11,7 @@ namespace ibkr::contract {
 
 const QStringList& sensitiveMethods() {
     static const QStringList list{
-        u"broker.connect"_s, u"broker.select"_s,    u"follow.set_token"_s,  u"instruction.submit"_s,
+        u"broker.connect"_s, u"broker.select"_s,    u"instruction.submit"_s,
         u"keychain.set"_s,   u"llm.patch"_s,
         u"settings.patch"_s, u"tracker.add"_s,      u"tracker.close_now"_s, u"tracker.update"_s,    u"tws.launch"_s,
     };

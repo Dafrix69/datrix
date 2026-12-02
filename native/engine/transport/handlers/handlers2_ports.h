@@ -87,15 +87,6 @@ public:
     virtual bool remove(const QString& id) = 0;
 };
 
-class FollowOps {
-public:
-    virtual ~FollowOps() = default;
-    virtual util::Task<util::OJson> status() = 0;
-    /// 凭证库写不进去抛 util::KeychainError
-    virtual util::Task<> setToken(QString token) = 0;
-    virtual util::Task<> sync(bool restart) = 0;
-};
-
 class MarketOps {
 public:
     virtual ~MarketOps() = default;
@@ -172,7 +163,6 @@ public:
     virtual PoolOps& pool() = 0;
     virtual AlertsOps& alerts() = 0;
     virtual EventsOps& events() = 0;
-    virtual FollowOps& follow() = 0;
     virtual MarketOps& market() = 0;
     virtual TradeHistoryOps& tradeHistory() = 0;
     virtual SimilarContextOps& similarContext() = 0;
