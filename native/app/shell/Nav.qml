@@ -2,20 +2,20 @@ pragma Singleton
 import QtQuick
 import QtCore
 
-// 侧栏三组、15 项,按"多久用一次"分层。照 shell/nav.ts;图标名对 kit/icons/(React 版 ui/Icons.tsx 的同一份线稿)。
-// 徽标:board 显示排队等待触发的订单数,sectors(股票池)显示没看过的异动条数,intel 显示没看过的"持仓的票被提到"。
+// 侧栏三组、9 项(交易纪律固化器重定位第 4 节;绩效体检暂留待定)。
+// 徽标:board 显示排队等待触发的订单数。
 QtObject {
     id: nav
     readonly property var groups: [
-        { key: "work", title: "工作区", bottom: false, items: [
+        { key: "work", title: "纪律", bottom: false, items: [
+            { key: "tracker", icon: "sf-target", label: "持仓追踪", badge: "" },
             { key: "trade", icon: "sf-pencil", label: "交易指令", badge: "" },
             { key: "board", icon: "sf-board", label: "订单看板", badge: "pending" },
-            { key: "records", icon: "sf-doc", label: "交易记录", badge: "" },
-            { key: "tracker", icon: "sf-target", label: "持仓追踪", badge: "" } ] },
-        { key: "research", title: "研究", bottom: false, items: [
-            { key: "sectors", icon: "sf-squares", label: "板块", badge: "anomaly" },
-            { key: "performance", icon: "sf-gauge", label: "绩效体检", badge: "" },
- ] },        { key: "app", title: "应用", bottom: true, items: [
+            { key: "records", icon: "sf-doc", label: "交易记录", badge: "" } ] },
+        { key: "research", title: "名单", bottom: false, items: [
+            { key: "sectors", icon: "sf-squares", label: "股票池", badge: "" },
+            { key: "performance", icon: "sf-gauge", label: "绩效体检", badge: "" } ] },
+        { key: "app", title: "应用", bottom: true, items: [
             { key: "access", icon: "sf-plug", label: "接入", badge: "" },
             { key: "settings", icon: "sf-gear", label: "设置", badge: "" },
             { key: "about", icon: "sf-info", label: "关于", badge: "" } ] }
@@ -24,8 +24,8 @@ QtObject {
 
     /// 旧页面里的跳转目标(子页 / 页内一节)→ 侧栏项
     readonly property var parentOf: ({
-        tws: "access", futu: "access", accounts: "access", llm: "access", follow: "access",
-        alerts: "sectors", quality: "sectors"
+        tws: "access", accounts: "access", llm: "access",
+        alerts: "sectors"
     })
     function keyFor(tab) { return parentOf[tab] || tab }
     function valid(key) { return items.some(function (i) { return i.key === key }) }
