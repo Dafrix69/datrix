@@ -17,7 +17,6 @@ namespace ibkr::shell {
 
 class AlertsStore;
 class Bridge;
-class QualityStore;
 class StatusStore;
 
 class SectorsStore : public QObject {
@@ -26,7 +25,7 @@ class SectorsStore : public QObject {
     Q_PROPERTY(QJsonObject quotes READ quotes NOTIFY changed)
 
 public:
-    SectorsStore(Bridge* bridge, StatusStore* status, AlertsStore* alerts, QualityStore* quality, QObject* parent = nullptr);
+    SectorsStore(Bridge* bridge, StatusStore* status, AlertsStore* alerts, QObject* parent = nullptr);
 
     QJsonArray sectors() const { return sectors_; }
     QJsonObject quotes() const { return quotes_; }
@@ -43,7 +42,7 @@ public:
     void addStock(const QString& sectorId, const QString& symbol, const QString& tag, Ok done);
     void removeStock(const QString& sectorId, const QString& symbol);
     void setTag(const QString& sectorId, const QString& symbol, const QString& tag, Ok done = {});
-    /// patch 只带要改的那一路:{ price: bool } 或 { anomaly: bool }
+    /// patch 只带要改的那一路:{ price: bool }
     void setPoolWatch(const QString& symbol, const QJsonObject& patch, Done done = {});
 
 signals:
@@ -51,7 +50,7 @@ signals:
 
 private:
     void replaceSector(const QJsonValue& fresh, Done done);
-    void reloadBoth(Done done);
+    void reloadAlerts(Done done);
     bool reportSkipped(const QString& prefix, const QJsonValue& skipped);
     void reportDropped(const QJsonValue& dropped);
     void error(const QString& text);
@@ -60,7 +59,6 @@ private:
     Bridge* bridge_;
     StatusStore* status_;
     AlertsStore* alerts_;
-    QualityStore* quality_;
     QJsonArray sectors_;
     QJsonObject quotes_;
 };

@@ -36,7 +36,7 @@ ScrollPage {
 
     PageHead {
         width: parent.width
-        title: "板块"
+        title: "股票池"
         Button { small: true; kind: "text"; text: "刷新行情"; onClicked: if (page.controller) page.controller.refreshQuotes() }
     }
     Item {
@@ -55,16 +55,12 @@ ScrollPage {
         id_: "intro-sectors"
         width: parent.width
         topPadding: 0
-        summary: "池子、两个开关、扫描的关系"
+        summary: "股票池与价位提醒的关系"
         Hint {
             topPadding: 0
-            text: "<b>板块就是股票池:一只股登记一次</b>,行上的两个开关决定盯它的什么—— <b>价位</b>(穿越期权墙 / 均线 / 整数关口时弹窗,行下画一条价位条)与 <b>异动</b>(放量 / 急涨急跌 / 大涨大跌,引擎每 5 秒看一遍)。加进来默认两个都开; 异动最多同时盯 30 只(每只占一条 TWS 行情线路),开不上的会直说。 「扫描」页对<b>同一个池子</b>做批量复盘(RS 强度 / 拐点 / 极值偏离),不用再维护第二份名单。"
-        }
-        Hint {
-            text: "「AI 选股」由大模型给出板块代表性美股,<b>仅供研究参考</b>,不会自动交易。 行情来自 TWS,未订阅标的用 15 分钟延迟数据;行情每 30 秒刷一次,异动指标每 5 秒。 <b>只提醒,不下单。</b>"
+            text: "<b>板块就是股票池:一只股登记一次</b>,行上的 <b>价位</b> 开关决定是否盯它的期权墙 / 均线 / 整数关口,穿越时弹窗并在行下画一条价位条。行情来自 TWS,每 30 秒刷一次。<b>只提醒,不下单。</b>"
         }
     }
-    MonitorLine { width: parent.width; mon: page.m.monitor || ({}) }
     Hint { width: parent.width; text: page.discipline.summary || "" }
     Primer {
         id_: "sector-discipline-v1"
@@ -103,9 +99,6 @@ ScrollPage {
         }
     }
 
-    SectionTitle { text: "最近异动"; count: (page.m.anomalyFeed || []).length }
-    Feed { width: parent.width; model: page.m.anomalyFeed || []; empty: "还没有异动。盘中放量、急涨急跌时会出现在这里,同时弹窗提醒。" }
-
     // #section-alerts(.page-section 上 22,与分节标题的上 24 合并成 24)
     SectionTitle { text: "最近价位触发"; count: (page.m.priceFeed || []).length }
     // .sub-head:上 -4 下 8、18 高、靠右
@@ -135,7 +128,6 @@ ScrollPage {
     SectionTitle { text: "提醒方式" }
     Group {
         width: parent.width
-        hint: "价位提醒与异动提醒共用这两个开关。"
         SwitchRow {
             width: parent.width
             label: "弹窗提醒"
@@ -147,15 +139,12 @@ ScrollPage {
         SwitchRow {
             width: parent.width
             label: "提示音"
-            sub: "急涨 / 上穿升调,急跌 / 下破降调,放量与反复碰均线是同一个音响两下"
+            sub: "上穿升调,下破降调,反复碰均线响两下"
             checked: page.m.soundOn !== false
             onToggled: function (on) { if (page.controller) page.controller.setSoundEnabled(on) }
             before: Button { small: true; text: "试听"; onClicked: if (page.controller) page.controller.previewTone() }
         }
     }
-
-    SectionTitle { text: "触发条件" }
-    Conditions { width: parent.width; c: page.m.conditions || null }
 
     SectionTitle { text: "价位穿越" }
     Group {
@@ -172,44 +161,6 @@ ScrollPage {
 
     SectionTitle { text: "反复碰均线" }
     TouchConfig { width: parent.width; t: page.m.touch || null }
-
-    // ---- 心跳一行(.quality-monitor:元数据行,项间 14、竖 3、竖直居中,下 8;状态点那一项是 AntD Badge:6 的点、间 8、13px 正文色)
-    component MonitorLine: Item {
-        id: ml
-        property var mon: ({})
-        implicitHeight: (mon.hint ? hintL.implicitHeight : flow.implicitHeight) + 8
-        Label { id: hintL; visible: !!ml.mon.hint; width: parent.width; wrap: true; text: ml.mon.hint || ""; size: 11; css: 1.55; color: Theme.labelSecondary }
-        Flow {
-            id: flow
-            visible: !ml.mon.hint
-            width: parent.width
-            spacing: 14
-            Repeater {
-                model: ml.mon.items || []
-                // 状态点(AntD Badge status:6 的点、离字 8、字 13px 正文色)
-                Row {
-                    required property var modelData
-                    spacing: 8
-                    // 一行竖直居中:按最高的那一项(13px 的状态字,行高 19.11)
-                    height: 19.11
-                    Rectangle {
-                        visible: !!modelData.badge
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 6; height: 6; radius: 3
-                        color: modelData.badge === "success" ? Theme.green : modelData.badge === "warning" ? Theme.orange : modelData.badge === "error" ? Theme.red : Theme.labelTertiary
-                    }
-                    Label {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: modelData.text
-                        size: modelData.badge ? 13 : 11.5; tnum: true
-                        color: modelData.badge ? Theme.label : modelData.link ? Theme.blue : modelData.warn ? Theme.orangeText : Theme.labelSecondary
-                        HoverHandler { enabled: !!modelData.link; cursorShape: Qt.PointingHandCursor }
-                        TapHandler { enabled: !!modelData.link; onTapped: Nav.navigate(modelData.link) }
-                    }
-                }
-            }
-        }
-    }
 
     // ---- 一个板块(AntD 小号 Card + .sector-card:头上 8、30 高;身上 6 下 16、左右 16)
     component SectorCard: Card {
@@ -236,7 +187,7 @@ ScrollPage {
             Label {
                 visible: !!sc.s.empty
                 width: parent.width; wrap: true; topPadding: 11; bottomPadding: 11
-                text: "还没有成分股:点「AI 选股」生成,或在下面手动添加。加进来的股默认盯价位、盯异动。"
+                text: "还没有成分股:在下面手动添加。加进来的股默认盯价位。"
                 size: 11; color: Theme.labelSecondary
             }
             // .sector-stocks:上下 6、最高 300 超出滚动、右 2;列头钉在顶上
@@ -244,7 +195,7 @@ ScrollPage {
                 visible: !sc.s.empty
                 width: parent.width
                 height: visible ? 6 + Math.min(300, poolHead.height + rowsCol.implicitHeight) + 6 : 0
-                PoolHead { id: poolHead; y: 6; width: parent.width - 2; windowMin: page.m.windowMin || "5" }
+                PoolHead { id: poolHead; y: 6; width: parent.width - 2 }
                 Flickable {
                     y: 6 + poolHead.height
                     width: parent.width - 2
@@ -306,7 +257,6 @@ ScrollPage {
     // 列头(.stock-row.pool-head:上 2 下 4、10.5px 三级色,下 0.5 发丝线;和行同一套定宽格,靠左边的占位顶齐)
     component PoolHead: Item {
         id: ph
-        property string windowMin: "5"
         height: 2 + headRow.height + 4 + 0.5
         Row {
             id: headRow
@@ -315,10 +265,7 @@ ScrollPage {
             spacing: 8
             HeadCell { w: 76; text: "现价" }
             HeadCell { w: 58; text: "涨跌" }
-            HeadCell { w: 44; text: "量比"; tip: "全天量比:当日成交量 ÷ 同时段常态(90 日日均量 × 开盘到此刻的常态成交占比)" }
-            HeadCell { w: 44; text: ph.windowMin + "分钟"; tip: "近 " + ph.windowMin + " 分钟成交量 ÷ 同时段常态;一笔大单撑起来的不算" }
             HeadCell { w: 34; text: "价位"; center: true; tip: "盯价位:穿越期权墙 / 均线 / 整数关口时弹窗" }
-            HeadCell { w: 34; text: "异动"; center: true; tip: "盯异动:放量 / 急涨急跌 / 大涨大跌时弹窗(最多同时 30 只)" }
             Item { width: 40; height: 1 }
         }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 0.5; color: Theme.separator }
@@ -402,10 +349,7 @@ ScrollPage {
                     }
                     DeltaBar { visible: !!pr.r.chg; anchors.right: parent.right; bar: pr.r.chg ? pr.r.chg.bar : null }
                 }
-                RatioCell { c: pr.r.rvol || ({}) }
-                RatioCell { c: pr.r.burst || ({}) }
                 SwitchCell { checked: !!pr.r.priceOn; busy: !!pr.r.priceBusy; tip: pr.r.priceTip || ""; onToggled: function (on) { if (page.controller) page.controller.toggle(pr.r.symbol, "price", on) } }
-                SwitchCell { checked: !!pr.r.anomalyOn; busy: !!pr.r.anomalyBusy; tip: pr.r.anomalyTip || ""; onToggled: function (on) { if (page.controller) page.controller.toggle(pr.r.symbol, "anomaly", on) } }
                 Item {
                     width: 40; height: 22
                     anchors.verticalCenter: parent.verticalCenter
@@ -417,39 +361,6 @@ ScrollPage {
         Rectangle { visible: !pr.last; width: pr.width; height: 1; color: Theme.separator }
     }
 
-    // 量比的一格(44,11.5px,右对齐):关着「异动」/ 没数是「—」;全天量比下面一根表(36 × 4),到档橙色;窗口量比作不了准的压三级色、可带「参考」
-    component RatioCell: Item {
-        id: rc
-        property var c: ({})
-        width: 44; height: rcCol.implicitHeight
-        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-        Column {
-            id: rcCol
-            anchors.right: parent.right
-            spacing: 3
-            Row {
-                anchors.right: parent.right
-                spacing: 3
-                Label {
-                    text: rc.c.kind === "num" ? rc.c.text : "—"
-                    // 没数的「—」是 .muted(11px)
-                    size: rc.c.kind === "num" ? 11.5 : 11; tnum: true
-                    weight: rc.c.hot ? Theme.weightSemibold : Font.Normal
-                    color: rc.c.kind !== "num" ? Theme.labelSecondary : rc.c.hot ? Theme.orangeText : rc.c.soft ? Theme.labelTertiary : Theme.label
-                }
-                Label { visible: !!rc.c.reference; anchors.bottom: parent.bottom; text: "参考"; size: 10; color: Theme.labelTertiary }
-            }
-            Rectangle {
-                visible: rc.c.meter !== undefined
-                anchors.right: parent.right
-                width: 36; height: 4; radius: 2
-                color: Theme.bgFillStrong
-                clip: true
-                Rectangle { width: parent.width * (rc.c.meter || 0) / 100; height: parent.height; radius: 2; color: rc.c.tint === "orange" ? Theme.orange : Theme.gray }
-            }
-        }
-        Tip { text: rc.c.tip || "" }
-    }
     component DeltaBar: Item {
         id: db
         property var bar: null
@@ -583,77 +494,6 @@ ScrollPage {
         if (current > 0 && fixed.indexOf(current) < 0) fixed.push(current)
         fixed.sort(function (a, b) { return a - b })
         return [{ value: 0, label: "自动" }].concat(fixed.map(function (v) { return { value: v, label: String(v) } }))
-    }
-
-    // ---- 触发条件(lib/Conditions.tsx)
-    component Conditions: Item {
-        id: cd
-        property var c: null
-        implicitHeight: c ? grp.implicitHeight : empty.implicitHeight
-        // 紧跟分节标题:小号空态的上 4 并进标题的下 9
-        EmptyState { id: empty; visible: !cd.c; width: parent.width; compact: true; topMargin: 0; text: "阈值还没读到。" }
-        Group {
-            id: grp
-            visible: !!cd.c
-            width: parent.width
-            hint: "改完自动保存,下一轮(5 秒内)生效;今天已经报过的档不会重报。"
-            NumberRow {
-                width: parent.width
-                label: cd.c ? cd.c.rvolLabel : ""; sub: cd.c ? cd.c.rvolSub : ""
-                min: 1.2; max: 20; step: 0.5; value: cd.c ? cd.c.rvol : null
-                onValueEdited: function (v) {
-                    if (v === null || !(v >= 1.2) || !page.controller) return
-                    var a = Math.round(Math.min(20, v) * 100) / 100
-                    page.controller.patchConditions({ rvol_tiers: [a, Math.round(a * 1.5 * 100) / 100, Math.round(a * 2.5 * 100) / 100] })
-                }
-            }
-            NumberRow {
-                width: parent.width
-                label: cd.c ? cd.c.burstLabel : ""; sub: cd.c ? cd.c.burstSub : ""
-                min: 1.5; max: 50; step: 0.5; value: cd.c ? cd.c.burst : null
-                onValueEdited: function (v) { if (v !== null && v >= 1.5 && page.controller) page.controller.patchConditions({ burst_ratio: Math.round(Math.min(50, v) * 100) / 100 }) }
-            }
-            GroupRow {
-                width: parent.width
-                label: "短时窗口"; sub: "放量与急涨急跌看的是最近多久"
-                Segmented {
-                    small: true
-                    options: [{ value: 3, label: "3 分钟" }, { value: 5, label: "5 分钟" }, { value: 10, label: "10 分钟" }]
-                    value: cd.c ? cd.c.window : 5
-                    onActivated: function (v) { if (page.controller) page.controller.patchConditions({ window_min: Number(v) }) }
-                }
-            }
-            NumberRow {
-                width: parent.width
-                label: cd.c ? cd.c.spikeLabel : ""; sub: cd.c ? cd.c.spikeSub : ""
-                min: 1.5; max: 20; step: 0.5; value: cd.c ? cd.c.spike : null
-                onValueEdited: function (v) { if (v !== null && v >= 1.5 && page.controller) page.controller.patchConditions({ spike_sigma: Math.round(Math.min(20, v) * 100) / 100 }) }
-            }
-            NumberRow {
-                width: parent.width
-                label: "大涨大跌:起报 σ"; sub: cd.c ? cd.c.daySub : ""
-                min: 0.5; max: 18; step: 0.5; value: cd.c ? cd.c.day : null
-                onValueEdited: function (v) {
-                    if (v === null || !(v >= 0.5) || !page.controller) return
-                    var a = Math.round(Math.min(18, v) * 100) / 100
-                    page.controller.patchConditions({ day_sigma_tiers: [a, Math.round((a + 1) * 100) / 100, Math.round((a + 2) * 100) / 100] })
-                }
-            }
-            NumberRow {
-                width: parent.width
-                label: "冷却(分钟)"; sub: "短时放量 / 急涨急跌报过之后,至少隔这么久才会再报同一类"
-                min: 1; max: 240; step: 1; value: cd.c ? cd.c.cooldown : null
-                onValueEdited: function (v) { if (v !== null && v >= 1 && page.controller) page.controller.patchConditions({ cooldown_min: Math.round(Math.min(240, v)) }) }
-            }
-            SwitchRow {
-                width: parent.width
-                label: "急涨急跌、大涨大跌:扣掉大盘同期涨跌"
-                sub: "开:只报扣掉标普 500 同期涨跌之后还够档的(直接相减,不按每只股的 beta);跟着指数走的 ETF 会因此不报。关:照自己的涨跌报,提醒里注明标普同期"
-                    + (cd.c && cd.c.marketWarn ? " · 这一轮读不到标普 500 指数的行情(没有权限、今天还没开始跳、或者停更了):没有在扣,提醒里会写「无大盘参照、未扣」" : "")
-                checked: !!(cd.c && cd.c.marketAdjust)
-                onToggled: function (on) { if (page.controller) page.controller.patchConditions({ market_adjust: on }) }
-            }
-        }
     }
 
     // ---- 反复碰均线(lib/TouchConfig.tsx)

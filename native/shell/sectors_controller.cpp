@@ -2,7 +2,6 @@
 
 #include "shell/alerter.h"
 #include "shell/alerts_store.h"
-#include "shell/feed_stores.h"
 #include "shell/event_rules.h"
 #include "shell/jsvalue.h"
 #include "shell/sectors_rules.h"
@@ -17,25 +16,10 @@ namespace ibkr::shell {
 
 using namespace Qt::StringLiterals;
 
-SectorsController::SectorsController(SectorsStore* sectors, AlertsStore* alerts, QualityStore* quality, StatusStore* status, Alerter* alerter, QObject* parent)
-    : QObject(parent), sectors_(sectors), alerts_(alerts), quality_(quality), status_(status), alerter_(alerter) {
+SectorsController::SectorsController(SectorsStore* sectors, AlertsStore* alerts, StatusStore* status, Alerter* alerter, QObject* parent)
+    : QObject(parent), sectors_(sectors), alerts_(alerts), status_(status), alerter_(alerter) {
     now = [] { return double(QDateTime::currentMSecsSinceEpoch()); };
-    windowActive = [] { return true; };
     connect(sectors_, &SectorsStore::changed, this, &SectorsController::rebuild);
-    // 引擎那份变了(保存回执 / 别处改过 / 每 5 秒重读),且本地没有待存的改动,页面上那份就跟上
-    // 只在引擎那份真换了的时候(原版的 effect 依赖是 config 本身):5 秒一轮的重读或清未读不动它,保存回执回来之前不闪回旧值
-    connect(quality_, &QualityStore::changed, this, [this] {
-        const QJsonValue c = quality_->snap().value("config"_L1);
-        if (!condTimer_.isActive() && c != lastCondConfig_) condDraft_ = QJsonValue::Null;
-        lastCondConfig_ = c;
-        rebuild();
-    });
-    // 存不上:store 会重读,但重读回来的可能和原来一模一样——草稿得在这里退掉,框里才回到引擎真正在用的那份
-    connect(quality_, &QualityStore::configSaved, this, [this](bool ok) {
-        if (ok || condTimer_.isActive()) return;
-        condDraft_ = QJsonValue::Null;
-        rebuild();
-    });
     connect(alerts_, &AlertsStore::touchConfigSaved, this, [this](bool ok) {
         if (ok || touchTimer_.isActive()) return;
         touchDraft_ = QJsonValue::Null;
@@ -47,13 +31,11 @@ SectorsController::SectorsController(SectorsStore* sectors, AlertsStore* alerts,
         lastTouchConfig_ = c;
         rebuild();
     });
-    // 连上 / 断开:原版进页那一段的依赖是 connected,一变就整页重刷、两个节拍从头数
     if (status_)
         connect(status_, &StatusStore::statusChanged, this, [this] {
             const bool on = connected();
             if (on == lastConnected_) return;
             lastConnected_ = on;
-            // 只重刷,不算重新挂上:原版组件没卸载,选股着、拨着的开关、改着的标签照旧,在途的回包照样落地
             if (visible_) mount();
         });
     lastConnected_ = connected();
@@ -61,15 +43,8 @@ SectorsController::SectorsController(SectorsStore* sectors, AlertsStore* alerts,
     connect(&quotesTimer_, &QTimer::timeout, this, [this] {
         if (connected()) sectors_->refreshQuotes();
     });
-    connect(&poolTimer_, &QTimer::timeout, this, [this] {
-        quality_->load();
-        if (windowActive()) quality_->markSeen();
-    });
-    connect(&tick_, &QTimer::timeout, this, &SectorsController::rebuild);
-    condTimer_.setSingleShot(true);
     touchTimer_.setSingleShot(true);
     focusTimer_.setSingleShot(true);
-    connect(&condTimer_, &QTimer::timeout, this, &SectorsController::flushConditions);
     connect(&touchTimer_, &QTimer::timeout, this, &SectorsController::flushTouch);
     connect(&focusTimer_, &QTimer::timeout, this, [this] {
         focusSymbol_.clear();
@@ -87,24 +62,18 @@ void SectorsController::setVisible(bool on) {
     lastConnected_ = connected();
     if (!on) {
         quotesTimer_.stop();
-        poolTimer_.stop();
-        tick_.stop();
         // 离开页面时还有没存的改动:立刻存,不丢
-        if (condTimer_.isActive()) {
-            condTimer_.stop();
-            flushConditions();
-        }
         if (touchTimer_.isActive()) {
             touchTimer_.stop();
             flushTouch();
         }
-        // 页面自己的状态(选股着、拨着的开关、改着的标签、指认的那一只)随卸载一起没了
+        // 页面自己的状态(拨着的开关、改着的标签、指认的那一只)随卸载一起没了
         busy_ = {};
         editingTag_.clear();
         editingSector_.clear();
         focusSymbol_.clear();
         focusTimer_.stop();
-        condDraft_ = touchDraft_ = QJsonValue::Null;
+        touchDraft_ = QJsonValue::Null;
         rebuild();
         return;
     }
@@ -117,16 +86,8 @@ void SectorsController::mount() {
         if (s) s->refreshQuotes();
     });
     alerts_->load();
-    quality_->load();
-    quality_->markSeen();
     quotesTimer_.start(quotesMs);
-    poolTimer_.start(poolMs);
-    tick_.start(1000);
     rebuild();
-}
-
-void SectorsController::windowFocused() {
-    if (visible_) quality_->markSeen();
 }
 
 void SectorsController::refreshQuotes() { sectors_->refreshQuotes(); }
@@ -163,15 +124,7 @@ void SectorsController::toggle(const QString& symbol, const QString& which, bool
         self->busy_.remove(symbol);
         self->rebuild();
     };
-    // 旧库里被停用过的那一行:拨开就是把它重新启用,别再建一行
-    if (which == u"anomaly" && on) {
-        for (const QJsonValue& q : quality_->snap().value("stocks"_L1).toArray()) {
-            if (q[u"symbol"_s].toString() != symbol || jsTruthy(q[u"enabled"_s])) continue;
-            quality_->toggle(jsString(q[u"id"_s]), true, done);
-            return;
-        }
-    }
-    sectors_->setPoolWatch(symbol, QJsonObject{{which == u"price" ? u"price"_s : u"anomaly"_s, on}}, done);
+    sectors_->setPoolWatch(symbol, QJsonObject{{u"price"_s, on}}, done);
 }
 
 void SectorsController::editTag(const QString& sectorId, const QString& symbol) {
@@ -222,24 +175,6 @@ void SectorsController::previewTone() {
     if (alerter_) alerter_->previewTone();
 }
 
-void SectorsController::patchConditions(const QJsonObject& part) {
-    QJsonObject draft = (condDraft_.isObject() ? condDraft_ : quality_->snap().value("config"_L1)).toObject();
-    if (draft.isEmpty()) return;
-    for (auto it = part.begin(); it != part.end(); ++it) {
-        draft[it.key()] = it.value();
-        condDirty_[it.key()] = it.value();
-    }
-    condDraft_ = draft;
-    condTimer_.start(saveDelayMs);
-    rebuild();
-}
-
-void SectorsController::flushConditions() {
-    const QJsonObject part = condDirty_;
-    condDirty_ = {};
-    if (!part.isEmpty()) quality_->saveConfig(part);
-}
-
 void SectorsController::patchTouch(const QJsonObject& part, bool nowFlush) {
     QJsonObject draft = (touchDraft_.isObject() ? touchDraft_ : alerts_->snap().value("touchConfig"_L1)).toObject();
     if (draft.isEmpty()) return;
@@ -283,8 +218,6 @@ void SectorsController::rebuild() {
     sectors::PageInput in;
     in.sectors = sectors_->sectors();
     in.quotes = sectors_->quotes();
-    in.quality = quality_->snap();
-    if (condDraft_.isObject()) in.quality[u"config"_s] = condDraft_;
     in.alerts = alerts_->snap();
     if (touchDraft_.isObject()) in.alerts[u"touchConfig"_s] = touchDraft_;
     in.status = status_ ? status_->status() : QJsonObject{};

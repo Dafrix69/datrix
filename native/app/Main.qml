@@ -43,7 +43,6 @@ Window {
     property var spot: null
     /// SPX 日内剧本、优质股异动、情报(时间线、档案、⌘K)
     property var playbook: null
-    property var quality: null
     /// 新版本检查(顶栏的「新版本」、「关于」页)
     property var updates: null
     /// 交易指令页:输入与提交(shell/trade_composer,对应 store/trade)与页面接线(shell/trade_controller)
@@ -302,7 +301,7 @@ Window {
         anchors.bottomMargin: 10
         narrow: root.width <= 1000
         width: narrow ? 60 : 228
-        counts: ({ pending: root.st.pending_count || 0, anomaly: root.quality ? root.quality.unread : 0 })
+        counts: ({ pending: root.st.pending_count || 0 })
     }
 
     Item {

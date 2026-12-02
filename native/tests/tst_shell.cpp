@@ -122,7 +122,6 @@ private slots:
         QVERIFY(texts.open(QIODevice::ReadOnly));
         const QString all = QString::fromUtf8(texts.readAll());
         QVERIFY2(all.contains(QStringLiteral("AI 算力(3)")), err.constData());
-        QVERIFY(all.contains(QStringLiteral("监控中 · 每 5 秒一轮")));
         QVERIFY(all.contains(QStringLiteral("提醒后的交易纪律")));
         if (expanded) {
             QVERIFY(all.contains(QStringLiteral("先写退出条件")));

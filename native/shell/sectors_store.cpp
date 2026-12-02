@@ -2,14 +2,11 @@
 
 #include "shell/alerts_store.h"
 #include "shell/bridge.h"
-#include "shell/feed_stores.h"
 #include "shell/jsvalue.h"
 #include "shell/status_store.h"
 
 #include <QPointer>
 #include <QDateTime>
-
-#include <memory>
 
 namespace ibkr::shell {
 
@@ -27,18 +24,10 @@ QStringList cleanList(const QJsonValue& v) {
     return out;
 }
 
-/// Promise.all 的两路:两边都回来了才调 done
-std::function<void()> both(std::function<void()> done) {
-    auto left = std::make_shared<int>(2);
-    return [left, done] {
-        if (--*left == 0 && done) done();
-    };
-}
-
 }  // namespace
 
-SectorsStore::SectorsStore(Bridge* bridge, StatusStore* status, AlertsStore* alerts, QualityStore* quality, QObject* parent)
-    : QObject(parent), bridge_(bridge), status_(status), alerts_(alerts), quality_(quality) {}
+SectorsStore::SectorsStore(Bridge* bridge, StatusStore* status, AlertsStore* alerts, QObject* parent)
+    : QObject(parent), bridge_(bridge), status_(status), alerts_(alerts) {}
 
 void SectorsStore::error(const QString& text) {
     if (status_) status_->showError(text);
@@ -57,15 +46,12 @@ bool SectorsStore::reportSkipped(const QString& prefix, const QJsonValue& skippe
 void SectorsStore::reportDropped(const QJsonValue& dropped) {
     const QStringList symbols = cleanList(dropped);
     if (symbols.isEmpty()) return;
-    info(u"%1 已不在任何板块里,顺带把它的价位与异动监控一起撤了。"_s.arg(symbols.join(u"、"_s)));
+    info(u"%1 已不在任何板块里,顺带把它的价位监控一起撤了。"_s.arg(symbols.join(u"、"_s)));
 }
 
-void SectorsStore::reloadBoth(Done done) {
-    const auto one = both(std::move(done));
-    if (alerts_) alerts_->load(one);
-    else one();
-    if (quality_) quality_->load(one);
-    else one();
+void SectorsStore::reloadAlerts(Done done) {
+    if (alerts_) alerts_->load(std::move(done));
+    else if (done) done();
 }
 
 void SectorsStore::load(Done done) {
@@ -156,7 +142,7 @@ void SectorsStore::deleteSector(const QString& id, const QString& name, Done don
                 self->sectors_ = next;
                 emit self->changed();
                 self->reportDropped(r.result.toObject().value("dropped"_L1));
-                self->reloadBoth(done);
+                self->reloadAlerts(done);
             } else {
                 self->error(u"删除板块失败:"_s + r.error);
                 self->load(done);
@@ -181,7 +167,7 @@ void SectorsStore::addStock(const QString& sectorId, const QString& symbol, cons
             const QJsonValue w = res.value("watch"_L1);
             if (jsTruthy(w)) self->reportSkipped(jsTruthy(w[u"symbol"_s]) ? jsString(w[u"symbol"_s]) + u":"_s : QString(), w[u"skipped"_s]);
             self->refreshQuotes();  // 新加那只的行情后台补
-            self->reloadBoth([done] {
+            self->reloadAlerts([done] {
                 if (done) done(true);
             });
         });
@@ -213,7 +199,7 @@ void SectorsStore::removeStock(const QString& sectorId, const QString& symbol) {
             self->replaceSector(res.value("sector"_L1), [self, res] {
                 if (!self) return;
                 self->reportDropped(res.value("dropped"_L1));  // 它不在任何板块里了:两个开关连带撤掉,说一声
-                self->reloadBoth({});
+                self->reloadAlerts({});
             });
         } else {
             self->sectors_ = before;
@@ -245,7 +231,7 @@ void SectorsStore::setPoolWatch(const QString& symbol, const QJsonObject& patch,
         if (done) done();
         return;
     }
-    const QString what = patch.contains(u"price"_s) ? u"价位"_s : u"异动"_s;
+    const QString what = u"价位"_s;
     QJsonObject params = patch;
     params[u"symbol"_s] = s;
     QPointer<SectorsStore> self(this);
@@ -254,7 +240,7 @@ void SectorsStore::setPoolWatch(const QString& symbol, const QJsonObject& patch,
         if (r.ok) self->reportSkipped(s + u":"_s, r.result.toObject().value("skipped"_L1));
         else self->error(u"%1 的「%2」没拨动:%3"_s.arg(s, what, r.error));
         // 失败后也重读:开关要退回引擎里真正的状态
-        self->reloadBoth(done);
+        self->reloadAlerts(done);
     });
 }
 

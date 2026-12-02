@@ -22,7 +22,6 @@ const QSet<QString>& allowedRpc() {
         u"review.performance"_s,
         u"tracker.list"_s, u"tracker.add"_s, u"tracker.update"_s, u"tracker.delete"_s, u"tracker.poll"_s,
         u"tracker.reconcile"_s, u"tracker.close_now"_s, u"tracker.target_preview"_s,
-        u"quality.list"_s, u"quality.add"_s, u"quality.update"_s, u"quality.remove"_s, u"quality.set_config"_s,
         u"keychain.set"_s, u"data.export"_s, u"data.backups"_s, u"data.backup"_s,
         u"follow.status"_s, u"follow.set_token"_s, u"follow.reconnect"_s,
         u"events.list"_s, u"events.set_config"_s, u"events.add"_s, u"events.remove"_s,
