@@ -13,8 +13,6 @@ import type {
 } from "./alerts.js";
 import type {
   BrokerCatalog, BrokerConnectParams, BrokerConnectResult, BrokerDisconnectResult, BrokerSelectParams,
-  BrokerSelectResult, DiagnoseParams, DiagnoseResults, FutuScanResult, FutuSetPasswordParams, FutuUnlockParams,
-  FutuUnlockResult, LaunchParams, LaunchResult, TwsScanResult,
 } from "./connection.js";
 import type {
   EconEvent, EventsAddParams, EventsConfig, EventsList, EventsListParams, EventsRemoveParams, EventsSetConfigParams,
@@ -106,11 +104,6 @@ export interface RpcMethods {
   "tws.diagnose": { params: DiagnoseParams; result: DiagnoseResults };
   "tws.launch": { params: LaunchParams; result: LaunchResult };
 
-  "futu.scan": { params: NoParams; result: FutuScanResult };
-  "futu.diagnose": { params: DiagnoseParams; result: DiagnoseResults };
-  "futu.launch": { params: LaunchParams; result: LaunchResult };
-  "futu.unlock": { params: FutuUnlockParams; result: FutuUnlockResult };
-  "futu.set_password": { params: FutuSetPasswordParams; result: { ok: true } };
 
   /** Discord 跟单此刻的样子:配置、连接、今天跟了几单、最近的信号、频道里最近的消息 */
   "follow.status": { params: NoParams; result: FollowStatus };
@@ -202,7 +195,6 @@ export type RpcMethodName = keyof RpcMethods;
  * 这是本目录里唯一一个运行时的值——界面只 import type,碰不到它。
  */
 export const SENSITIVE_METHODS = [
-  "broker.connect", "broker.select", "follow.set_token", "futu.launch", "futu.set_password", "futu.unlock", "instruction.submit",
   "keychain.set", "llm.patch",
   "settings.patch", "tracker.add", "tracker.close_now", "tracker.update", "tws.launch",
 ] as const satisfies readonly RpcMethodName[];

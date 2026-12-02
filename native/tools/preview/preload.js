@@ -77,23 +77,18 @@ contextBridge.exposeInMainWorld('dafri', {
       method: 'broker.select',
       params: { provider, __confirmed: true },
     }),
-  scanFutu: () => ipcRenderer.invoke('rpc', { method: 'futu.scan', params: {} }),
   diagnoseFutu: (connections) =>
-    ipcRenderer.invoke('rpc', { method: 'futu.diagnose', params: { connections } }),
   launchFutu: () =>
     ipcRenderer.invoke('rpc', {
-      method: 'futu.launch',
       params: { app: 'opend', __confirmed: true },
     }),
   // 明文密码只在这一次调用里存在:引擎算完 md5 就丢,不落配置、不进日志
   setFutuPassword: (password, alreadyMd5) =>
     ipcRenderer.invoke('rpc', {
-      method: 'futu.set_password',
       params: { password, already_md5: Boolean(alreadyMd5), __confirmed: true },
     }),
   unlockFutu: (connection) =>
     ipcRenderer.invoke('rpc', {
-      method: 'futu.unlock',
       params: { connection, __confirmed: true },
     }),
 

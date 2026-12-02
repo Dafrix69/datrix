@@ -8,6 +8,8 @@
 
 ## [未发布]
 
+- **去掉富途 OpenD 残留接口(`futu.*`,R9)**:删掉 `futu.scan` / `futu.diagnose` / `futu.launch` / `futu.unlock` / `futu.set_password` 五个接口与文档（旧配置文件里的 `futu` 段继续兼容不报错）。
+
 - **去掉板块 AI 选股与板块财报历史反应(`sectors.pick`、`sectors.earnings`,R8)**:删掉股票池里的「AI 选股」按钮与 `sector_picks_schema.json`、成分股财报历史跳空/涨跌面板 `EarningsPanel.qml` 及 `sectors.earnings` 接口（持仓追踪的「财报止盈」D14 保留不动）。
 
 - **去掉蝶式出场参数扫描工具与地形回放界面(`fly-exit-sweep`、`options.terrain`,R7)**:删掉离线蝶式出场参数扫描算法、命令行工具与测试，以及交易指令页的「地形回放」弹窗、`TerrainController` 与 `options.terrain` 接口（后台期权成交、地形、IV 记盘本身与磁盘底账保留不动）。

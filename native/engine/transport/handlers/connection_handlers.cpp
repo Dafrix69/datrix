@@ -42,10 +42,6 @@ OJson connectionsJson(const contract::OrderedMap<contract::ConnectionConfig>& co
 
 OJson stringsJson(const QStringList& l) { return js::strings(l); }
 
-[[noreturn]] void futuUnsupported(const QString& method) {
-    throw RpcError(-32601, u"富途接入不在这个版本里:"_s + method);
-}
-
 }  // namespace
 
 QString configSnippet(const QString& provider) {
@@ -71,11 +67,6 @@ MethodTable ConnectionHandlers::methods() {
     t.async(u"tws.scan"_s, [this](OJson) { return twsScan(); });
     t.async(u"tws.diagnose"_s, [this](OJson p) { return twsDiagnose(std::move(p)); });
     t.sync(u"tws.launch"_s, [this](const OJson& p) { return twsLaunch(p); });
-    t.sync(u"futu.scan"_s, [](const OJson&) -> OJson { futuUnsupported(u"futu.scan"_s); });
-    t.sync(u"futu.diagnose"_s, [](const OJson&) -> OJson { futuUnsupported(u"futu.diagnose"_s); });
-    t.sync(u"futu.launch"_s, [](const OJson&) -> OJson { futuUnsupported(u"futu.launch"_s); });
-    t.sync(u"futu.unlock"_s, [this](const OJson& p) { return futuUnlock(p); });
-    t.async(u"futu.set_password"_s, [this](OJson p) { return futuSetPassword(std::move(p)); });
     return t.take();
 }
 
@@ -217,33 +208,5 @@ OJson ConnectionHandlers::twsLaunch(const OJson& params) {
 
 // ---- 富途 OpenD(只剩写凭证与解锁的前置检查)-----------------------------
 /// 存交易解锁密码。只存 md5,绝不存明文,也绝不回显任何一段。
-util::Task<OJson> ConnectionHandlers::futuSetPassword(OJson params) {
-    QString secret = hu::strOr(params.get(u"password"_s));
-    if (secret.isEmpty()) throw RpcError(-32602, u"交易解锁密码为空"_s);
-    if (!js::truthy(params.get(u"already_md5"_s))) {
-        secret = QString::fromLatin1(QCryptographicHash::hash(util::toNodeUtf8(secret), QCryptographicHash::Md5).toHex());
-    }
-    secret = util::jsTrim(secret).toLower();
-    static const QRegularExpression hex(u"^[0-9a-f]{32}\\z"_s);
-    if (secret.size() != 32 || !hex.match(secret).hasMatch()) {
-        throw RpcError(-32602, u"勾了「已经是 md5」,但填的不是 32 位十六进制字符串"_s);
-    }
-    const contract::FutuConfig futuCfg = settings().broker.futu;
-    try {
-        co_await util::writeSecret(futuCfg.keychain_service, futuCfg.keychain_account, secret);
-    } catch (const util::KeychainError& exc) {
-        throw RpcError(-32008, exc.message());
-    }
-    const OJson detail = js::object({{u"service"_s, js::S(futuCfg.keychain_service)}});
-    ports_.engine().store().audit(u"ui"_s, u"futu_password_set"_s, &detail);
-    co_return js::object({{u"ok"_s, js::B(true)}});
-}
-
-/// 实盘交易解锁。密码从 Keychain / DPAPI 读,不经过界面。
-OJson ConnectionHandlers::futuUnlock(const OJson&) {
-    if (settings().broker.provider != u"futu") throw RpcError(-32010, u"当前券商接入不是富途,无需解锁。"_s);
-    // 没有富途 router(不移植):TS 里 `!("unlock" in this.router)` 的那一支
-    throw RpcError(-32004, u"尚未连接富途 OpenD,请先在下面点「连接 / 断开交易引擎」。"_s);
-}
 
 }  // namespace ibkr::rpc

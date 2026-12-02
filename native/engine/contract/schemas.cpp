@@ -54,14 +54,6 @@ ParamsSchema brokerConnect() { return obj({{u"connections"_s, optional(zod::arra
 ParamsSchema diagnose() { return obj({{u"connections"_s, optional(zod::array(str()))}}); }
 // 只认固定的键:不认识的由 handler 报「只支持拉起 tws 或 gateway / opend」
 ParamsSchema launch() { return obj({{u"app"_s, unknown()}}); }
-ParamsSchema futuUnlock() { return obj({{u"connection"_s, optional(str())}}); }
-ParamsSchema futuSetPassword() {
-    return obj({
-        // 不带密码时老 handler 报「交易解锁密码为空」,不换成 schema 的「缺少 password」
-        {u"password"_s, requiredButReportedByHandler()},
-        {u"already_md5"_s, unknown()},
-    })->strict();
-}
 
 // ---------------------------------------------------------------- events.ts
 ParamsSchema eventsList() { return obj({{u"force"_s, optional(truthyOf())}}); }
@@ -318,11 +310,6 @@ const std::vector<NamedSchema>& paramsSchemas() {
             {u"tws.diagnose"_s, diagnoseSchema},
             {u"tws.launch"_s, launchSchema},
 
-            {u"futu.scan"_s, none},
-            {u"futu.diagnose"_s, diagnoseSchema},
-            {u"futu.launch"_s, launchSchema},
-            {u"futu.unlock"_s, futuUnlock()},
-            {u"futu.set_password"_s, futuSetPassword()},
 
             {u"follow.status"_s, none},
             {u"follow.set_token"_s, followSetToken()},

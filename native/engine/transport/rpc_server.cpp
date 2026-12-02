@@ -59,7 +59,7 @@ const LaneTable& defaultLaneTable() {
         // 读道:只读的行情 / 探测 / 纯计算,最多 kReadConcurrency 个并发;彼此独立,也不碰下单状态
         t.read = {
             u"positions.list"_s, u"options.entry_context"_s, u"sectors.quotes"_s, u"options.wall"_s, u"macro.board"_s,
-            u"tws.scan"_s, u"tws.diagnose"_s, u"futu.scan"_s, u"futu.diagnose"_s,
+            u"tws.scan"_s, u"tws.diagnose"_s,
             u"tracker.target_preview"_s,
             // 绩效体检:读本地库算账,过期蝴蝶的结算价可能要取一次日线,同上
             u"review.performance"_s,
